@@ -1,5 +1,5 @@
 (()=>{
-const key='3urlf3n6lo5kbbd', redirect='https://relvorelvo.github.io/RG_Fitness_App/', path='/coach-v3.json', store=localStorage, authKey='coach-dropbox-auth', baseKey='coach-sync-base';
+const key='3urlf3n6lo5kbbd', redirect=new URL('./',location.href).href, path='/coach-v3.json', store=localStorage, authKey='coach-dropbox-auth', baseKey='coach-sync-base';
 let busy=false, timer, token='', expires=0, generation=0;
 const status=(s)=>document.getElementById('syncstatus').textContent=s;
 const read=k=>{try{return JSON.parse(store.getItem(k))}catch{return null}};
