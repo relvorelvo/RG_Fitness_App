@@ -1,23 +1,30 @@
-# RG Fitness App 3.5 – Smart Training
+# RG Fitness App 3.6 · Persoonlijk dashboard
 
-## Bijwerken vanaf 3.4.5.1
+## Bijwerken vanaf 3.5
 
-1. Rond open trainingen af en wacht op een geslaagde Dropbox-synchronisatie. Maak via Meer ook een lokale back-up. Bewaar die buiten GitHub.
-2. Pak de ZIP uit. Plaats de tien appbestanden en het lege bestand .nojekyll samen in de bestaande publicatiemap van RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de gelijknamige bestanden in één commit. De handleiding mag lokaal blijven. Bij gebruik van de uploadpagina van GitHub kun je .nojekyll zo nodig apart aanmaken. Laat de bestaande Pages-instellingen staan.
-3. Open na de publicatie op beide apparaten online https://relvorelvo.github.io/RG_Fitness_App/ en sluit daarna alle open vensters en geïnstalleerde instanties van de app. Open de app opnieuw. Als een update klaarstaat, gebruik dan de updateknop nadat alle trainingen zijn opgeslagen. Wis geen sitegegevens.
-4. Controleer bovenaan het label RG FITNESS / 3.5 · SMART TRAINING, je historie en je eigen oefeningen. Onder de synchronisatiestatus hoort na het laden ‘Offline beschikbaar op dit apparaat’ te staan. Open de app één keer online op ieder apparaat voordat je offline gaat trainen.
-5. De Dropbox App Key, de bestandsnaam /coach-v3.json en de lokale gegevenssleutels zijn behouden. De bestaande koppeling kan blijven staan. Gebruik bij een nieuwe koppeling exact de Pages-URL hierboven met de afsluitende schuine streep als redirect-URI. Deel nooit tokens of back-ups via GitHub.
+1. Rond open trainingen af. Synchroniseer en bewaar een eigen JSON-export als reservekopie. Wis geen sitegegevens.
+2. Pak het archief uit. Plaats de inhoud in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang index.html, alle zes JavaScript-bestanden inclusief sw.js, de manifest.webmanifest en beide pictogrammen in één commit. Behoud .nojekyll. Dit document hoeft niet online.
+3. Behoud de bestaande Pages-instellingen en Dropbox-redirect https://relvorelvo.github.io/RG_Fitness_App/ . Pas de inhoud van de bestanden niet aan zonder de integriteitswaarden van de offlinecache opnieuw te genereren.
+4. Wacht tot GitHub Pages klaar is. Open de gebruikelijke URL online op beide apparaten. Sluit oude tabbladen en de geïnstalleerde app helemaal en open opnieuw. Controleer op beide apparaten de aanduiding 3.6 voordat je nieuwe voorkeuren opslaat. Gebruik geen oude versie meer om te synchroniseren.
+5. Controleer je laatste training, bibliotheek en Dropbox-status. Je hoeft geen testbestand te importeren.
 
-## Eerste controle
+## Verkennen
 
-- Kies op Home of Trainen voor Slimme training samenstellen. Stel locatie, minuten en energie in. Maak desgewenst meerdere trainingsvormen verplicht.
-- Zet een oefening vast en genereer opnieuw. De vastgezette oefening blijft staan. Handmatig trainen blijft mogelijk.
-- Een slimme training kun je lokaal hervatten. De tijdmeting pauzeert in het overzicht en bij verbergen van de pagina. Controleer bij terugkeer of je de tijdmeting moet hervatten.
-- De historie groepeert de opgeslagen onderdelen. Bewerken en verwijderen werkt per onderdeel. Afgeronde prestaties en opgeslagen voorkeuren gaan mee via Dropbox. Lopende trainingen blijven op het apparaat waarop je ze begon. Losse handmatige cardio- en mobiliteitsformulieren gaan bij herladen verloren.
-- Controleer bij Meer wat de planner heeft geleerd. Voorkeuren en tijdschattingen zijn afzonderlijk te wissen. Energie begint bij een nieuw voorstel weer op normaal.
+- Ga naar Meer → Demonstratiemodus → Normale maand. Open Progressie. De tien tabbladen zijn horizontaal bereikbaar. De demo draait in tijdelijk geheugen met Dropbox uit. Herladen wist wijzigingen in de demo. Kies Terug naar eigen gegevens om af te sluiten.
+- De normale maand bevat 29 sessies. Vermoeidheid wijzigt de context. Beginner, Skills en Stagnatie zijn selecties uit de maand. Jaar herhaalt dezelfde maand twaalf keer en is bedoeld als belastingtest. Datums verschuiven mee met de dag van openen.
+- Bij Oefeningen kun je een variant, meetwaarde en vergelijking kiezen. Tik op een punt om de waarde te zien en op de datum voor de historie. Een gouden ring markeert een verbeterde score. Een eerste waarneming is een uitgangswaarde.
+- Setbehoud vergelijkt het gemiddelde van de vervolgsets met de eerste set bij gelijk gewicht. Bij 10, 9 en 7 herhalingen is dat 80%. De 1RM is een schatting. Schattingen, spierbelasting, herstel en balans zijn indicaties uit je logboek. Het aantal sets voor duwen en trekken is benaderd op basis van spierbelasting.
+- Bekijk Spieren en tik op een spier. Herstel kijkt naar de actuele trainingshistorie. Volume en trends volgen de gekozen periode. Open ook de spierkaart vanuit een slim trainingsvoorstel.
+- Gebruik Skills voor eigen vertakkingen en voorwaarden. Eigen stappen volgen je geregistreerde prestaties. Voor bestaande niveaus blijven de normale progressieregels van kracht. Een extra voorwaarde kan progressie tegenhouden. Een aangepaste stap vervangt de bestaande trainingsladder niet.
+- Gebruik Doelen voor oefeningen, extra spierprioriteiten en optioneel lichaamsgewicht. Gebruik Inrichting voor de volgorde en zichtbaarheid van overzichtskaarten. Coach toont onder meer de aangeleerde voorkeuren. Ontbrekende oorspronkelijke voorstellen of tijdmetingen worden niet achteraf ingevuld. Planvergelijkingen vereisen een nieuwe slimme training in versie 3.6.
 
-## Technische controle
+## Controle op eigen apparaten
 
-De installatie bevat index.html, manifest.webmanifest, twee iconen, learning.js, planner.js, smart-ui.js, smart-workout.js, sync.js en sw.js. Bewerk of formatteer de bestanden niet tijdens het uploaden. De serviceworker controleert de exacte inhoud. Bij een onvolledige installatie controleer je eerst of alle bestanden samen gepubliceerd zijn.
+Kies buiten de demo een favoriet en synchroniseer achtereenvolgens op beide apparaten. Controleer de favoriet en de historie. Bij gelijktijdige wijzigingen aan dezelfde lijst, bijvoorbeeld de doelenlijst, geldt de nieuwste opgeslagen lijst. De laatst geopende tab is lokaal. Controleer na online laden ook of Progressie zonder netwerk opnieuw opent.
 
-De release is met 130 technische tests en 88 controles in Chrome 156 gecontroleerd. De browserproef gebruikte een testkopie met een aangepaste HTML-controlewaarde voor de toevoeging door de testhost. De originele cachewaarden zijn afzonderlijk gecontroleerd. De Dropbox-proeven gebruikten gesimuleerde antwoorden. De feitelijke Pages-publicatie, live synchronisatie, schermvergrendeling en een offline herstart op Android en Windows vragen nog een praktijkcontrole.
+## Uitgevoerde controles
+
+- 130 technische en regressiecontroles met Node, waaronder trainingsmodellen, opslag, gesimuleerde Dropbox en offlinecache.
+- Chrome op een afgeschermde testlocatie, 142 controles inclusief nieuwe dashboardnavigatie, grafiekbediening, demo-isolatie en breedtes 320, 360 en 1366 pixels. De testhost voegde code toe aan HTML. Alleen in de browserproef was de cachecontrole op die gewijzigde HTML afgestemd. De productieversie controleert de ongewijzigde bestanden.
+- Alle tien onderdelen met lege historie en met de twee maandbestanden. Vergelijking van planneruitvoer met en zonder tijdelijke cache voor drie locaties per bestand. Samenvoegen van dashboardvoorkeuren in beide richtingen.
+- Geen live Dropbox-account, GitHub-publicatie of fysieke Windows- en Android-apparaten gebruikt.

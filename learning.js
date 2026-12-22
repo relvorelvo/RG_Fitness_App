@@ -72,7 +72,7 @@ function derive(state,library,location,now=Date.now()){
     const current=k=>data.epochs?(data.epochs[k]||0)===(resets[k]||0):start>(resets[k]||0);
     const canVote=current('preferences'),canTime=current('timings');
     if(canVote&&Array.isArray(data.removed)){
-      for(const id of data.removed)if(eligible.has(id))group.votes[id]??=-.45;
+      for(const id of data.removed)if(eligible.has(id)&&start>(state.performance36?.["resetpref"+location+id]?.value||0))group.votes[id]??=-.45;
     }
     const available=[...h.entries];
     for(const o of data.observations){
@@ -81,12 +81,13 @@ function derive(state,library,location,now=Date.now()){
       const [e]=available.splice(index,1);
       group.done.add(e.id);
       if(unsafe(e)||!eligible.has(e.id))continue;
-      if(canVote&&['pin','replace','add','alternative'].includes(o.action)){
+      const reset36=k=>state.performance36?.['reset'+k+location+e.id]?.value||0;
+      if(canVote&&start>reset36('pref')&&['pin','replace','add','alternative'].includes(o.action)){
         group.votes[e.id]=o.action==='pin' ? .55 : 1;
-        if(o.from&&o.from!==e.id&&eligible.has(o.from)&&!(group.votes[o.from]>0))
+        if(start>(state.performance36?.["resetpref"+location+o.from]?.value||0)&&o.from&&o.from!==e.id&&eligible.has(o.from)&&!(group.votes[o.from]>0))
           group.votes[o.from]=-.8;
       }
-      if(canTime&&!h.editedAt&&o.variant===variant(eligible.get(e.id))){
+      if(canTime&&start>reset36("time")&&!h.editedAt&&o.variant===variant(eligible.get(e.id))){
         const value=sample(o,e);
         if(value!==null)(group.paces[e.id]??=[]).push(value);
       }

@@ -105,13 +105,21 @@ const RGSync35 = (() => {
   function share(state){
     const {version,history,custom,routines,library,deletedHistory=[],sets,levels}=state;
     const out={version,history,custom,routines,library:library||[],deletedHistory,sets,levels,draft:null};
-    const p=mergePlanner(state.planner);
+    if(state.performance36)out.performance36=state.performance36;const p=mergePlanner(state.planner);
     if(Object.keys(p).length)out.planner=p;
     return clone(out);
   }
   function merge(local,remote,base,conflicts=[]){
     if(!remote)return share(local);
     const out=share(local);
+    if(local.performance36||remote.performance36){
+      const combined=new Map();
+      for(const src of [remote,local])for(const [k,v] of Object.entries(src.performance36||{})){
+        const old=combined.get(k);
+        if(v&&Number.isFinite(v.at)&&(!old||v.at>old.at||v.at===old.at&&canonical(v)>canonical(old)))combined.set(k,v);
+      }
+      out.performance36=Object.fromEntries(combined);
+    }
     const removed=new Set([...(base?.deletedHistory||[]),...(remote.deletedHistory||[]),...(local.deletedHistory||[])]);
     out.deletedHistory=[...removed].sort();
     for(const k of ['history','custom','routines','library']){
@@ -152,6 +160,7 @@ const RGSync35 = (() => {
 
 (()=>{
 'use strict';
+if(typeof inDemo36!=='undefined'&&inDemo36){window.coachWrite35=(k,v)=>disk36.setItem(k,v);return}
 const key='3urlf3n6lo5kbbd', redirect=new URL('./',location.href).href, path='/coach-v3.json';
 const authKey='coach-dropbox-auth',baseKey='coach-sync-base',docKey='coach-v3',mixedKey='rg-mixed35';
 const pendingKey='rg-pending35',lastKey='rg-synced35',conflictKey='rg-conflicts35';
