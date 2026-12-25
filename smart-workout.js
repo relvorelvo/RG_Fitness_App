@@ -21,7 +21,7 @@ function mixedDetach35(){
   delete mixed35.runningIndex;
   S.draft=null;MD=null;CD=null;mixedAttached35=false;mixedPersist35()}
 function mixedCurrent35(){return mixed35.items[mixed35.index]}
-function mixedRender35(){if(!mixed35)return;if(!mixedAttached35&&(S.draft||MD||CD))return alert('Rond eerst de handmatige training af.'); mixedDetach35();let x=mixedCurrent35();if(!x||!mixedRemaining35(x)&&!mixedCompleted35(x))return mixedOverview35();mixedAttached35=true;mixedPaused35=false;let loc=mixed35.options.location;if(x.plan.form==='Cardio'){CD={place:loc,index:0,items:[x.native]};cRender()}else if(x.plan.form==='Mobiliteit'){MD={mode:'train',index:0,items:[x.native]};mobRender()}else{S.draft={mixedId:mixed35.id,type:loc==='home'?'Thuis':loc==='out'?'Buiten':'Gym',index:0,items:[x.native],startedAt:mixed35.startedAt,context:{energy:mixed35.options.energy}};session()}}
+function mixedRender35(){if(!mixed35)return;if(!mixedAttached35&&(S.draft||MD||CD))return alert('Rond eerst de handmatige training af.'); mixedDetach35();let x=mixedCurrent35();if(!x||!mixedRemaining35(x)&&!mixedCompleted35(x))return mixedOverview35();mixedAttached35=true;mixedPaused35=false;let loc=mixed35.options.location;if(x.plan.form==='Cardio'){CD={place:loc,index:0,items:[x.native]};cRender()}else if(x.plan.form==='Mobiliteit'){MD={mode:'train',index:0,items:[x.native]};mobRender()}else{S.draft={mixedId:mixed35.id,type:loc==='home'?'Thuis':loc==='out'?'Buiten':'Gym',index:0,items:[x.native],startedAt:mixed35.startedAt,context:{energy:mixed35.options.energy,...(mixed35.options.appointment371?{appointment371:mixed35.options.appointment371}:{})}};session()}}
 function mixedCompleted35(x){let n=x.native;if(x.plan.form==='Cardio')return n.status==='done'?1:0;if(x.plan.form==='Mobiliteit')return n.sets.filter(s=>s.done).length;return n.setData.filter(s=>s.done).length}
 function mixedRemaining35(x){let n=x.native;if(x.plan.form==='Cardio')return n.status==='done'||n.status==='skip'?0:1;return (x.plan.form==='Mobiliteit'?n.sets:n.setData).filter(s=>!s.done).length}
 function mixedOverview35(){if(!mixedAttached35&&(S.draft||MD||CD))return alert("Rond eerst de handmatige training af.");mixedDetach35();releaseWake();$('timer').hidden=true;v.innerHTML=`<section><h2>Slimme training</h2>
@@ -98,7 +98,7 @@ function mixedFinish35(){
     mixedSkills35(groups);
     for(const [type,g] of Object.entries(groups))if(g.entries.length||g.skipped.length)
       S.history.push({id:uid(),mixedId:id,analysis36:mixed35.analysis36,date,startedAt:mixed35.startedAt,type,
-        place:mixed35.options.location,context:{energy:mixed35.options.energy},
+        place:mixed35.options.location,context:{energy:mixed35.options.energy,...(mixed35.options.appointment371?{appointment371:mixed35.options.appointment371}:{})},
         warmup:mixedClone35(mixed35.warmup||null),...g});
     if(typeof Skills37!=='undefined')Skills37.consume(Object.values(groups).flatMap(g=>g.entries),mixed35.options.location);
     if(save()===false){

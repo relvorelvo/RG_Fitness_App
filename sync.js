@@ -91,10 +91,13 @@ const RGSync35 = (() => {
       (d.removed===undefined||list(d.removed,id))&&
       (d.epochs===undefined||object(d.epochs)&&Object.values(d.epochs).every(number));
   }
+  const routineKey371=x=>x.rid||'old:'+x.name;
+  const keep371=(x,model)=>!model.performance36?.['r371.delete.'+routineKey371(x)]?.value;
   function valid(x){
     return x?.version===3&&Object.entries(x.performance36||{}).every(([k,v])=>!k.startsWith('gear362.')||object(v)&&number(v.at)&&typeof v.value==='boolean')&&list(x.history,validHistory)&&
       (x.deletedHistory===undefined||list(x.deletedHistory,id))&&
-      list(x.custom,e=>object(e)&&id(e.id))&&list(x.routines,e=>object(e)&&id(e.name)&&list(e.ids,id))&&
+      list(x.custom,e=>object(e)&&id(e.id))&&list(x.routines,e=>object(e)&&id(e.name)&&list(e.ids,id)&&(e.rid===undefined||id(e.rid))&&
+      (e.dates===undefined||list(e.dates,d=>object(d)&&id(d.id)&&typeof d.day==='string'&&/^\d{4}-\d\d-\d\d$/.test(d.day))))&&
       (x.library===undefined||list(x.library,e=>object(e)&&id(e.id)&&(e.homeRule362===undefined||e.homeRule362===''||typeof Gear362==='undefined'||Gear362.parse(e.homeRule362).length>0)&&
         (e.locations===undefined||list(e.locations,k=>['home','out','gym'].includes(k)))&&
         ['fields','qualityOptions','alts','excluded'].every(k=>e[k]===undefined||list(e[k],id))))&&
@@ -120,10 +123,23 @@ const RGSync35 = (() => {
       }
       out.performance36=Object.fromEntries(combined);
     }
+    if(out.performance36?.goals){
+      const combined=new Map();
+      for(const src of [remote,local]){
+        const pack=src.performance36?.goals;
+        if(!Array.isArray(pack?.value))continue;
+        for(const goal of pack.value){
+          if(!goal?.key||out.performance36['g371.delete.'+goal.key]?.value)continue;
+          const old=combined.get(goal.key),at=goal.modified||pack.at;
+          if(!old||at>old.at||at===old.at&&canonical(goal)>canonical(old.goal))combined.set(goal.key,{at,goal})
+        }
+      }
+      out.performance36.goals={...out.performance36.goals,value:[...combined.values()].map(x=>x.goal).sort((a,b)=>String(a.key).localeCompare(String(b.key)))}
+    }
     const removed=new Set([...(base?.deletedHistory||[]),...(remote.deletedHistory||[]),...(local.deletedHistory||[])]);
     out.deletedHistory=[...removed].sort();
     for(const k of ['history','custom','routines','library']){
-      const key=x=>k==='routines'?x.name:x.id;
+      const key=x=>k==='routines'?routineKey371(x):x.id;
       const byId=a=>new Map((a||[]).map(e=>[key(e),e]));
       const result=byId(remote[k]),previous=byId(base?.[k]);
       for(const row of local[k]||[]){
@@ -140,6 +156,7 @@ const RGSync35 = (() => {
       }
       out[k]=[...result.values()];
     }
+    out.routines=out.routines.filter(x=>keep371(x,out));
     out.history=out.history.filter(h=>!removed.has(h.id)).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
     const defaults=fresh();
     function scalar(a,b,previous,initial){
@@ -235,11 +252,12 @@ window.localTransfer362=async()=>{
  // Only import additive records, never copy deletion markers or replace account data.
  const next=JSON.parse(JSON.stringify(existing)),counts=[];
  for(const k of ['history','custom','library','routines']){
-  const key=x=>k==='routines'?x.name:x.id,known=new Set(next[k].map(key));
+  const key=x=>k==='routines'?(x.rid||'old:'+x.name):x.id,known=new Set(next[k].map(key));
   const append=incoming[k].filter(x=>!known.has(key(x))&&(k!=='history'||!next.deletedHistory.includes(x.id)));
   next[k].push(...append);counts.push(append.length)
  }
  for(const [k,item] of Object.entries(incoming.performance36||{}))if(!Object.hasOwn(next.performance36||{},k))next.performance36={...next.performance36,[k]:item};
+ next.routines=next.routines.filter(r=>!next.performance36?.['r371.delete.'+(r.rid||'old:'+r.name)]?.value);
  if(!existing.history.length&&!existing.library.length&&!existing.routines.length&&!existing.planner){next.levels=incoming.levels;next.sets=incoming.sets;if(incoming.planner)next.planner=incoming.planner}
  if(!valid(next))throw Error('Ongeldige combinatie');
  if(eq(existing,next))return alert('Geen nieuwe gegevens gevonden.');
