@@ -72,7 +72,7 @@ const RGSync35 = (() => {
       if(o.intensity!==undefined&&!['auto','low','normal','high'].includes(o.intensity))return false;
       if(o.allowed!==undefined&&(!list(o.allowed,x=>smartForms35.includes(x))||!o.allowed.length))return false;
       if(o.required!==undefined&&!list(o.required,x=>o.allowed?.includes(x)))return false;
-      if(o.avoid!==undefined&&!list(o.avoid,x=>muscles.includes(x)))return false;
+      if(o.avoid!==undefined&&!list(o.avoid,x=>x==='Core'||muscles.includes(x)))return false;
     }
     return (p.resetAt===undefined||object(p.resetAt)&&Object.values(p.resetAt).every(number))&&
       (p.optionMarks===undefined||object(p.optionMarks)&&Object.values(p.optionMarks).every(
@@ -92,10 +92,10 @@ const RGSync35 = (() => {
       (d.epochs===undefined||object(d.epochs)&&Object.values(d.epochs).every(number));
   }
   function valid(x){
-    return x?.version===3&&list(x.history,validHistory)&&
+    return x?.version===3&&Object.entries(x.performance36||{}).every(([k,v])=>!k.startsWith('gear362.')||object(v)&&number(v.at)&&typeof v.value==='boolean')&&list(x.history,validHistory)&&
       (x.deletedHistory===undefined||list(x.deletedHistory,id))&&
       list(x.custom,e=>object(e)&&id(e.id))&&list(x.routines,e=>object(e)&&id(e.name)&&list(e.ids,id))&&
-      (x.library===undefined||list(x.library,e=>object(e)&&id(e.id)&&
+      (x.library===undefined||list(x.library,e=>object(e)&&id(e.id)&&(e.homeRule362===undefined||e.homeRule362===''||typeof Gear362==='undefined'||Gear362.parse(e.homeRule362).length>0)&&
         (e.locations===undefined||list(e.locations,k=>['home','out','gym'].includes(k)))&&
         ['fields','qualityOptions','alts','excluded'].every(k=>e[k]===undefined||list(e[k],id))))&&
       Array.isArray(x.levels)&&x.levels.length===G.length&&
@@ -165,7 +165,7 @@ const key='3urlf3n6lo5kbbd', redirect=new URL('./',location.href).href, path='/c
 const authKey='coach-dropbox-auth',baseKey='coach-sync-base',docKey='coach-v3',mixedKey='rg-mixed35';
 const pendingKey='rg-pending35',lastKey='rg-synced35',conflictKey='rg-conflicts35';
 const {eq,share,valid,merge}=RGSync35;
-const status=s=>document.getElementById('syncstatus').textContent=s;
+const status=s=>{document.getElementById('syncstatus').textContent=s;window.accountPaint362?.()};
 const detail=s=>document.getElementById('syncdetail35').textContent=s;
 function noStorage(){
   status('Lokale opslag niet beschikbaar');
@@ -174,7 +174,7 @@ function noStorage(){
   window.coachWrite35=()=>{throw Error('Opslag geblokkeerd')};
 }
 let store;
-try{store=localStorage}catch{noStorage();return}
+try{store=typeof spaces362==='undefined'?localStorage:spaces362.disk}catch{noStorage();return}
 const read=k=>{try{return JSON.parse(store.getItem(k))}catch{return null}};
 const snapshot=new Map();
 try{for(const k of [docKey,mixedKey])snapshot.set(k,store.getItem(k))}
@@ -183,7 +183,7 @@ let active=null,queued=false,timer,token='',expires=0,session=0,generation=0,con
 const linked=()=>!!read(authKey)?.refresh_token;
 const pending=()=>!!read(pendingKey);
 const offline=()=>navigator.onLine===false;
-const stale=()=>[docKey,mixedKey].some(k=>snapshot.get(k)!==store.getItem(k));
+const stale=()=>typeof spaces362!=='undefined'&&!spaces362.current()||[docKey,mixedKey].some(k=>snapshot.get(k)!==store.getItem(k));
 const changedElsewhere='Gewijzigd in een ander tabblad. Herlaad voordat je doorgaat.';
 const warnings=new Map();
 function storageNotice(){
@@ -207,6 +207,48 @@ function write(k,value){
   }
 }
 window.coachWrite35=write;
+function paint362(){
+ const who=document.getElementById('who362');
+ if(who)who.textContent=spaces362.name();
+ const panel=document.getElementById('acctDetail362');
+ if(panel)panel.textContent=[document.getElementById('syncstatus')?.textContent,document.getElementById('syncdetail35')?.textContent].filter(Boolean).join(' · ');
+}
+window.accountPaint362=paint362;
+function invalidate362(){
+ session++;queued=false;clearTimeout(timer);controller?.abort();token='';expires=0;
+}
+function block362(){
+ invalidate362();
+ window.coachWrite35=()=>{throw Error(changedElsewhere)};
+ if(document.body)document.body.innerHTML='<main><section><h2>Profiel gewijzigd</h2><p>Open de app opnieuw voor het actieve profiel.</p><button onclick="location.reload()">Herlaad</button></section></main>';
+}
+window.localTransfer362=async()=>{
+ if(!spaces362.profile||!spaces362.current()||!linked())return;
+ if(spaces362.activeWorkout())return alert('Rond je training eerst af.');
+ if(offline()||active||pending()||!read(lastKey))return alert('Synchroniseer dit account eerst online.');
+ try{
+ const raw=localStorage.getItem(docKey);
+ if(!raw)return alert('Geen lokaal profiel om over te nemen.');
+ const source=JSON.parse(raw);
+ if(!valid(source)||source.draft||JSON.parse(localStorage.getItem(mixedKey)||'null'))return alert('Controleer eerst de lokale gegevens en sluit open trainingen af.');
+ const existing=share(S),incoming=share(source);
+ // Only import additive records, never copy deletion markers or replace account data.
+ const next=JSON.parse(JSON.stringify(existing)),counts=[];
+ for(const k of ['history','custom','library','routines']){
+  const key=x=>k==='routines'?x.name:x.id,known=new Set(next[k].map(key));
+  const append=incoming[k].filter(x=>!known.has(key(x))&&(k!=='history'||!next.deletedHistory.includes(x.id)));
+  next[k].push(...append);counts.push(append.length)
+ }
+ for(const [k,item] of Object.entries(incoming.performance36||{}))if(!Object.hasOwn(next.performance36||{},k))next.performance36={...next.performance36,[k]:item};
+ if(!existing.history.length&&!existing.library.length&&!existing.routines.length&&!existing.planner){next.levels=incoming.levels;next.sets=incoming.sets;if(incoming.planner)next.planner=incoming.planner}
+ if(!valid(next))throw Error('Ongeldige combinatie');
+ if(eq(existing,next))return alert('Geen nieuwe gegevens gevonden.');
+ if(!confirm('Gegevens uit het lokale profiel kopiëren naar '+spaces362.name()+'?\nNieuwe registraties: '+counts[0]+'. Nieuwe bibliotheekitems: '+(counts[1]+counts[2])+'. Nieuwe routines: '+counts[3]+'. Ook ontbrekende voorkeuren en doelen gaan mee. Dit kan persoonlijke gegevens van een andere gebruiker bevatten. Alleen doorgaan als deze gegevens van jou zijn.'))return;
+ if(!spaces362.current()||stale()||localStorage.getItem(docKey)!==raw)throw Error(changedElsewhere);
+ write(docKey,JSON.stringify(next));S=next;refreshLibrary();coachChanged();show(4);await sync();
+ }catch(e){alert('Overname mislukt. '+e.message)}
+};
+
 function metadata(){
   const time=read(lastKey);
   const copies=read(conflictKey)||[];
@@ -215,7 +257,7 @@ function metadata(){
   detail([time?'Laatste synchronisatie op '+new Date(time).toLocaleString('nl-NL'):'',
     pending()&&linked()?'Lokale wijzigingen wachten op synchronisatie.':'',
     copies.length?'Bij gelijktijdige bewerking is een extra kopie op dit apparaat bewaard.':''
-  ].filter(Boolean).join(' '));
+  ].filter(Boolean).join(' '));paint362();
 }
 window.saveConflicts35=()=>{
   const data=read(conflictKey);
@@ -253,13 +295,26 @@ async function request(url,options){
 }
 const b64=a=>btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function exchange(params){let r=await request('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams({...params,client_id:key})});if(!r.ok)throw Error('Dropbox-autorisatie mislukt');return r.json()}
-window.connectDropbox=async()=>{if(offline())return status('Maak eerst verbinding met internet.');try{let verifier=b64(crypto.getRandomValues(new Uint8Array(48))),state=b64(crypto.getRandomValues(new Uint8Array(24)));sessionStorage.setItem('coach-pkce',JSON.stringify({verifier,state}));let challenge=b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));location.href='https://www.dropbox.com/oauth2/authorize?'+new URLSearchParams({client_id:key,response_type:'code',redirect_uri:redirect,code_challenge:challenge,code_challenge_method:'S256',state,token_access_type:'offline',scope:'files.metadata.read files.content.read files.content.write'})}catch(e){status(e.message)}};
+window.connectDropbox=async(switching=false)=>{
+ if(offline())return status('Maak eerst verbinding met internet.');
+ if(spaces362.activeWorkout())return alert('Rond je open training eerst af.');
+ if(!spaces362.current()||stale())return status(changedElsewhere);
+ if(linked()&&(pending()||active))return alert('Wacht tot de synchronisatie klaar is of kies Nu synchroniseren.');
+ if(linked()&&!confirm('Een ander Dropbox-account kiezen? De huidige gegevens blijven apart bewaard op dit apparaat. Je wordt opnieuw bij Dropbox aangemeld.'))return;
+ try{
+ const verifier=b64(crypto.getRandomValues(new Uint8Array(48))),state=b64(crypto.getRandomValues(new Uint8Array(24)));
+ const challenge=b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
+ sessionStorage.setItem('coach-pkce',JSON.stringify({verifier,state,space:spaces362.prefix,legacy:!!localStorage.getItem(authKey),time:Date.now()}));
+ location.href='https://www.dropbox.com/oauth2/authorize?'+new URLSearchParams({client_id:key,response_type:'code',redirect_uri:redirect,code_challenge:challenge,code_challenge_method:'S256',state,token_access_type:'offline',force_reapprove:'true',...(switching||linked()?{force_reauthentication:'true'}:{}),scope:'files.metadata.read files.content.read files.content.write'});
+ }catch{status('Aanmelden mislukt. Controleer of tijdelijke opslag beschikbaar is.')}
+};
 async function access(){
   if(token&&Date.now()<expires)return token;
   const a=read(authKey),started=session;
   if(!a?.refresh_token)throw Error('Dropbox koppelen');
   const t=await exchange({grant_type:'refresh_token',refresh_token:a.refresh_token});
   checkSession(started);
+  if(a.account_id&&t.account_id&&a.account_id!==t.account_id)throw Error('Dropbox-account komt niet overeen. Koppel opnieuw.');
   if(!t.access_token)throw Error('Dropbox opnieuw koppelen.');
   token=t.access_token;
   expires=Date.now()+(t.expires_in-60)*1000;
@@ -294,8 +349,14 @@ async function download(id){
 }
 function refresh(before,after){
   if(eq(before,after))return;
-  if(!eq(before.library,after.library))refreshLibrary();
+  const gear=x=>Object.fromEntries(Object.entries(x.performance36||{}).filter(([k])=>k.startsWith('gear362.')||k.startsWith('s37.')));
+  const inventory=!eq(gear(before),gear(after))||!eq(before.library,after.library)||!eq(before.levels,after.levels);
+  if(inventory)refreshLibrary();
   if(S.draft||MD||CD||document.querySelector('#view input:focus, #view select:focus'))return;
+  if(document.querySelector('#map37')){Skills37.open();return}
+  if(inventory&&document.querySelector('#rows37')){Skills37.manage();return}
+  if(inventory&&document.querySelector('#libList345')){library();return}
+  if(inventory&&document.getElementById('eqCount362')?.parentElement){Gear362.render();return}
   if(tab===3&&document.querySelector('#view h2')?.textContent==='Trainingslogboek'||
      tab===0&&document.querySelector('#view .tag')?.textContent==='VANDAAG'||
      tab===2&&document.getElementById('chartpick'))show(tab);
@@ -365,12 +426,19 @@ window.coachChanged=()=>{
 };
 window.syncNow=sync;
 window.disconnectDropbox=()=>{
-  if(!confirm('Dropbox ontkoppelen? Lokale gegevens blijven behouden.'))return;
-  session++;clearTimeout(timer);queued=false;controller?.abort();
-  for(const k of [authKey,baseKey,lastKey,pendingKey])store.removeItem(k);
-  token='';expires=0;idle();
+ if(!spaces362.current())return block362();
+ if(spaces362.activeWorkout())return alert('Rond eerst de open training af.');
+ if(!confirm((pending()?'Er staan nog lokale wijzigingen klaar. ':'')+(spaces362.profile?'Dropbox ontkoppelen en terug naar het lokale profiel? Je accountgegevens blijven apart op dit apparaat.':'Bestaande koppeling verbreken? Gegevens blijven in je lokale profiel.')))return;
+ invalidate362();
+ try{
+  localStorage.removeItem(authKey);
+  if(spaces362.profile){localStorage.removeItem(spaces362.activeKey);location.replace(redirect);return}
+  for(const k of [baseKey,lastKey,pendingKey])store.removeItem(k);
+  idle();if(tab===4)show(4);
+ }catch{status('Ontkoppelen niet voltooid. Controleer de lokale opslag.')}
 };
 addEventListener('storage',e=>{
+  if(!spaces362.current())return block362();
   if(e?.key===authKey){session++;controller?.abort();token='';expires=0;idle()}
   if(stale()){
     warnings.set('tab',changedElsewhere);storageNotice();status(changedElsewhere);
@@ -386,11 +454,16 @@ setInterval(()=>{if(!document.hidden&&!active&&linked())sync()},30000);
   if(p.has('code')||p.has('error')){
     try{
       const saved=JSON.parse(sessionStorage.getItem('coach-pkce'));
-      if(!saved||saved.state!==p.get('state')||!p.has('code'))throw Error('Autorisatie geannuleerd of ongeldig');
+      if(!saved||!saved.state||!saved.verifier||!Number.isFinite(saved.time)||Date.now()-saved.time>900000||saved.state!==p.get('state')||!p.has('code'))throw Error('Autorisatie geannuleerd of ongeldig');
       const t=await exchange({grant_type:'authorization_code',code:p.get('code'),code_verifier:saved.verifier,redirect_uri:redirect});
-      if(!t.refresh_token)throw Error('Geen offline toegang ontvangen');
-      write(authKey,JSON.stringify({refresh_token:t.refresh_token}));
-      store.removeItem(baseKey);store.removeItem(lastKey);
+      if(!t.refresh_token||typeof t.account_id!=='string'||!t.account_id.trim())throw Error('Dropbox gaf geen bruikbare accountidentiteit. Geen gegevens overgedragen.');
+      if(!spaces362.current()||stale()||spaces362.activeWorkout()||saved.space!==spaces362.prefix||saved.legacy!==!!localStorage.getItem(authKey))throw Error('Profiel of gegevens veranderd tijdens aanmelden. Probeer opnieuw.');
+      const next={account_id:t.account_id,refresh_token:t.refresh_token};
+      invalidate362();
+      localStorage.setItem(spaces362.activeKey,JSON.stringify(next));
+      try{localStorage.removeItem(authKey)}catch{}
+      location.replace(redirect);
+      return;
     }catch(e){status(e.message);return}
     finally{
       try{sessionStorage.removeItem('coach-pkce')}catch{/* Storage is disabled. */}

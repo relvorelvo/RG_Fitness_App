@@ -4,7 +4,12 @@ const mixedClone35=x=>JSON.parse(JSON.stringify(x));
 function mixedNative35(p){let e=libRows().find(x=>x.id===p.exerciseId);if(!e)throw Error('Oefening niet beschikbaar: '+p.exerciseId);if(p.form==='Cardio'){let x=cNew(e.name);x.minutes=p.minutes;x.rpe='';return x}if(p.form==='Mobiliteit'){let x=mobNew(e.id);x.sets=Array.from({length:p.sets},(_,i)=>mixedClone35(x.sets[i]||x.sets[0]));return x}let n=makeItem({...advice(e),sets:p.sets,target:p.target??e.min,weight:p.weight??e.weight});n.skip=false;return n;}
 function mixedPersist35(silent=false){mixedClock35?.flush();try{const write=typeof window!=='undefined'&&window.coachWrite35;
 if(write)write('rg-mixed35',JSON.stringify(mixed35));else (typeof disk36==='undefined'?localStorage:disk36).setItem('rg-mixed35',JSON.stringify(mixed35));return true}catch(e){console.warn(e);if(!silent)alert("Slimme training kon niet lokaal worden opgeslagen.");return false}}
-function mixedStart35(){if(mixed35||S.draft||MD||CD)return alert('Rond eerst de open training af.');if(!smartProposal35?.items.length)return;if(!confirm('Slimme training starten?'))return;try{refreshLibrary();mixed35={id:uid(),analysis36:{planned:smartProposal35.estimatedMinutes,original:smartProposal35.original36||[],accepted:smartProposal35.items.map(i=>[i.exerciseId,i.sets,i.minutes,i.estimatedMinutes]),actions:[]},epochs:{...S.planner?.resetAt},removed:[...new Set(smartProposal35.removed||[])],startedAt:new Date().toISOString(),options:mixedClone35(smartOptions35),index:0,warmup:{minutes:smartProposal35.warmupMinutes||0,status:"open"},items:smartProposal35.items.map(mixedBuild35)};if(!mixedPersist35()){mixed35=null;return}mixedOverview35()}catch(e){mixed35=null;alert(e.message)}}
+function mixedStart35(){if(mixed35||S.draft||MD||CD)return alert('Rond eerst de open training af.');if(!smartProposal35?.items.length)return;
+if(typeof Gear362!=='undefined'){
+ const current=libRows();
+ if(smartProposal35.items.some(i=>!current.some(e=>e.active&&e.id===i.exerciseId&&e.locations.includes(smartOptions35.location)&&Skills37.allowed(e)&&e.name===i.name)))return alert('Je materiaal of bibliotheek is gewijzigd. Maak opnieuw een voorstel.')
+}
+if(!confirm('Slimme training starten?'))return;try{refreshLibrary();mixed35={id:uid(),analysis36:{planned:smartProposal35.estimatedMinutes,original:smartProposal35.original36||[],accepted:smartProposal35.items.map(i=>[i.exerciseId,i.sets,i.minutes,i.estimatedMinutes]),actions:[]},epochs:{...S.planner?.resetAt},removed:[...new Set(smartProposal35.removed||[])],startedAt:new Date().toISOString(),options:mixedClone35(smartOptions35),index:0,warmup:{minutes:smartProposal35.warmupMinutes||0,status:"open"},items:smartProposal35.items.map(mixedBuild35)};if(!mixedPersist35()){mixed35=null;return}mixedOverview35()}catch(e){mixed35=null;alert(e.message)}}
 function mixedDetach35(){
   if(mixedClock35?.running()){
     mixedClock35.select(null);
@@ -39,7 +44,7 @@ function mixedTrim35(x){x.omitted=(x.omitted||0)+mixedRemaining35(x);let n=x.nat
 function mixedSkip35(){
   mixedClock35?.select(null);
   if(!confirm('Alleen resterende onderdelen overslaan?'))return mixedSyncClock35();mixedTrim35(mixedCurrent35());mixedNext35()}
-function mixedPick35(){mixedDetach35();let x=mixedCurrent35(),e=libRows().find(e=>e.id===x.plan.exerciseId);mixedChoices35=libRows().filter(a=>a.active&&a.locations.includes(mixed35.options.location)&&a.id!==e.id&&linked345(e,a)&&SmartPlanner.form(a)===x.plan.form);v.innerHTML=`<section><h2>Alternatieven</h2>${mixedChoices35.map((a,i)=>`<button class="full alt" onclick="mixedReplace35(${i})">${esc(a.name)}</button>`).join('')||'Geen gekoppelde alternatieven.'}<button onclick="mixedRender35()">Terug</button></section>`}
+function mixedPick35(){mixedDetach35();let x=mixedCurrent35(),e=libRows().find(e=>e.id===x.plan.exerciseId);mixedChoices35=libRows().filter(a=>(typeof Skills37==='undefined'||Skills37.allowed(a))&&a.active&&a.locations.includes(mixed35.options.location)&&a.id!==e.id&&linked345(e,a)&&SmartPlanner.form(a)===x.plan.form);v.innerHTML=`<section><h2>Alternatieven</h2>${mixedChoices35.map((a,i)=>`<button class="full alt" onclick="mixedReplace35(${i})">${esc(a.name)}</button>`).join('')||'Geen gekoppelde alternatieven.'}<button onclick="mixedRender35()">Terug</button></section>`}
 function mixedReplace35(i){let x=mixedCurrent35(),e=mixedChoices35[i],remaining=mixedRemaining35(x);if(!remaining)return alert('Geen resterende sets.');let p=smartPlan35({...mixed35.options,allowed:[x.plan.form],required:[],avoid:[],fixed:[{exerciseId:e.id}],minutes:5}).items.find(a=>a.exerciseId===e.id);if(!p)return alert('Alternatief niet beschikbaar.');p.sets=remaining;if(p.form==='Cardio')p.minutes=x.plan.minutes;p.locked=false;
 p.choice=Learning35.choose(x.plan,true,!!mixedCompleted35(x));
 let next=mixedBuild35(p);
@@ -88,14 +93,16 @@ function mixedFinish35(){
   if(!confirm('Training afronden? Alleen afgeronde prestaties worden opgeslagen.'))return mixedOverview35();
   const id=mixed35.id;
   if(!S.history.some(h=>h.mixedId===id)){
-    const levels=[...S.levels], length=S.history.length;
+    const levels=[...S.levels], length=S.history.length,profile37=S.performance36;
     const date=new Date().toISOString();
     mixedSkills35(groups);
     for(const [type,g] of Object.entries(groups))if(g.entries.length||g.skipped.length)
       S.history.push({id:uid(),mixedId:id,analysis36:mixed35.analysis36,date,startedAt:mixed35.startedAt,type,
         place:mixed35.options.location,context:{energy:mixed35.options.energy},
         warmup:mixedClone35(mixed35.warmup||null),...g});
+    if(typeof Skills37!=='undefined')Skills37.consume(Object.values(groups).flatMap(g=>g.entries),mixed35.options.location);
     if(save()===false){
+      S.performance36=profile37;
       S.history.length=length;
       S.levels=levels;
       return mixedOverview35();
@@ -119,7 +126,7 @@ function mixedWarmupHTML35(){let w=mixed35.warmup;if(!w?.minutes)return '';retur
 <p>Gemeten · <span id="mixedWarmTime35">${smartDuration35(w.activeMs)}</span></p>
 ${w.status==='open'?'<button class="full alt" id="mixedWarmButton35" onclick="mixedWarmClock35()">Start tijdmeting warming-up</button>':''}<button class="alt" onclick="mixedWarmup35('done')">${w.status==='done'?'✓ Afgerond':'Afgerond'}</button><button class="alt" onclick="mixedWarmup35('skip')">${w.status==='skip'?'✓ Overgeslagen':'Overslaan'}</button></div>`}
 function mixedWarmup35(status){mixed35.warmup.status=status;mixedPersist35();mixedOverview35()}
-function mixedSkills35(groups){let seen=new Set();for(let g of Object.values(groups))for(let e of g.entries){if(e.group===undefined||e.autoProgress===false||seen.has(e.group)||!G[e.group]||S.levels[e.group]!==e.level)continue;seen.add(e.group);let p=last(e.id);if((typeof D36==='undefined'||D36.gate(e))&&e.effort==='easy'&&e.sets>=3&&Math.min(...e.reps)>=e.max&&e.level<G[e.group].l.length-1){if(!mobilityReady(e.group,e.level+1).ok){alert('Volgende variant: mobiliteit nog niet bevestigd of beperkt.');continue}if(e.group===4&&e.level>=3&&!confirm('Volgende handstandvariant vereist veilige techniek. Doorgaan?'))continue;S.levels[e.group]++}else if(p?.level===e.level&&Math.min(...p.reps)<e.min&&Math.min(...e.reps)<e.min&&e.effort!=='pain')S.levels[e.group]=Math.max(0,e.level-1)}}
+function mixedSkills35(groups){let seen=new Set();for(let g of Object.values(groups))for(let e of g.entries){if(e.group===undefined||e.autoProgress===false||seen.has(e.group)||!G[e.group]||S.levels[e.group]!==e.level)continue;seen.add(e.group);let p=last(e.id);if((typeof D36==='undefined'||D36.gate(e))&&e.effort==='easy'&&e.sets>=3&&Math.min(...e.reps)>=e.max&&e.level<G[e.group].l.length-1){if(!mobilityReady(e.group,e.level+1).ok){alert('Volgende variant: mobiliteit nog niet bevestigd of beperkt.');continue}if(e.group===4&&e.level>=3&&!confirm('Volgende handstandvariant vereist veilige techniek. Doorgaan?'))continue;if(typeof Skills37==='undefined'||!Skills37.deleted("lv37-h"+e.group+"-"+(e.level+1)))S.levels[e.group]++}else if(p?.level===e.level&&Math.min(...p.reps)<e.min&&Math.min(...e.reps)<e.min&&e.effort!=='pain')if(typeof Skills37==='undefined'||!Skills37.deleted("lv37-h"+e.group+"-"+(e.level-1)))S.levels[e.group]=Math.max(0,e.level-1)}}
 function mixedMutation35(){
   if(mixedAttached35){mixedSyncClock35();mixedPersist35()}
 }
