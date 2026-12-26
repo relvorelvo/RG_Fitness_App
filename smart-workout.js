@@ -1,3 +1,4 @@
+const snapshot374=e=>({kind:e.kind,bilateral:!!e.bilateral,area:e.area||'',qualityOptions:[...(e.qualityOptions||(e.q&&typeof mobQuality!=='undefined'&&mobQuality[e.q])||[])]});
 /* Step 4: mixed session coordinator. Native registration objects are retained. */
 let mixed35=null,mixedAttached35=false,mixedChoices35=[];
 const mixedClone35=x=>JSON.parse(JSON.stringify(x));
@@ -68,7 +69,7 @@ function mixedEntries35(){
       const e=mobilityCatalog.find(e=>e.id===n.id);
       const sets=n.sets.filter(s=>e&&s.done&&mobValid(e,s));
       omitted+=n.sets.length-sets.length;
-      if(sets.length)entry={id:e.id,name:e.name,type:'mobility',mobMode:'train',mobSets:sets,note:mobNote(e,sets)};
+      if(sets.length)entry={id:e.id,name:e.name,type:'mobility',mobMode:'train',mobInfo374:snapshot374(e),mobSets:sets,note:mobNote(e,sets)};
     }else{
       const sets=n.setData.filter(s=>s.done&&validSet(s,n));
       omitted+=n.setData.length-sets.length;

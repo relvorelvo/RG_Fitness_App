@@ -185,7 +185,7 @@ function edit(id){
  libPick=Gear362.catalogue();let i=libPick.findIndex(e=>e.skill37===id);if(i<0)return manage();
  libCat=libPick[i].cat==='mob'?'mob':libPick[i].locations.includes('home')?'home':'gym';libOpen(i)
 }
-function open(manager=false,queueFirst=false,embed=false,goalPick=null){
+function open(manager=false,queueFirst=false,embed=false,goalPick=null,focus373=''){
  const rows=libRows(),raw=Gear362.catalogue(),index=new Map(rows.map(e=>[e.skill37,e]));
  let list=[],nodes={},stars=new Set(),planned=new Map(),progress=new Map(),scores=new Map();
  for(let n of specs){
@@ -546,7 +546,7 @@ function render(){
  }else if(s==='try'){
  summary=tryCard(n,true)+addButton(n,'Proef inplannen  +');
  }else if(s==='mob'){
- summary='<strong>Aanbevolen mobiliteit</strong><p>Deze oefening ondersteunt de route en is geen verplichte test.</p>'+addButton(n,'Inplannen  +')+'<small>Ondersteunt</small>'+list.filter(x=>x.mob===n.id||x.id===n.ref).map(x=>linked(x)).join('')
+ summary='<strong>Aanbevolen mobiliteit</strong><p>Deze oefening ondersteunt de route en is geen verplichte test.</p>'+addButton(n,'Inplannen  +')+(manager||goalPick?'':'<button class="routeFocus" data-joint374="'+n.id+'">Naar gewrichtskaart</button>')+'<small>Ondersteunt</small>'+list.filter(x=>x.mob===n.id||x.id===n.ref).map(x=>linked(x)).join('')
  }else{
  summary=current(n)+addButton(n,'Inplannen  +');
  let follow=next.filter(x=>x.state==='try');
@@ -607,7 +607,7 @@ function find(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
- if(b.hasAttribute('data-hide37'))return hideHere(selected);if(b.hasAttribute('data-edit37'))return edit(selected);if(b.hasAttribute('data-level37'))return setLevel(nodes[selected]);if(d.line){showPath(d.line);if(touch())el('stage').scrollIntoView({block:'start'})}
+ if(d.joint374&&nodes[d.joint374])return D36.goMob374(nodes[d.joint374].entry.id);if(b.hasAttribute('data-hide37'))return hideHere(selected);if(b.hasAttribute('data-edit37'))return edit(selected);if(b.hasAttribute('data-level37'))return setLevel(nodes[selected]);if(d.line){showPath(d.line);if(touch())el('stage').scrollIntoView({block:'start'})}
  else if(d.goto)select(d.goto);else if(d.plan)plan(d.plan);
  else if(d.place){if(!activeQueue||d.place==='home'&&!dest(nodes[activeQueue]))return;if(!schedule(activeQueue,d.place))return;planned.set(activeQueue,d.place);render();queue()}
  else if(d.remove){if(!nodes[d.remove])return cancelHidden(d.remove);if(!schedule(d.remove,""))return;planned.delete(d.remove);render();queue()}
@@ -660,7 +660,7 @@ svg.onkeydown=e=>{
  if(k==='+'||k==='=')zoom(1.25);else if(k==='-')zoom(.8);else if(k==='Home')fit();else if(k.startsWith('Arrow')){mode='manual';tx+=(k==='ArrowLeft'?60:k==='ArrowRight'?-60:0);ty+=(k==='ArrowUp'?60:k==='ArrowDown'?-60:0);move()}else return;
  e.preventDefault()
 };
-svg.onfocusin=e=>{if(e.target.dataset.node&&e.target.matches(':focus-visible')&&mode!=='fit')focusNode(nodes[e.target.dataset.node])};const resize=()=>{if(mode==='fit')fit();else if(mode==='body')centerBody();else if(mode==='branch')branch(group,chosenRoute);else if(mode==='line')showPath(selected);else if(mode==='node')focusNode(nodes[selected]);else move()};render();home();if(queueFirst)queue();const ro=new ResizeObserver(()=>{if(!host.isConnected){ro.disconnect();return}resize()});ro.observe(svg);
+svg.onfocusin=e=>{if(e.target.dataset.node&&e.target.matches(':focus-visible')&&mode!=='fit')focusNode(nodes[e.target.dataset.node])};const resize=()=>{if(mode==='fit')fit();else if(mode==='body')centerBody();else if(mode==='branch')branch(group,chosenRoute);else if(mode==='line')showPath(selected);else if(mode==='node')focusNode(nodes[selected]);else move()};render();home();if(focus373&&nodes[focus373])select(focus373);if(queueFirst)queue();const ro=new ResizeObserver(()=>{if(!host.isConnected){ro.disconnect();return}resize()});ro.observe(svg);
  }
  mount(shadow);
 }

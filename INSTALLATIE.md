@@ -1,15 +1,54 @@
-# RG Fitness App 3.7.2 · Vier thema’s
+# RG Fitness App 3.7.4 · Mobiliteit en gewrichtskaart
 
-## Bijwerken vanaf 3.7.1
+## Bijwerken vanaf 3.7.3
 
 1. Rond open trainingen af, synchroniseer beide apparaten en bewaar via Meer → Gegevensbeheer → Exporteer back-up een aparte JSON-kopie. Laat de sitegegevens en de bestaande Dropbox-koppeling staan.
-2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem ook de nieuwe themes.css en themes.js mee. INSTALLATIE.md hoeft niet online.
+2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem ook themes.css en themes.js mee. INSTALLATIE.md hoeft niet online.
 3. Publiceer alle appbestanden samen in één commit. Behoud .nojekyll, beide pictogrammen en de bestaande Pages-instellingen. Wijzig de regeleinden niet. De offlinecache vergelijkt de bestanden met een controlegetal per bestand.
 4. Houd de Dropbox-redirect op https://relvorelvo.github.io/RG_Fitness_App/ inclusief de afsluitende slash. Je hoeft geen nieuwe Dropbox-app te maken of een back-up te importeren.
-5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.7.2 tonen.
+5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.7.4 tonen.
 6. Klap de synchronisatiestatus bovenaan uit en wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer je laatste training. Als de installatie onvolledig blijft, controleer of alle bestanden samen gepubliceerd zijn en het oorspronkelijke formaat hebben. Wis geen sitegegevens om een oude versie te vervangen.
 
-## Wat is er veranderd?
+## Gewrichtskaart in 3.7.4
+
+Open Progressie → Mobiliteit en tik op een punt of een regionaam. Op de telefoon staan de details onder de kaart. Op een breed scherm staan ze ernaast. Je kunt tussen voor- en achterkant wisselen. Periode en locatie bovenaan begrenzen de weergegeven historie.
+
+| Weergave | Betekenis |
+| --- | --- |
+| Verloop | Eerste en laatste geldige testresultaat van dezelfde meting in de gekozen periode. ↑ is hoger, ↓ lager, = gelijk en ↕ een tegengestelde verandering per kant. 1 betekent één meting en – betekent geen meting. |
+| Links en rechts | De laatste geldige meting van beide kanten. ≠ betekent verschil en = gelijk. Bij afstanden zie je ook het verschil in centimeter. Posities worden met hun eigen omschrijving weergegeven. |
+| Oefendagen | Elke datum met een uitgevoerde oefening voor die regio telt één keer. Een deep squat hold telt mee bij heupen én enkels. Een losse meting telt hier niet mee. |
+
+De kaart gebruikt de actieve oefeningen uit jouw bibliotheek. Een specifieke test gaat voor een gedeelde test als beide gegevens hebben. Bij Enkels staat daarom de Knee-to-wall meting vooraan. Selecteer een andere test om de eigen resultaten en grafiek te bekijken. De pijlen op de kaart blijven gebaseerd op de voorkeursmeting per regio. Bij meerdere sets geldt de beste geldige waarde per kant. Een uitroepteken markeert een pijnmelding bij de laatste test. Sets met pijn tellen niet mee bij het bepalen van het meetresultaat. De kaart beschrijft je registraties en geeft geen oordeel over de gezondheid van een gewricht.
+
+### Vanuit de kaart aan de slag
+
+- Selecteer een regio en kies onder Metingen of Oefeningen wat je wilt doen. Gebruik Bekijk grafiek om direct naar de interactieve grafiek te springen. Een oefenduur in seconden en een meting van het bereik hebben elk hun eigen verloop.
+- Controleer de startlocatie. Een actief locatiefilter bepaalt ook waar je start. De app controleert of de oefening daar beschikbaar is. Bij een open training blijft de invoer bewaard en start er geen nieuwe sessie.
+- Start meting opent een losse test met lege invoervelden. Start oefening gebruikt je bestaande mobiliteitstraining. Je kunt onderdelen toevoegen en sluit af met Training afronden. De kaart is ook bereikbaar via Trainen → Mobiliteit → Kies op de gewrichtskaart.
+- Kies Doel instellen om een persoonlijk doel te maken. Voor metingen met twee kanten kies je links, rechts of beide. Bij Shoulder circles registreer je de draairichtingen voorwaarts en achterwaarts. Doelen volgen de volledige historie. Via Progressie → Doelen → + Nieuw doel → Mobiliteit kun je eveneens op de kaart kiezen.
+- Open Gerelateerde skills om de bijbehorende stap op de skillkaart te bekijken. Kies op de skillkaart een zichtbare mobiliteitsoefening en tik op Naar gewrichtskaart om terug te springen.
+
+### Eigen metingen en oudere gegevens
+
+Vul bij een eigen mobiliteitsoefening in Oefeningenbeheer het lichaamsgebied in. Bij Doel kun je ‘meting’ invullen om een test te maken. De kaart kent standaard schouders, bovenrug, rug, polsen, heupen, heupflexoren, hamstrings en enkels. Nek, ellebogen en knieën verschijnen zodra er bijbehorende actieve oefeningen zijn. Afwijkende namen blijven via Regio kiezen vindbaar.
+
+Nieuwe registraties bewaren de meetvorm, zijden en eventuele positieopties. Een gewijzigde meetvorm kan daardoor apart blijven van eerdere registraties. Historie van vóór 3.7.4 bevat die informatie niet altijd. De app gebruikt in dat geval de huidige oefeningsinstellingen. Maak bij verandering van eenheid of positieschaal bij voorkeur een nieuwe oefening. Een back-up van je oude gegevens blijft verstandig.
+
+## Persoonlijk dashboard uit 3.7.3
+
+Veeg op een smal scherm horizontaal door de tabbladen bovenaan. Tik op de periode om de datums, locatie of vergelijking te veranderen. De vorige periode is direct voorafgaand en even lang. Bij de laatste vijf metingen per oefening kunnen de datums per variant verschillen.
+
+- **Overzicht** telt een gecombineerde training één keer. De cirkel toont trainingen per locatie. Tik op een locatie om te filteren en tik opnieuw om het filter op te heffen. De gemeten tijd is de som van opgeslagen sessietijden. Rust tussen sets telt mee zolang de oefening open blijft. Expliciete pauzes, tijd op de achtergrond en het trainingsoverzicht tellen bij slimme trainingen niet mee. De timer voor de warming-up moet gestart zijn om die tijd te registreren. Trainingen zonder tijdmeting verhogen alleen de aantallen. Het aantal records telt verbeterde meetwaarden, ook als je tijdens dezelfde training meerdere records behaalt. Je eerste meting is een uitgangswaarde.
+- **Oefeningen** opent een grafiek per variant. Kies een meetwaarde en tik op een punt om de datum en werksets te zien. Onder Sets vergelijken kies je een eerdere of latere uitvoering. Krachttrend gebruikt de geschatte 1RM bij maximaal twaalf herhalingen. Setbehoud vergelijkt het gemiddelde van de vervolgsets met de eerste set bij gelijk gewicht. Bij 10, 9 en 7 herhalingen is dat 80%. De tweede lijn kan een andere waarde of oefening laten zien. Bij relatieve verandering begint elke lijn bij 0%. De meetpunten tonen de oorspronkelijke waarden, ook bij een trendlijn. De datumknop opent de historie.
+- **Cardio** houdt apparaten en programma’s apart. De conditietrend vergelijkt de eerste en laatste beschikbare prestatie bij dezelfde duur, weerstand en helling als de laatste registratie. RPE is de ervaren inspanning. Onder Instellingen kun je de selectie verfijnen. Bij een handmatige vergelijking met een ander profiel gelden de extra filters voor de eerste lijn.
+- **Mobiliteit** groepeert per regio. Bij bilaterale metingen zie je links en rechts op één schaal en het absolute verschil. Bij een gekoppelde, zichtbare skill kun je naar de kaart springen.
+- **Statistieken** toont de gekozen periode en een kalender met eigen maand- en jaarbediening. De kalender volgt het locatiefilter. Tik op een dag voor de trainingen en records. De jaarweergave begint bovenaan met maandag en is horizontaal schuifbaar. De kleur geeft per dag de gekozen maat weer. Zware werksets en ervaren cardio-inspanning hebben elk een eigen schaal. Dagen zonder registratie zijn geen bewijs dat je rust hebt genomen. Een geoefende skill is niet automatisch behaald.
+- **Coach** koppelt observaties aan concrete prestaties. Bekijk de meetpunten of maak waar beschikbaar een voorstel met extra aandacht voor de spiergroep. De coach past je planning nooit vanzelf aan.
+- **Doelen** toont open en behaalde doelen. De ring en balk volgen het beste geldige resultaat over de volledige historie. Ook de skillstatus blijft over alle perioden zichtbaar.
+- **Inrichting** biedt Basis, Compact, Analyse en Skills. Gebruik de greep of de pijlen voor de volgorde. Toon of verberg kaarten en kies Breed of Half voor de pc. Op de telefoon staan alle kaarten onder elkaar. Het voorbeeld volgt direct je wijzigingen. De kaartindeling, favorieten en standaardperiode vallen onder je profiel en gaan mee via de bestaande Dropbox-synchronisatie. Als je tegelijk op twee apparaten een indeling wijzigt, geldt de laatst opgeslagen indeling. Het kleurthema blijft lokaal.
+
+## Weergave en trainingen uit 3.7.2
 
 Onder Meer → Weergave kies je een visueel thema. De miniaturen tonen de kleuren en het beeld op Home. Het vinkje geeft je huidige keuze aan. De stijl wijzigt meteen.
 
@@ -68,7 +107,7 @@ Ga naar Meer → Oefeningen en routines → Skillkaart beheren. Zoek op naam of 
 2. Deactiveren in de editor haalt de oefening ook uit de trainingskeuze. Via de bibliotheek kun je haar weer activeren.
 3. Uit app verwijderen vraagt bevestiging en verwijdert de oefening voor je profiel uit de bibliotheek, kaart en volgende trainingen. Eerdere registraties blijven onderdeel van je historie. Sluit open trainingen eerst af. Bij verwijdering van je huidige standaardniveau kiest de app waar mogelijk de eerdere stap. Bij een onderbroken reeks kun je het juiste niveau zelf instellen. Voor terugzetten van een verwijderde oefening heb je een eerdere back-up nodig. Controleer bij import welke verwijderingen je wilt terugdraaien.
 
-De wijzigingen gaan met de gewone Dropbox-synchronisatie mee naar andere apparaten op hetzelfde profiel. Gebruik overal versie 3.7.2. Oudere versies herkennen de nieuwe gegevens niet.
+De wijzigingen gaan met de gewone Dropbox-synchronisatie mee naar andere apparaten op hetzelfde profiel. Gebruik overal versie 3.7.4. Oudere versies herkennen de nieuwe gegevens niet.
 
 ## Een eigen profiel per browser
 
@@ -95,14 +134,15 @@ Ga naar Meer → Mijn trainingsomgeving → Mijn thuismateriaal. Vloer en lichaa
 
 ## Controle na installatie
 
-1. Wissel op de telefoon en pc van thema en heropen de app. Controleer of ieder apparaat zijn eigen keuze onthoudt.
-2. Controleer op de skillkaart je sterdoel, huidige niveau, labels en mobiliteitsfilter. Bekijk ook de spierkaart en een grafiek met meetpunten.
-3. Probeer in Meer → Demonstratiemodus → Normale maand een training. Voeg zo nodig een tweede werkset toe. Rond de eerste af en wissel tussen de volgende set en Alle. Wijzig zo nodig de eerste set en rond die opnieuw af.
-4. Controleer in je eigen profiel of de historie en de Dropbox-koppeling kloppen. Wacht op de melding voor offline gebruik en heropen de app zonder netwerk.
+1. Controleer het versienummer via Meer → Over de app. Controleer je laatste eigen training en synchronisatiestatus. Laat de app eerst online bijwerken.
+2. Open Meer → Demonstratiemodus → Normale maand. Deze voorbeeldgegevens staan los van je eigen profiel.
+3. Kies Progressie → Mobiliteit → Enkels → Knee-to-wall meting. Bij 30 dagen en alle locaties zie je links 4 → 8 cm en rechts 3 → 7 cm. Het verschil blijft 1 cm. Onder Oefendagen zie je 6 dagen voor de enkels.
+4. Kies Links en rechts → Heupflexoren. Vergelijk beide posities. Probeer ook de achterkant van de kaart en de koppeling met de skillkaart.
+5. Voeg in de demo een enkelmeting toe en controleer de grafiek. De demo wordt bij herladen opnieuw gestart. Ga terug naar je eigen gegevens en controleer offline openen na de melding dat de app beschikbaar is.
 
 ## Uitgevoerde controles
 
-- 297 technische en regressiecontroles in Node, inclusief 40 extra controles voor thema’s, gegevensbehoud en setbediening. De synchronisatietests gebruiken een gesimuleerde Dropbox-omgeving.
-- 408 geslaagde Chromium-controles met voorbeeldgegevens. De vier stijlen zijn op 320, 390 en 1280 pixels getest. De eerdere controles voor doelen, routines en skills zijn op 360, 412 en 1200 pixels uitgevoerd.
-- De lokale testserver voegt een script aan index.html toe. De originele integriteitscontrole weigerde die aangepaste pagina. Voor de browsercontrole van de installatie is een aparte testkopie gebruikt met het controlegetal van de door die server geleverde pagina. Alle twaalf bestanden kwamen in de cache en Bries bleef na herladen actief. De ZIP bevat de productieversie met de originele controlegetallen. De bestanden uit de ZIP zijn afzonderlijk vergeleken met het cachemanifest.
-- Publicatie op GitHub Pages, synchronisatie met een echt Dropbox-account en controles op fysieke Android- en Windows-apparaten vallen buiten deze tests.
+- 381 technische controles in Node, inclusief 35 nieuwe voor mobiliteit. Gecontroleerd zijn onder meer een leeg profiel, nulwaarden, pijnmeldingen, oude en nieuwe meetvormen, locatiebeperkingen, eigen tests, bescherming van lopende trainingen en synchronisatieformaat.
+- 1.032 controles in Chromium met demonstratiegegevens. Op 320, 390 en 1280 pixels zijn in vier thema’s 216 controles voor de gewrichtskaart, 408 dashboardcontroles en 288 controles van thema’s en bestaande schermen uitgevoerd. Nog 120 controles voor doelen, routines en skills draaiden op 360, 412 en 1200 pixels.
+- De synchronisatie en offlinefunctionaliteit zijn technisch getest met gesimuleerde Dropbox- en serviceworkeromgevingen. De twaalf bestanden in het offlinecachemanifest zijn na het uitpakken op hun controlegetallen gecontroleerd.
+- Geen publicatie op GitHub Pages of tests met een live Dropbox-account of fysieke Windows- en Android-apparaten uitgevoerd.
