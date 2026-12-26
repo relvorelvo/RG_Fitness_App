@@ -1,14 +1,34 @@
-# RG Fitness App 3.7.1
+# RG Fitness App 3.7.2 · Vier thema’s
 
-## Bijwerken vanaf 3.7.0
+## Bijwerken vanaf 3.7.1
 
-1. Rond open trainingen af en synchroniseer je apparaten. Bewaar via Meer → Gegevensbeheer → Exporteer back-up een aparte JSON-kopie. Laat de sitegegevens en de bestaande Dropbox-koppeling staan.
-2. Sluit de app en oude tabbladen op beide apparaten. Pak het archief uit en vervang in de bestaande publicatiemap van relvorelvo/RG_Fitness_App de bestanden op hetzelfde niveau als index.html. Zet index.html, alle zeven JavaScript-bestanden inclusief skills.js en sw.js, de manifest.webmanifest en beide pictogrammen in één commit. Behoud .nojekyll. Dit document hoeft niet online. Bewaar de bestanden ongewijzigd, inclusief regeleinden, vanwege de integriteitscontrole van de offlinecache.
-3. Behoud de Pages-instellingen en de exacte Dropbox-redirect https://relvorelvo.github.io/RG_Fitness_App/ inclusief de afsluitende slash.
-4. Wacht tot de publicatie gereed is. Open de URL online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten 3.7.1 gebruiken voordat je nieuwe instellingen wijzigt.
-5. Controleer je meest recente training en de laatste synchronisatie. Een bestaande koppeling uit 3.7.0 werkt verder met de bestaande lokale gegevens. Je hoeft geen back-up te importeren.
+1. Rond open trainingen af, synchroniseer beide apparaten en bewaar via Meer → Gegevensbeheer → Exporteer back-up een aparte JSON-kopie. Laat de sitegegevens en de bestaande Dropbox-koppeling staan.
+2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem ook de nieuwe themes.css en themes.js mee. INSTALLATIE.md hoeft niet online.
+3. Publiceer alle appbestanden samen in één commit. Behoud .nojekyll, beide pictogrammen en de bestaande Pages-instellingen. Wijzig de regeleinden niet. De offlinecache vergelijkt de bestanden met een controlegetal per bestand.
+4. Houd de Dropbox-redirect op https://relvorelvo.github.io/RG_Fitness_App/ inclusief de afsluitende slash. Je hoeft geen nieuwe Dropbox-app te maken of een back-up te importeren.
+5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.7.2 tonen.
+6. Klap de synchronisatiestatus bovenaan uit en wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer je laatste training. Als de installatie onvolledig blijft, controleer of alle bestanden samen gepubliceerd zijn en het oorspronkelijke formaat hebben. Wis geen sitegegevens om een oude versie te vervangen.
 
-## Nieuw in 3.7.1
+## Wat is er veranderd?
+
+Onder Meer → Weergave kies je een visueel thema. De miniaturen tonen de kleuren en het beeld op Home. Het vinkje geeft je huidige keuze aan. De stijl wijzigt meteen.
+
+| Thema | Startscherm | Skillkaart |
+| --- | --- | --- |
+| Mint | Donkerblauw en zachte mintgroene lijnen | Lichtgevende cirkels |
+| Daglicht | Warme achtergrond met een zon en heuvels | Pastelkleurige cirkels |
+| Tempo | Antraciet met oranje diagonalen | Zeshoeken met veel contrast |
+| Bries | Waterfoto, wit en zeegroen met limoengroene actiekleur | Afgeronde vierkanten |
+
+Mint is de standaard. De keuze wordt lokaal per profiel en browser bewaard. Je kunt verschillende stijlen op je telefoon en pc gebruiken. Het thema wordt niet in je JSON-back-up of in Dropbox opgeslagen. De demo bewaart je keuze alleen tijdelijk. De opstartafbeelding en het apppictogram van het besturingssysteem blijven hetzelfde.
+
+De achtergrondbeelden, pictogrammen en lettertypen staan in de appbestanden. Het ontwerp heeft geen externe fotodienst, webfonts of abonnement nodig. De licentieteksten van de gebundelde lettertypen staan in themes.css. Bries gebruikt één vaste waterfoto.
+
+Op Home vind je de thuistraining, Smart Training, je doelen, progressie en historie. Bestaande ingeplande routines en de optie om een training te hervatten blijven beschikbaar. De begroeting volgt het tijdstip op je apparaat.
+
+Tijdens krachttraining en calisthenics staat één set centraal. Tik op een set om die te bewerken of kies Alle voor het volledige overzicht. Na het afronden komt de volgende open set in beeld. Met + Werkset of + Warming-up voeg je een set toe. Onder Uitvoering en advies vind je uitleg en belastingadvies. De bestaande opties voor inspanning, links en rechts en het type registratie zijn behouden.
+
+## Eerdere functies uit 3.7.1
 
 ### Persoonlijke doelen
 
@@ -29,7 +49,7 @@ Ga naar Trainen → Mijn gymroutines of Meer → Oefeningen en routines. Gebruik
 - Start nu gebruikt de gewone gymtraining. Een eventueel vooraf ingeplande skill op dezelfde route blijft volgens de bestaande regels voorrang krijgen. Je ziet deze keuze bovenaan.
 - Slim aanpassen maakt een eenmalig voorstel. De app zoekt een inzetbaar alternatief, vermindert zo nodig het aantal sets of laat een oefening weg. Ook de uitsluitingen van de planner en Automatisch opnemen in trainingen tellen mee. Controleer het voorstel en de uitleg. Je kunt oefeningen en sets wijzigen voordat je begint. De opgeslagen selectie blijft gelijk.
 - Met Inplannen kun je een of meer afzonderlijke dagen kiezen. Op Home verschijnt de eerstvolgende afspraak. Via Bekijk planning kun je een afspraak starten, aanpassen voor die training of wissen. Een gekoppelde afspraak verdwijnt uit de open planning na opslaan met ten minste één uitgevoerde oefening. Bij het verwijderen van de bijbehorende registratie kan de afspraak weer zichtbaar worden. Start nu koppelt automatisch aan een afspraak van dezelfde routine voor vandaag.
-- De volledige kalender met weekschema is voor v3.9 gepland. De nieuwe visuele stijlen zijn voor v3.7.2 gepland.
+- De volledige kalender met weekschema is voor v3.9 gepland.
 
 ## Skillkaart
 
@@ -48,7 +68,7 @@ Ga naar Meer → Oefeningen en routines → Skillkaart beheren. Zoek op naam of 
 2. Deactiveren in de editor haalt de oefening ook uit de trainingskeuze. Via de bibliotheek kun je haar weer activeren.
 3. Uit app verwijderen vraagt bevestiging en verwijdert de oefening voor je profiel uit de bibliotheek, kaart en volgende trainingen. Eerdere registraties blijven onderdeel van je historie. Sluit open trainingen eerst af. Bij verwijdering van je huidige standaardniveau kiest de app waar mogelijk de eerdere stap. Bij een onderbroken reeks kun je het juiste niveau zelf instellen. Voor terugzetten van een verwijderde oefening heb je een eerdere back-up nodig. Controleer bij import welke verwijderingen je wilt terugdraaien.
 
-De wijzigingen gaan met de gewone Dropbox-synchronisatie mee naar andere apparaten op hetzelfde profiel. Gebruik overal versie 3.7.1. Oudere versies herkennen de nieuwe gegevens niet.
+De wijzigingen gaan met de gewone Dropbox-synchronisatie mee naar andere apparaten op hetzelfde profiel. Gebruik overal versie 3.7.2. Oudere versies herkennen de nieuwe gegevens niet.
 
 ## Een eigen profiel per browser
 
@@ -75,11 +95,14 @@ Ga naar Meer → Mijn trainingsomgeving → Mijn thuismateriaal. Vloer en lichaa
 
 ## Controle na installatie
 
-1. Controleer je laatste training en de versie op beide apparaten.
-2. Probeer via Meer de tijdelijke demonstratie Normale maand. Maak een doel voor de crosstrainer of de bench press en controleer de waarden onder Registraties. De demo synchroniseert niet en wordt bij herladen opnieuw gevuld.
-3. Maak een gymroutine, plan die voor vandaag en kijk op Home. Probeer Slim aanpassen en ga terug naar de routine. Controleer of de oorspronkelijke selectie gelijk is.
-4. Controleer in je eigen profiel na synchronisatie of een gekozen wijziging ook op je tweede apparaat verschijnt. Wacht op de melding voor offline gebruik en heropen de app zonder netwerk.
+1. Wissel op de telefoon en pc van thema en heropen de app. Controleer of ieder apparaat zijn eigen keuze onthoudt.
+2. Controleer op de skillkaart je sterdoel, huidige niveau, labels en mobiliteitsfilter. Bekijk ook de spierkaart en een grafiek met meetpunten.
+3. Probeer in Meer → Demonstratiemodus → Normale maand een training. Voeg zo nodig een tweede werkset toe. Rond de eerste af en wissel tussen de volgende set en Alle. Wijzig zo nodig de eerste set en rond die opnieuw af.
+4. Controleer in je eigen profiel of de historie en de Dropbox-koppeling kloppen. Wacht op de melding voor offline gebruik en heropen de app zonder netwerk.
 
 ## Uitgevoerde controles
 
-257 technische en regressiecontroles in Node, inclusief de twee referentiemaanden, bestaande planner, skillkaart, profielbeheer, offlinecache en gesimuleerde synchronisatie. Daarnaast 120 browsercontroles in Chromium met voorbeeldgegevens op breedtes van 360, 412 en 1200 pixels. De ontwikkeltests maken geen deel uit van de app. De live Dropbox-koppeling, online publicatie en fysieke Android- en Windows-apparaten zijn niet getest.
+- 297 technische en regressiecontroles in Node, inclusief 40 extra controles voor thema’s, gegevensbehoud en setbediening. De synchronisatietests gebruiken een gesimuleerde Dropbox-omgeving.
+- 408 geslaagde Chromium-controles met voorbeeldgegevens. De vier stijlen zijn op 320, 390 en 1280 pixels getest. De eerdere controles voor doelen, routines en skills zijn op 360, 412 en 1200 pixels uitgevoerd.
+- De lokale testserver voegt een script aan index.html toe. De originele integriteitscontrole weigerde die aangepaste pagina. Voor de browsercontrole van de installatie is een aparte testkopie gebruikt met het controlegetal van de door die server geleverde pagina. Alle twaalf bestanden kwamen in de cache en Bries bleef na herladen actief. De ZIP bevat de productieversie met de originele controlegetallen. De bestanden uit de ZIP zijn afzonderlijk vergeleken met het cachemanifest.
+- Publicatie op GitHub Pages, synchronisatie met een echt Dropbox-account en controles op fysieke Android- en Windows-apparaten vallen buiten deze tests.
