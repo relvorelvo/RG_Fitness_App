@@ -5,7 +5,7 @@ const mixedClone35=x=>JSON.parse(JSON.stringify(x));
 function mixedNative35(p){let e=libRows().find(x=>x.id===p.exerciseId);if(!e)throw Error('Oefening niet beschikbaar: '+p.exerciseId);if(p.form==='Cardio'){let x=cNew(e.name);x.minutes=p.minutes;x.rpe='';return x}if(p.form==='Mobiliteit'){let x=mobNew(e.id);x.sets=Array.from({length:p.sets},(_,i)=>mixedClone35(x.sets[i]||x.sets[0]));return x}let n=makeItem({...advice(e),sets:p.sets,target:p.target??e.min,weight:p.weight??e.weight});n.skip=false;return n;}
 function mixedPersist35(silent=false){mixedClock35?.flush();try{const write=typeof window!=='undefined'&&window.coachWrite35;
 if(write)write('rg-mixed35',JSON.stringify(mixed35));else (typeof disk36==='undefined'?localStorage:disk36).setItem('rg-mixed35',JSON.stringify(mixed35));return true}catch(e){console.warn(e);if(!silent)alert("Slimme training kon niet lokaal worden opgeslagen.");return false}}
-function mixedStart35(){if(mixed35||S.draft||MD||CD)return alert('Rond eerst de open training af.');if(!smartProposal35?.items.length)return;
+function mixedStart35(){if(typeof Schedule39!=='undefined'&&!Schedule39.ready(smartOptions35?.appointment371))return;if(mixed35||S.draft||MD||CD)return alert('Rond eerst de open training af.');if(!smartProposal35?.items.length)return;
 if(typeof Gear362!=='undefined'){
  const current=libRows();
  if(smartProposal35.items.some(i=>!current.some(e=>e.active&&e.id===i.exerciseId&&e.locations.includes(smartOptions35.location)&&Skills37.allowed(e)&&e.name===i.name)))return alert('Je materiaal of bibliotheek is gewijzigd. Maak opnieuw een voorstel.')

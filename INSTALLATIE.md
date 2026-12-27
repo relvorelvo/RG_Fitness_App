@@ -1,15 +1,37 @@
-# RG Fitness App 3.8.0 · Training en weergave
+# RG Fitness App 3.9.0 · Smart Scheduling
 
-## Bijwerken vanaf 3.7.4
+## Bijwerken vanaf 3.8.0
 
 1. Rond open trainingen af, synchroniseer beide apparaten en bewaar via Meer → Gegevensbeheer → Exporteer back-up een aparte JSON-kopie. Laat de sitegegevens en de bestaande Dropbox-koppeling staan.
-2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem ook het nieuwe bestand timing.js, themes.css en themes.js mee. INSTALLATIE.md hoeft niet online.
+2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem ook het nieuwe bestand schedule.js en de bijgewerkte thema- en trainingsbestanden mee. INSTALLATIE.md hoeft niet online.
 3. Publiceer alle appbestanden samen in één commit. Behoud .nojekyll, beide pictogrammen en de bestaande Pages-instellingen. Wijzig de regeleinden niet. De offlinecache vergelijkt de bestanden met een controlegetal per bestand.
 4. Houd de Dropbox-redirect op https://relvorelvo.github.io/RG_Fitness_App/ inclusief de afsluitende slash. Je hoeft geen nieuwe Dropbox-app te maken of een back-up te importeren.
-5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.8.0 tonen.
+5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.9.0 tonen.
 6. Klap de synchronisatiestatus bovenaan uit en wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer je laatste training. Als de installatie onvolledig blijft, controleer of alle bestanden samen gepubliceerd zijn en het oorspronkelijke formaat hebben. Wis geen sitegegevens om een oude versie te vervangen.
 
-## Nieuw in 3.8.0
+## Nieuw in 3.9.0
+
+### Je eerste afspraak
+
+Open Home → Mijn planning. Kies de week- of maandweergave en tik een dag aan. Vandaag heeft een streepje boven het dagnummer. De geselecteerde dag heeft een gekleurde achtergrond. Onder de kalender staat de betekenis van de stippen.
+
+- Met **+ Inplannen** kies je een slimme training of een opgeslagen gymroutine. Met **Rustdag** reserveer je een hersteldag. Geen vast ritme nodig? Laat de resterende dagen leeg. Je kunt altijd spontaan trainen.
+- Voor een slimme training kies je de locatie, minuten en focus. Onder Trainingsvormen en intensiteit bepaal je per vorm of deze mogelijk, verplicht of uitgesloten is. Je kunt spieren uitsluiten. Vanuit de bestaande slimme training kun je ook direct **Inplannen op datum** kiezen.
+- **Vergelijk 7 dagen** rangschikt zeven datums vanaf je gekozen dag. Het advies weegt trainingen van die dag en de vorige dag, rustdagen, andere afspraken en verwachte overlap binnen twee dagen mee. Een routine levert daarvoor de spiergroepen van de oefeningen. Bij een slimme training gebruikt de app de focus en trainingsvormen als schatting. Kies zelf een datum en tik op Opslaan.
+- **Weekschema** toont de terugkerende afspraken. Kies één of meer weekdagen en eventueel een einddatum. De eerste afspraak valt op of na de startdatum. Via Afspraak beheren kun je één keer afwijken of de hele reeks wijzigen. Een reekswijziging geldt ook voor eerdere open dagen. Opgeslagen prestaties blijven behouden.
+- Via **Progressie** open je de trainingskalender vanuit het overzicht of vanaf een datum in de statistieken. Het statistiekenoverzicht blijft over uitgevoerde trainingen gaan.
+
+### Op de dag zelf
+
+Op Home staat de eerste open afspraak van vandaag. Bij meerdere afspraken zie je ze allemaal in Mijn planning. Bij een rustdag kun je desgewenst gewoon een training starten.
+
+- **Maak voorstel** gebruikt de bewaarde voorkeuren. De planner kiest de oefeningen opnieuw op basis van herstel, doelen, materiaal en beschikbare tijd. Bij vergelijkbaar herstel weegt overlap met andere geplande trainingen vandaag en de komende twee dagen mee. Energie begint op Normaal. Wijzig deze via Voorkeuren wijzigen. Wil je een vaste selectie gymoefeningen behouden, plan dan een gymroutine.
+- **Start routine** opent de routine. **Slim aanpassen** maakt er een eenmalig voorstel van. De routine zelf blijft bewaard.
+- Start een afspraak via de kalender of de bijbehorende knop op Home om de uitvoering te koppelen. Een losse training met dezelfde spiergroep sluit een slimme afspraak niet automatisch af. De app registreert de werkelijke uitvoerdatum, ook als je een andere dag kiest.
+- Alleen geregistreerde oefeningen tellen voor herstel en progressie. Een gemiste afspraak kun je verplaatsen, overslaan of wissen. Een overgeslagen afspraak kun je herstellen.
+- De planning reist mee met de bestaande back-up en Dropbox-synchronisatie. Open trainingen blijven op het apparaat waarop je ze begon. Bij twee wijzigingen aan dezelfde afspraak wint de meest recente opgeslagen wijziging. Houd de apparaatklokken gelijk.
+
+## Training en weergave uit 3.8.0
 
 ### Weergave
 
@@ -124,8 +146,7 @@ Ga naar Trainen → Mijn gymroutines of Meer → Oefeningen en routines. Gebruik
 - Open Oefeningen en inzetbaarheid voor de inschatting per oefening. Een ontbrekende geschiedenis wordt als zodanig aangegeven. De inschatting is gebaseerd op geregistreerde belasting.
 - Start nu gebruikt de gewone gymtraining. Een eventueel vooraf ingeplande skill op dezelfde route blijft volgens de bestaande regels voorrang krijgen. Je ziet deze keuze bovenaan.
 - Slim aanpassen maakt een eenmalig voorstel. De app zoekt een inzetbaar alternatief, vermindert zo nodig het aantal sets of laat een oefening weg. Ook de uitsluitingen van de planner en Automatisch opnemen in trainingen tellen mee. Controleer het voorstel en de uitleg. Je kunt oefeningen en sets wijzigen voordat je begint. De opgeslagen selectie blijft gelijk.
-- Met Inplannen kun je een of meer afzonderlijke dagen kiezen. Op Home verschijnt de eerstvolgende afspraak. Via Bekijk planning kun je een afspraak starten, aanpassen voor die training of wissen. Een gekoppelde afspraak verdwijnt uit de open planning na opslaan met ten minste één uitgevoerde oefening. Bij het verwijderen van de bijbehorende registratie kan de afspraak weer zichtbaar worden. Start nu koppelt automatisch aan een afspraak van dezelfde routine voor vandaag.
-- De volledige kalender met weekschema is voor v3.9 gepland.
+- Met Inplannen kies je een losse datum. Kies Wekelijks inplannen voor een reeks. Beide staan onder Mijn planning. De routinekaart toont herhalingen voor de komende vier weken.
 
 ## Skillkaart
 
@@ -144,7 +165,7 @@ Ga naar Meer → Oefeningen en routines → Skillkaart beheren. Zoek op naam of 
 2. Deactiveren in de editor haalt de oefening ook uit de trainingskeuze. Via de bibliotheek kun je haar weer activeren.
 3. Uit app verwijderen vraagt bevestiging en verwijdert de oefening voor je profiel uit de bibliotheek, kaart en volgende trainingen. Eerdere registraties blijven onderdeel van je historie. Sluit open trainingen eerst af. Bij verwijdering van je huidige standaardniveau kiest de app waar mogelijk de eerdere stap. Bij een onderbroken reeks kun je het juiste niveau zelf instellen. Voor terugzetten van een verwijderde oefening heb je een eerdere back-up nodig. Controleer bij import welke verwijderingen je wilt terugdraaien.
 
-De wijzigingen gaan met de gewone Dropbox-synchronisatie mee naar andere apparaten op hetzelfde profiel. Gebruik overal versie 3.8.0. Oudere versies herkennen de nieuwe gegevens niet.
+De wijzigingen gaan met de gewone Dropbox-synchronisatie mee naar andere apparaten op hetzelfde profiel. Gebruik overal versie 3.9.0. Oudere versies herkennen de nieuwe gegevens niet.
 
 ## Een eigen profiel per browser
 
@@ -171,15 +192,16 @@ Ga naar Meer → Mijn trainingsomgeving → Mijn thuismateriaal. Vloer en lichaa
 
 ## Controle na installatie
 
-1. Controleer via Meer → Over de app het versienummer en kijk of je laatste eigen training en je Dropbox-koppeling zichtbaar zijn.
-2. Kies bij Weergave Bries en schakel op Home tussen dag en nacht. Vernieuw de pagina en controleer of je keuze blijft staan.
-3. Open via Meer de demonstratiemodus. Probeer een thuistraining met twee sets van dezelfde oefening. Rond één set af, verander de rust met 15 seconden en pauzeer. De beide klokken moeten stilstaan.
-4. Hervat, stop de rusttimer, rond de training af en bekijk de tijdverdeling in Historie. Verlaat de demo om terug te keren naar je eigen gegevens.
-5. Wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer daarna met de verbinding uit of de app opnieuw opent. Zet de verbinding weer aan voor synchronisatie.
+1. Controleer op beide apparaten via Meer → Over de app het versienummer, je laatste eigen training en je Dropbox-koppeling.
+2. Open via Meer de demonstratiemodus om te oefenen met tijdelijke gegevens. Maak via Mijn planning voor vandaag een terugkerende afspraak voor thuis.
+3. Verplaats alleen de afspraak van volgende week en controleer in het maandoverzicht dat de overige dagen gelijk blijven. Probeer ook Overslaan en Herstellen.
+4. Maak vanaf Home een voorstel. Wijzig je energie en controleer de oefeningskeuze. De demo bewaart geen gegevens na herladen.
+5. Ga terug naar je eigen gegevens. Maak desgewenst op één apparaat een rustdag, synchroniseer beide apparaten en controleer de datum op het andere apparaat. Verwijder daarna de testafspraak en synchroniseer opnieuw.
+6. Wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer daarna met de verbinding uit of de kalender opnieuw opent. Zet de verbinding weer aan voor synchronisatie.
 
 ## Uitgevoerde controles
 
-- 404 geautomatiseerde technische controles, waaronder 23 nieuwe controles voor kleurmodi, tijdmeting, rust en gegevensbehoud. De synchronisatietests gebruiken een gesimuleerde Dropbox-omgeving.
-- De browsertests omvatten alle acht stijlen op 320, 390 en 1280 pixels, met onder meer Home, de trainingsregistratie, de skillkaart en de timer.
-- De lokale testserver voegt een script toe aan HTML. Voor de browsercontrole van de offlinecache kreeg uitsluitend een aparte testkopie het passende controlegetal. Alle 13 bestanden zijn in die cache aangetroffen. De ZIP bevat de ongewijzigde productiecontrole voor de originele bestanden. Alle 13 controlegetallen zijn na het inpakken apart gecontroleerd.
-- Er is geen publicatie naar GitHub Pages uitgevoerd. Een live Dropbox-account, fysieke Android- en Windows-apparaten en het geluid en de trilling op je eigen toestel zijn niet getest.
+- 437 technische en functionele controles, waarvan 33 nieuwe planningscontroles. Hieronder vallen herhaling, uitzonderingen, datumgrenzen, geschiedenis, trainingskeuze, hervatten, opslagfouten en het samenvoegen van wijzigingen vanaf twee gesimuleerde apparaten.
+- 312 controles in Chrome met de demonstratiegegevens. Dertien controles per combinatie van vier thema’s, licht en donker en de schermbreedtes 320, 390 en 1280 pixels. De controles beoordelen bediening en horizontale overloop.
+- De tests van de synchronisatie en de serviceworker gebruiken een gesimuleerde omgeving. Het archief is gecontroleerd tegen de bestanden van de browserproef en de controlegetallen van alle 14 offlinebestanden.
+- Geen publicatie naar GitHub Pages uitgevoerd. Een live Dropbox-account, installatie op fysieke Android- en Windows-apparaten en de offlinecache op de gepubliceerde site zijn niet getest.

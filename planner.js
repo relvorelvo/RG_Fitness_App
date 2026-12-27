@@ -20,7 +20,10 @@ if(num(prefs[e.id])<0)reasons.push('Je hebt deze oefening hier vaker vervangen o
 if(p.boosts?.[e.id])reasons.push('Past bij je doel of gekozen spiergroep.');
 const timing=p.timings?.[e.id];
 if(timing?.count>=3)reasons.push('Persoonlijke '+(f==='Cardio'?'extra tijd':'tijd per set')+' op basis van '+timing.count+' vergelijkbare trainingen.');
-const duplicate=items.reduce((s,i)=>s+overlap(e,i)*.8+(e.family&&e.family===i.family?3:0),0);return {tier,reasons,value:balance+num(p.boosts?.[e.id])+(past.length?1:0)+clamp(num(prefs[e.id]),-2,2)+(focusMatch(e)?2:-3)-duplicate+hash(`${p.seed||0}:${e.id}`)*1.5};}
+const planned=p.schedule39?.loads;
+const reserve=planned?Math.min(3,2.4*Math.max(0,...Object.entries(map(e)).map(([m,w])=>w*num(planned[m])),f==='Cardio'?num(planned.Cardio):0)):0;
+if(reserve>0)reasons.push('Ook in je planning. Bij gelijk herstel hebben andere spiergroepen of trainingsvormen voorrang.');
+const duplicate=items.reduce((s,i)=>s+overlap(e,i)*.8+(e.family&&e.family===i.family?3:0),0);return {tier,reasons,value:balance+num(p.boosts?.[e.id])+(past.length?1:0)+clamp(num(prefs[e.id]),-2,2)+(focusMatch(e)?2:-3)-reserve-duplicate+hash(`${p.seed||0}:${e.id}`)*1.5};}
 function add(e,override={},force=false,limit=budget){let i=make(e,override),s=score(e);i.reasons=s.reasons;i.recovery=s.tier;
 const extra=!warmup&&needsWarmup(i.form)?warmupCost:0;
 if(!force){while(used+extra+i.estimatedMinutes>limit&&(i.form==='Cardio'?i.minutes>5:i.sets>1)){i=make(e,{...i,...(i.form==='Cardio'?{minutes:i.minutes-1}:{sets:i.sets-1})});i.reasons=s.reasons;i.recovery=s.tier;}if(used+extra+i.estimatedMinutes>limit)return false;}
