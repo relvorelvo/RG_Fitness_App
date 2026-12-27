@@ -1,13 +1,50 @@
-# RG Fitness App 3.7.4 · Mobiliteit en gewrichtskaart
+# RG Fitness App 3.8.0 · Training en weergave
 
-## Bijwerken vanaf 3.7.3
+## Bijwerken vanaf 3.7.4
 
 1. Rond open trainingen af, synchroniseer beide apparaten en bewaar via Meer → Gegevensbeheer → Exporteer back-up een aparte JSON-kopie. Laat de sitegegevens en de bestaande Dropbox-koppeling staan.
-2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem ook themes.css en themes.js mee. INSTALLATIE.md hoeft niet online.
+2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem ook het nieuwe bestand timing.js, themes.css en themes.js mee. INSTALLATIE.md hoeft niet online.
 3. Publiceer alle appbestanden samen in één commit. Behoud .nojekyll, beide pictogrammen en de bestaande Pages-instellingen. Wijzig de regeleinden niet. De offlinecache vergelijkt de bestanden met een controlegetal per bestand.
 4. Houd de Dropbox-redirect op https://relvorelvo.github.io/RG_Fitness_App/ inclusief de afsluitende slash. Je hoeft geen nieuwe Dropbox-app te maken of een back-up te importeren.
-5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.7.4 tonen.
+5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.8.0 tonen.
 6. Klap de synchronisatiestatus bovenaan uit en wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer je laatste training. Als de installatie onvolledig blijft, controleer of alle bestanden samen gepubliceerd zijn en het oorspronkelijke formaat hebben. Wis geen sitegegevens om een oude versie te vervangen.
+
+## Nieuw in 3.8.0
+
+### Weergave
+
+Via **Meer → Weergave** kies je het thema en de kleurmodus afzonderlijk. Bij de eerste start blijft de vertrouwde variant van je thema actief. Kies **Licht**, **Donker** of **Systeem volgen**. De laatste optie volgt wijzigingen van je apparaat. De zon of maan op Home schakelt naar een vaste modus. Zet de systeeminstelling via Meer weer aan.
+
+De keuzes voor weergave, automatische rust en het signaal gelden per profiel en per browser. Ze blijven lokaal. De gemeten tijden gaan met de afgeronde training mee in de gewone synchronisatie en de JSON-back-up.
+
+### Automatische rust
+
+Bij handmatige krachttraining, calisthenics en de bijbehorende onderdelen van Smart Training begint de timer na een afgeronde set als er binnen dezelfde oefening nog een set openstaat. De automatische start en het signaal staan standaard aan. Je kunt beide afzonderlijk uitschakelen onder **Meer → Trainingsinstellingen**. Geluid en trillingen zijn afhankelijk van de browser, het toestel en de ingestelde geluidsmodus.
+
+| Basisrust | Wanneer |
+| --- | --- |
+| 60 seconden | Warming-upsets, statische oefeningen en eenvoudige lichaamsgewichtsoefeningen |
+| 90 seconden | Overige gewone sets |
+| 120 seconden | Samengestelde gewichtsoefeningen, loaded carries en proefniveaus |
+
+Bij **Makkelijk** gaat er 30 seconden af tot minimaal 60. Bij **Uitdagend** blijft de basisduur gelden. **Zeer zwaar** en **Niet gehaald** geven 120 seconden. Bij **Pijn** start geen timer. Je kunt zelf een duur kiezen met **Rust**, 15 seconden toevoegen of aftrekken en de rust met **Stop** beëindigen. De app rondt geen sets automatisch af.
+
+### Waar blijft de tijd?
+
+Tik tijdens een training op **Tijd** of open na afloop **Historie → Gemeten tijd**. De klok toont minuten en seconden. De gemeten tijd is de tijd waarin je met de oefening bezig bent in de app. Je telefoon meet geen beweging.
+
+| Regel | Wat telt mee |
+| --- | --- |
+| Van start tot einde | De verstreken tijd, inclusief onderbrekingen. Bij handmatige cardio en mobiliteit begint dit bij het eerste geopende oefenscherm. |
+| Gemeten trainingstijd | De tijd met een geopende oefening waarvoor nog werk openstaat, plus een apart gestarte slimme warming-up. |
+| Oefenen en invoeren | Het deel van de gemeten tijd dat overblijft na getimede rust en een afzonderlijke warming-up. Dit omvat ook rust zonder timer. |
+| Rust met timer | Alleen de werkelijk afgetelde seconden. Bij stoppen na 20 seconden telt 20 seconden mee, ook als je 90 had gekozen. |
+| Losse warming-up | Alleen de gemeten warming-up van Smart Training. Normale warming-upsets vallen onder de oefening. |
+| Buiten de meting | Onder meer pauzes, tijd op de achtergrond, het losse slimme overzicht en tijd na de laatste set. |
+
+Bij **Pauzeer** of als je de app op de achtergrond zet, pauzeren de meting en de lopende rust. Tik bij terugkomst op **Hervat**. Wisselen van oefening of het verlaten van het oefenscherm beëindigt de lopende rust. Eerder gemeten seconden blijven meetellen. Bij herladen start de rusttimer niet vanzelf opnieuw. Rond handmatige cardio en mobiliteit af voordat je de pagina sluit. Losse mobiliteitstests en het bewerken van historie starten geen nieuwe klok.
+
+De geregistreerde cardiominuten blijven bepalend voor de cardioprestatie. Een gecombineerde training telt in de statistieken één keer. Bij het bewerken van een registratie blijft de oorspronkelijke tijd behouden. Eerdere trainingen krijgen geen geschatte rustverdeling.
 
 ## Gewrichtskaart in 3.7.4
 
@@ -54,10 +91,10 @@ Onder Meer → Weergave kies je een visueel thema. De miniaturen tonen de kleure
 
 | Thema | Startscherm | Skillkaart |
 | --- | --- | --- |
-| Mint | Donkerblauw en zachte mintgroene lijnen | Lichtgevende cirkels |
-| Daglicht | Warme achtergrond met een zon en heuvels | Pastelkleurige cirkels |
-| Tempo | Antraciet met oranje diagonalen | Zeshoeken met veel contrast |
-| Bries | Waterfoto, wit en zeegroen met limoengroene actiekleur | Afgeronde vierkanten |
+| Mint | Zachte lijnen op mintgroen of nachtblauw | Lichtgevende cirkels |
+| Daglicht | Heuvels met een zon of slapend maantje | Pastelkleurige cirkels |
+| Tempo | Oranje diagonalen op lichtgrijs of antraciet | Zeshoeken met veel contrast |
+| Bries | Buitengym aan het water bij daglicht of lantaarnlicht | Afgeronde vierkanten |
 
 Mint is de standaard. De keuze wordt lokaal per profiel en browser bewaard. Je kunt verschillende stijlen op je telefoon en pc gebruiken. Het thema wordt niet in je JSON-back-up of in Dropbox opgeslagen. De demo bewaart je keuze alleen tijdelijk. De opstartafbeelding en het apppictogram van het besturingssysteem blijven hetzelfde.
 
@@ -107,7 +144,7 @@ Ga naar Meer → Oefeningen en routines → Skillkaart beheren. Zoek op naam of 
 2. Deactiveren in de editor haalt de oefening ook uit de trainingskeuze. Via de bibliotheek kun je haar weer activeren.
 3. Uit app verwijderen vraagt bevestiging en verwijdert de oefening voor je profiel uit de bibliotheek, kaart en volgende trainingen. Eerdere registraties blijven onderdeel van je historie. Sluit open trainingen eerst af. Bij verwijdering van je huidige standaardniveau kiest de app waar mogelijk de eerdere stap. Bij een onderbroken reeks kun je het juiste niveau zelf instellen. Voor terugzetten van een verwijderde oefening heb je een eerdere back-up nodig. Controleer bij import welke verwijderingen je wilt terugdraaien.
 
-De wijzigingen gaan met de gewone Dropbox-synchronisatie mee naar andere apparaten op hetzelfde profiel. Gebruik overal versie 3.7.4. Oudere versies herkennen de nieuwe gegevens niet.
+De wijzigingen gaan met de gewone Dropbox-synchronisatie mee naar andere apparaten op hetzelfde profiel. Gebruik overal versie 3.8.0. Oudere versies herkennen de nieuwe gegevens niet.
 
 ## Een eigen profiel per browser
 
@@ -134,15 +171,15 @@ Ga naar Meer → Mijn trainingsomgeving → Mijn thuismateriaal. Vloer en lichaa
 
 ## Controle na installatie
 
-1. Controleer het versienummer via Meer → Over de app. Controleer je laatste eigen training en synchronisatiestatus. Laat de app eerst online bijwerken.
-2. Open Meer → Demonstratiemodus → Normale maand. Deze voorbeeldgegevens staan los van je eigen profiel.
-3. Kies Progressie → Mobiliteit → Enkels → Knee-to-wall meting. Bij 30 dagen en alle locaties zie je links 4 → 8 cm en rechts 3 → 7 cm. Het verschil blijft 1 cm. Onder Oefendagen zie je 6 dagen voor de enkels.
-4. Kies Links en rechts → Heupflexoren. Vergelijk beide posities. Probeer ook de achterkant van de kaart en de koppeling met de skillkaart.
-5. Voeg in de demo een enkelmeting toe en controleer de grafiek. De demo wordt bij herladen opnieuw gestart. Ga terug naar je eigen gegevens en controleer offline openen na de melding dat de app beschikbaar is.
+1. Controleer via Meer → Over de app het versienummer en kijk of je laatste eigen training en je Dropbox-koppeling zichtbaar zijn.
+2. Kies bij Weergave Bries en schakel op Home tussen dag en nacht. Vernieuw de pagina en controleer of je keuze blijft staan.
+3. Open via Meer de demonstratiemodus. Probeer een thuistraining met twee sets van dezelfde oefening. Rond één set af, verander de rust met 15 seconden en pauzeer. De beide klokken moeten stilstaan.
+4. Hervat, stop de rusttimer, rond de training af en bekijk de tijdverdeling in Historie. Verlaat de demo om terug te keren naar je eigen gegevens.
+5. Wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer daarna met de verbinding uit of de app opnieuw opent. Zet de verbinding weer aan voor synchronisatie.
 
 ## Uitgevoerde controles
 
-- 381 technische controles in Node, inclusief 35 nieuwe voor mobiliteit. Gecontroleerd zijn onder meer een leeg profiel, nulwaarden, pijnmeldingen, oude en nieuwe meetvormen, locatiebeperkingen, eigen tests, bescherming van lopende trainingen en synchronisatieformaat.
-- 1.032 controles in Chromium met demonstratiegegevens. Op 320, 390 en 1280 pixels zijn in vier thema’s 216 controles voor de gewrichtskaart, 408 dashboardcontroles en 288 controles van thema’s en bestaande schermen uitgevoerd. Nog 120 controles voor doelen, routines en skills draaiden op 360, 412 en 1200 pixels.
-- De synchronisatie en offlinefunctionaliteit zijn technisch getest met gesimuleerde Dropbox- en serviceworkeromgevingen. De twaalf bestanden in het offlinecachemanifest zijn na het uitpakken op hun controlegetallen gecontroleerd.
-- Geen publicatie op GitHub Pages of tests met een live Dropbox-account of fysieke Windows- en Android-apparaten uitgevoerd.
+- 404 geautomatiseerde technische controles, waaronder 23 nieuwe controles voor kleurmodi, tijdmeting, rust en gegevensbehoud. De synchronisatietests gebruiken een gesimuleerde Dropbox-omgeving.
+- De browsertests omvatten alle acht stijlen op 320, 390 en 1280 pixels, met onder meer Home, de trainingsregistratie, de skillkaart en de timer.
+- De lokale testserver voegt een script toe aan HTML. Voor de browsercontrole van de offlinecache kreeg uitsluitend een aparte testkopie het passende controlegetal. Alle 13 bestanden zijn in die cache aangetroffen. De ZIP bevat de ongewijzigde productiecontrole voor de originele bestanden. Alle 13 controlegetallen zijn na het inpakken apart gecontroleerd.
+- Er is geen publicatie naar GitHub Pages uitgevoerd. Een live Dropbox-account, fysieke Android- en Windows-apparaten en het geluid en de trilling op je eigen toestel zijn niet getest.

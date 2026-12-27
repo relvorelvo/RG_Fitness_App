@@ -12,6 +12,7 @@ if(typeof Gear362!=='undefined'){
 }
 if(!confirm('Slimme training starten?'))return;try{refreshLibrary();mixed35={id:uid(),analysis36:{planned:smartProposal35.estimatedMinutes,original:smartProposal35.original36||[],accepted:smartProposal35.items.map(i=>[i.exerciseId,i.sets,i.minutes,i.estimatedMinutes]),actions:[]},epochs:{...S.planner?.resetAt},removed:[...new Set(smartProposal35.removed||[])],startedAt:new Date().toISOString(),options:mixedClone35(smartOptions35),index:0,warmup:{minutes:smartProposal35.warmupMinutes||0,status:"open"},items:smartProposal35.items.map(mixedBuild35)};if(!mixedPersist35()){mixed35=null;return}mixedOverview35()}catch(e){mixed35=null;alert(e.message)}}
 function mixedDetach35(){
+  if(typeof Timing380!=="undefined")Timing380.detach();
   if(mixedClock35?.running()){
     mixedClock35.select(null);
     mixedWarming35=false;
@@ -26,14 +27,14 @@ function mixedRender35(){if(!mixed35)return;if(!mixedAttached35&&(S.draft||MD||C
 function mixedCompleted35(x){let n=x.native;if(x.plan.form==='Cardio')return n.status==='done'?1:0;if(x.plan.form==='Mobiliteit')return n.sets.filter(s=>s.done).length;return n.setData.filter(s=>s.done).length}
 function mixedRemaining35(x){let n=x.native;if(x.plan.form==='Cardio')return n.status==='done'||n.status==='skip'?0:1;return (x.plan.form==='Mobiliteit'?n.sets:n.setData).filter(s=>!s.done).length}
 function mixedOverview35(){if(!mixedAttached35&&(S.draft||MD||CD))return alert("Rond eerst de handmatige training af.");mixedDetach35();releaseWake();$('timer').hidden=true;v.innerHTML=`<section><h2>Slimme training</h2>
-<p>Actief · <span id="mixedActive35">${smartDuration35(mixedTotal35())}</span></p>
+<p>Gemeten · <span id="mixedActive35">${smartDuration35(mixedTotal35())}</span></p>
 <p class="muted">De tijd loopt tijdens een oefening of een gestarte warming-up. In dit overzicht staat de oefentijd stil.</p>${mixedWarmupHTML35()}${mixed35.items.map((x,i)=>`<button class="full alt" onclick="mixedJump35(${i})">${esc(x.plan.name)} · ${mixedCompleted35(x)} afgerond · ${mixedRemaining35(x)} open</button>`).join('')}<button class="full" onclick="mixedFinish35()">Training afronden</button><button class="full alt" onclick="mixedAdjust35('short')">Inkorten</button><button class="full alt" onclick="mixedAdjust35('long')">Verlengen</button><button class="full alt" onclick="mixedAdjust35('easy')">Intensiteit verlagen</button><button class="full alt" onclick="show(0)">Pauzeren</button></section>`}
 function mixedJump35(i){if(!mixedRemaining35(mixed35.items[i])&&!mixedCompleted35(mixed35.items[i]))return; mixedDetach35();mixed35.index=i;mixedPersist35();mixedRender35()}
 function mixedDecorate35(){if(!mixedAttached35)return;mixedSyncClock35();let x=mixedCurrent35();/* Remove native session-level controls, retain registration fields. */
 for(let b of v.querySelectorAll('button')){let a=b.getAttribute('onclick')||'';if(/^(show\([01]\)|releaseWake|finish\(|move\(|jump\(|chooseExercise\(|alternatives\(|removeExercise\(|reorder\(|mobSelect\(|mobPick\(|mobRemove\(|mobMove\(|mobFinish\(|cPick\(|cRemove\(|cMove\(|cFinish\(|CD.index=|mobSkip\(|cSkip\()/.test(a))b.remove()}
 for(let el of v.querySelectorAll('input[onchange="update(\'skip\',this.checked)"]'))el.closest('label').remove();
 v.insertAdjacentHTML('afterbegin',`<section><b>Slimme training · ${mixed35.index+1}/${mixed35.items.length}</b>
-<p>Actief · <span id="mixedActive35">${smartDuration35(mixedTotal35())}</span> · Deze oefening <span id="mixedItem35">${smartDuration35(x.activeMs)}</span></p>
+<p>Gemeten · <span id="mixedActive35">${smartDuration35(mixedTotal35())}</span> · Deze oefening <span id="mixedItem35">${smartDuration35(x.activeMs)}</span></p>
 <button class="full alt" id="mixedPause35" onclick="mixedToggle35()">${mixedPauseLabel35()}</button>
 <small class="muted" id="mixedNotice35"></small>
 <button class="full alt" onclick="mixedOverview35()">Trainingsoverzicht</button></section>`);v.insertAdjacentHTML('beforeend',`<section><button class="full alt" onclick="mixedPick35()">Alternatief voor resterend onderdeel</button><button class="full alt" onclick="mixedSkip35()">Resterend onderdeel overslaan</button><button class="full" onclick="mixedNext35()">Volgende / overzicht</button></section>`);mixedPaint35();mixedPersist35()}
@@ -100,7 +101,7 @@ function mixedFinish35(){
     for(const [type,g] of Object.entries(groups))if(g.entries.length||g.skipped.length)
       S.history.push({id:uid(),mixedId:id,analysis36:mixed35.analysis36,date,startedAt:mixed35.startedAt,type,
         place:mixed35.options.location,context:{energy:mixed35.options.energy,...(mixed35.options.appointment371?{appointment371:mixed35.options.appointment371}:{})},
-        warmup:mixedClone35(mixed35.warmup||null),...g});
+        warmup:mixedClone35(mixed35.warmup||null),...(typeof Timing380==="undefined"?{}:Timing380.capture(mixed35)),...g});
     if(typeof Skills37!=='undefined')Skills37.consume(Object.values(groups).flatMap(g=>g.entries),mixed35.options.location);
     if(save()===false){
       S.performance36=profile37;
@@ -113,7 +114,7 @@ function mixedFinish35(){
   mixedPersist35();
   show(3);if(typeof D36!=="undefined")D36.summary();
 }
-function mixedInstall35(){mixedClockInstall35();const baseShow=show,baseSession=session,baseMob=mobRender,baseCardio=cRender;show=function(i){mixedDetach35();baseShow(i);if(mixed35&&(i===0||i===1))v.insertAdjacentHTML('afterbegin','<button class="full" onclick="mixedOverview35()">Hervat slimme training</button>')};session=function(){baseSession();mixedDecorate35()};mobRender=function(){baseMob();mixedDecorate35()};cRender=function(){baseCardio();mixedDecorate35()};try{mixed35=JSON.parse((typeof disk36==='undefined'?localStorage:disk36).getItem('rg-mixed35')||'null');if(mixed35&&S.history.some(h=>h.mixedId===mixed35.id)){mixed35=null;mixedPersist35()}
+function mixedInstall35(){mixedClockInstall35();const baseShow=show,baseSession=session,baseMob=mobRender,baseCardio=cRender;show=function(i){mixedDetach35();baseShow(i);if(mixed35&&(i===0||i===1))v.insertAdjacentHTML('afterbegin','<button class="full" onclick="mixedOverview35()">Hervat slimme training</button>')};session=function(){baseSession();mixedDecorate35();Timing380.mount(S.draft,"strength")};mobRender=function(){baseMob();mixedDecorate35();Timing380.mount(MD,"mob")};cRender=function(){baseCardio();mixedDecorate35();Timing380.mount(CD,"cardio")};try{mixed35=JSON.parse((typeof disk36==='undefined'?localStorage:disk36).getItem('rg-mixed35')||'null');if(mixed35&&S.history.some(h=>h.mixedId===mixed35.id)){mixed35=null;mixedPersist35()}
 // A 4B draft may contain work completed before the clock existed.
 for(const x of mixed35?.items||[])if(x.activeMs==null&&mixedCompleted35(x))x.invalidTime=true;
 if(mixed35?.runningIndex!=null){
@@ -171,13 +172,13 @@ function mixedPaint35(){
     text('mixedPause35',mixedPauseLabel35());
     text('mixedNotice35',x.invalidTime?'Onvolledige tijdmeting. Je prestatie blijft bewaard, deze tijd telt niet mee voor je tempo.':
       mixedRemaining35(x)?'Pauzeer bij een onderbreking. Rust tussen sets telt mee.':'Tijdmeting gestopt.');
-    if($('mixedPause35'))$('mixedPause35').hidden=!mixedRemaining35(x);
+    if($('mixedPause35'))$('mixedPause35').hidden=true;
   }
 }
 function mixedToggle35(){
   mixedPaused35=!mixedPaused35;
   mixedSyncClock35();
-  mixedPersist35();
+  Timing380.paint();mixedPersist35();
 }
 function mixedWarmClock35(){
   mixedWarming35=!mixedWarming35&&!document.hidden;
@@ -186,7 +187,7 @@ function mixedWarmClock35(){
   mixedPersist35();
 }
 function mixedClockInstall35(){
-  mixedClock35=Learning35.clock(()=>performance.now());
+  mixedClock35=Learning35.clock(()=>performance.now(),delta=>Timing380.count(delta));
   let ticks=0;
   setInterval(()=>{
     if(!mixedClock35.running())return;
