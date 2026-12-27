@@ -74,7 +74,7 @@ const Theme372=(()=>{
   (S.draft?'<button class="full resume372" onclick="session()">Hervat open training</button>':'')+
   (high.length?'<details class="load372"><summary>Recent belaste spieren</summary><p>'+esc(high.join(', '))+'. Overweeg rust of mobiliteit.</p></details>':'')+
   '<button class="full alt smart372" onclick="smartOpen35()">'+icon(11)+'Slimme training samenstellen</button>'+
-  '<div class="short372"><h3>Snel naar</h3>'+link('Mijn planning',9,'Schedule39.open()',Schedule39.next())+link('Mijn doelen',5,'show(2);D36.jump(8)')+link('Mijn progressie',2,'show(2)')+link(recent?'Laatste training':'Historie',3,'show(3)',last)+'</div></div>'+
+  Coach311.home()+'<div class="short372"><h3>Snel naar</h3>'+link('Mijn planning',9,'Schedule39.open()',Schedule39.next())+link('Mijn doelen',5,'show(2);D36.jump(8)')+link('Mijn progressie',2,'show(2)')+link(recent?'Laatste training':'Historie',3,'show(3)',last)+'</div></div>'+
   '<section><h3>Zelf samenstellen</h3><div class="grid">'+[['Thuistraining','chooseHome362()'],['Gym','startGym()'],['Cardio','cardio()'],['Mobiliteit','mobility()']].map(([n,f])=>'<button class="alt" onclick="'+f+'">'+n+'</button>').join('')+'</div></section>'
  }
  let focusItem=null,at=0,all=false;

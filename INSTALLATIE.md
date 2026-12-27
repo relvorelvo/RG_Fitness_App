@@ -1,15 +1,41 @@
-# RG Fitness App 3.10.0 · Smart Training 2.0 en Historie
+# RG Fitness App 3.11.0 · Personal Coaching
 
-## Bijwerken vanaf 3.9.0
+## Bijwerken vanaf 3.10.0
 
 1. Rond open trainingen af, synchroniseer beide apparaten en bewaar via Meer → Gegevensbeheer → Exporteer back-up een aparte JSON-kopie. Laat de sitegegevens en de bestaande Dropbox-koppeling staan.
-2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem ook de twee nieuwe bestanden adaptive.js en journal.js en de bijgewerkte thema- en trainingsbestanden mee. INSTALLATIE.md hoeft niet online.
+2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem ook het nieuwe bestand coaching.js en de bestaande modules en de bijgewerkte thema- en trainingsbestanden mee. INSTALLATIE.md hoeft niet online.
 3. Publiceer alle appbestanden samen in één commit. Behoud .nojekyll, beide pictogrammen en de bestaande Pages-instellingen. Wijzig de regeleinden niet. De offlinecache vergelijkt de bestanden met een controlegetal per bestand.
 4. Houd de Dropbox-redirect op https://relvorelvo.github.io/RG_Fitness_App/ inclusief de afsluitende slash. Je hoeft geen nieuwe Dropbox-app te maken of een back-up te importeren.
-5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.10.0 tonen.
+5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.11.0 tonen.
 6. Klap de synchronisatiestatus bovenaan uit en wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer je laatste training. Als de installatie onvolledig blijft, controleer of alle bestanden samen gepubliceerd zijn en het oorspronkelijke formaat hebben. Wis geen sitegegevens om een oude versie te vervangen.
 
-## Nieuw in 3.10.0
+## Nieuw in 3.11.0
+
+### Persoonlijke coach
+
+Via **Home → Persoonlijke coach** of **Progressie → Coach** vind je drie tabbladen.
+
+- **Evaluatie** toont je afgelopen 7, 28 of 90 dagen, de laatste tien trainingen of een zelfgekozen periode. Kies eventueel één locatie. Een sessie met kracht en cardio telt één keer in het totaal en bij beide vormen in de uitsplitsing. Alleen sessies met geregistreerd werk tellen mee. De tijd is de gemeten actieve tijd van de sessies waarvoor een meting beschikbaar is. De app vermeldt wanneer de voorgaande periode buiten het beschikbare logboek valt.
+- **Vooruitblik** schat de volgende mijlpalen voor kracht, cardio en skills en vergelijkt je persoonlijke doelen met de streefdatum. Deze actuele schattingen gebruiken alle locaties. Open een onderdeel en tik op een datum om de oorspronkelijke training te bekijken.
+- **Voorkeuren** regelt wanneer Home een nieuwe evaluatie aankondigt. Kies 7, 28 of 90 dagen, na tien nieuwe trainingen of uit. De standaard is 28 dagen. De app laat de melding zien bij het openen en stuurt geen pushberichten. Via deze pagina kun je uitgestelde en verborgen adviezen terugzetten.
+
+### Van advies naar training
+
+Er staan maximaal drie adviezen direct in beeld. Open **Meer suggesties** voor de rest. Bij **Bekijk analyse** vind je de onderbouwing. Herstel, pauzes, frequentie en doelen zijn actuele signalen. De ontwikkeling per trainingsvorm, verdeling van spierbelasting en verandering in prestaties gebruiken je selectie.
+
+Kies je trainingslocatie en eventueel de beschikbare tijd en energie. Met **Training samenstellen** krijg je een aanpasbaar voorstel. Via **Inplannen** kies je de datum en kun je een herhaling instellen. De kalender bewaart de nadruk van het advies. Bij het starten bepaalt de planner de concrete oefeningen opnieuw. Locatie, materiaal, uitgeschakelde oefeningen, spieruitsluitingen, herstel en tijd kunnen voorrang krijgen. Als de suggestie niet past, controleer dan de melding bij het voorstel.
+
+Onder **Later of niet relevant** kun je één advies tot morgen of zeven dagen uitstellen. Met **Niet relevant** verberg je die suggestie tot je haar terugzet. Hiermee verwijder je geen oefening of registratie. Voorkeuren en feedback gaan mee in je back-up en de bestaande Dropbox-synchronisatie. De berekeningen werken lokaal en offline.
+
+### Hoe lees je de vooruitblik?
+
+De app zoekt vergelijkbare registraties, bijvoorbeeld hetzelfde apparaat en programma of dezelfde spierbelasting bij een gelijk aantal werksets. In een gewichtsdoel van 3 × 9 telt het laagste gewicht van de drie beste werksets waarin je minimaal negen herhalingen haalde. Warming-upsets tellen niet mee. De richtpunten voor skills betreffen aantallen of tijd. Techniek, proeftrainingen en eventuele mobiliteitseisen blijven van toepassing.
+
+Bij ten minste vier aparte trainingsdagen gebruikt de app maximaal acht recente waarden. De middelste van de groeisnelheden tussen meetpunten vormt de basis. De termijn wordt afgerond naar een bandbreedte van ongeveer 0,8 tot 1,25 keer de centrale schatting. Dit is een praktische indicatie en geen statistisch betrouwbaarheidsinterval. De controle van de streefdatum gebruikt het gebruikelijke aantal dagen tussen vergelijkbare uitvoeringen. Een al geplande afspraak telt nooit als een uitgevoerde training.
+
+Bij onvoldoende gegevens, stilstand, recente terugval, een lange onderbreking of een te ver doel blijft de termijn open. Een voorspelling leidt op zichzelf niet tot een zwaardere oefening of het vrijspelen van een niveau.
+
+## Smart Training 2.0 en Historie uit 3.10.0
 
 ### Van training naar set in twee keer tikken
 
@@ -197,7 +223,7 @@ Ga naar Meer → Oefeningen en routines → Skillkaart beheren. Zoek op naam of 
 2. Deactiveren in de editor haalt de oefening ook uit de trainingskeuze. Via de bibliotheek kun je haar weer activeren.
 3. Uit app verwijderen vraagt bevestiging en verwijdert de oefening voor je profiel uit de bibliotheek, kaart en volgende trainingen. Eerdere registraties blijven onderdeel van je historie. Sluit open trainingen eerst af. Bij verwijdering van je huidige standaardniveau kiest de app waar mogelijk de eerdere stap. Bij een onderbroken reeks kun je het juiste niveau zelf instellen. Voor terugzetten van een verwijderde oefening heb je een eerdere back-up nodig. Controleer bij import welke verwijderingen je wilt terugdraaien.
 
-De wijzigingen gaan met de gewone Dropbox-synchronisatie mee naar andere apparaten op hetzelfde profiel. Gebruik overal versie 3.10.0. Oudere versies herkennen de nieuwe gegevens niet.
+De wijzigingen gaan met de gewone Dropbox-synchronisatie mee naar andere apparaten op hetzelfde profiel. Gebruik overal versie 3.11.0. Oudere versies herkennen de nieuwe gegevens niet.
 
 ## Een eigen profiel per browser
 
@@ -224,16 +250,16 @@ Ga naar Meer → Mijn trainingsomgeving → Mijn thuismateriaal. Vloer en lichaa
 
 ## Controle na installatie
 
-1. Controleer via Meer → Over de app het versienummer, je eigen laatste training en de Dropbox-koppeling op beide apparaten.
-2. Open via Meer de demonstratiemodus met de testmaand. Zoek in Historie op Bench press. Open de recente training met kracht en cardio en vergelijk de werksets. Tik op een meetpunt en kies een andere vergelijkingsdatum.
-3. Markeer in de demo een sessie als Bewust lichter. Controleer dat de sets zichtbaar blijven. Probeer via het menu de twee manieren van herhalen. Controleer of alle sets openstaan.
-4. Maak een afspraak vanuit de historie en bekijk de kalender. Herladen wist de tijdelijke demowijzigingen.
-5. Ga terug naar je eigen gegevens. Voeg desgewenst op één apparaat een korte notitie toe. Synchroniseer en controleer de notitie op het andere apparaat.
-6. Wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer daarna met de verbinding uit of je logboek opent. Zet de verbinding weer aan voor synchronisatie.
+1. Controleer op beide apparaten de versie, je laatste training en de Dropbox-koppeling.
+2. Open via Meer de tijdelijke demonstratiemaand. Open Home → Persoonlijke coach en kies 10 trainingen. Controleer de telling en probeer het locatiefilter.
+3. Kies Vooruitblik. Het voorbeeld voor de bench press heeft ruimte tot de streefdatum. Bij de crosstrainer is de datum krap. Bekijk de analyse en open een training via de datum.
+4. Stel in de evaluatie een advies zeven dagen uit. Zet het terug in Voorkeuren. Probeer ook Training samenstellen en Inplannen.
+5. Herladen wist wijzigingen in de demo. Ga terug naar je eigen gegevens en wacht op de melding dat de app offline beschikbaar is. Controleer daarna de coach zonder verbinding.
+6. Zet de verbinding weer aan en controleer de synchronisatie van een gewijzigde coachvoorkeur op je tweede apparaat.
 
 ## Uitgevoerde controles
 
-- 490 technische en functionele controles, waaronder 53 nieuwe controles voor advies, logboek, vergelijken, herhalen, kalender, routines en synchronisatie. Daarnaast zijn de dashboardpagina’s gecontroleerd met een leeg profiel en beide maandbestanden.
-- 432 controles in Chrome met tijdelijke demogegevens. Achttien controles per combinatie van vier thema’s, licht en donker en 320, 390 en 1280 pixels breed. Ze toetsen bediening, getoonde gegevens en horizontale overloop.
-- De tests van de synchronisatie en de serviceworker gebruiken een gesimuleerde omgeving. Het archief is gecontroleerd tegen de bestanden van de browserproef en de controlegetallen van alle 16 offlinebestanden.
-- GitHub Pages is niet gewijzigd. Een live Dropbox-account, installatie op fysieke Android- en Windows-apparaten en de offlinecache op de gepubliceerde site zijn niet getest.
+- 514 technische en functionele controles, waaronder 77 gerichte controles op coaching en de koppelingen met historie, planning, herstel, opslag en synchronisatie. Daarnaast zijn de dashboardpagina’s gecontroleerd met een leeg profiel en beide maandbestanden.
+- 792 controles in Chrome met tijdelijke demogegevens. Elke combinatie van vier thema’s, licht en donker en 320, 390 en 1280 pixels breed doorliep 33 controles op bediening, gegevens en horizontale overloop.
+- De synchronisatie en offlinecache zijn getest met een gesimuleerde Dropbox en serviceworker. Alle 17 offlinebestanden zijn gecontroleerd tegen hun controlegetallen en de browserproef.
+- Er is niets gepubliceerd naar GitHub Pages. Een live Dropbox-account, de gepubliceerde offlinecache en fysieke Android- en Windows-apparaten zijn niet getest.

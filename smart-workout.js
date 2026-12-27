@@ -2,7 +2,11 @@ const snapshot374=e=>({kind:e.kind,bilateral:!!e.bilateral,area:e.area||'',quali
 /* Step 4: mixed session coordinator. Native registration objects are retained. */
 let mixed35=null,mixedAttached35=false,mixedChoices35=[];
 const mixedClone35=x=>JSON.parse(JSON.stringify(x));
-function mixedNative35(p){if(p.repeat310&&typeof Journal310!=='undefined')return Journal310.native(p);let e=libRows().find(x=>x.id===p.exerciseId);if(!e)throw Error('Oefening niet beschikbaar: '+p.exerciseId);if(p.form==='Cardio'){let x=cNew(e.name);x.minutes=p.minutes;x.rpe='';return x}if(p.form==='Mobiliteit'){let x=mobNew(e.id);x.sets=Array.from({length:p.sets},(_,i)=>mixedClone35(x.sets[i]||x.sets[0]));return x}let n=makeItem({...advice(e),sets:p.sets,target:p.target??e.min,weight:p.weight??e.weight});n.skip=false;return n;}
+function mixedNative35(p){if(p.repeat310&&typeof Journal310!=='undefined')return Journal310.native(p);let e=libRows().find(x=>x.id===p.exerciseId);if(!e)throw Error('Oefening niet beschikbaar: '+p.exerciseId);if(p.form==='Cardio'){let x=cNew(e.name);if(p.coachCardio){
+ for(const key of Object.keys(CF))if(key in x)x[key]='';
+ x.device=p.coachCardio.device;x.program=p.coachCardio.program;
+ x.resistance=p.coachCardio.resistance??'';
+}x.minutes=p.minutes;x.rpe='';return x}if(p.form==='Mobiliteit'){let x=mobNew(e.id);x.sets=Array.from({length:p.sets},(_,i)=>mixedClone35(x.sets[i]||x.sets[0]));return x}let n=makeItem({...advice(e),sets:p.sets,target:p.target??e.min,weight:p.weight??e.weight});n.skip=false;return n;}
 function mixedPersist35(silent=false){mixedClock35?.flush();try{const write=typeof window!=='undefined'&&window.coachWrite35;
 if(write)write('rg-mixed35',JSON.stringify(mixed35));else (typeof disk36==='undefined'?localStorage:disk36).setItem('rg-mixed35',JSON.stringify(mixed35));return true}catch(e){console.warn(e);if(!silent)alert("Slimme training kon niet lokaal worden opgeslagen.");return false}}
 function mixedStart35(){if(typeof Schedule39!=='undefined'&&!Schedule39.ready(smartOptions35?.appointment371))return;if(mixed35||S.draft||MD||CD)return alert('Rond eerst de open training af.');if(!smartProposal35?.items.length)return;
