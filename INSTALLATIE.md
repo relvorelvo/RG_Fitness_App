@@ -1,15 +1,47 @@
-# RG Fitness App 3.9.0 · Smart Scheduling
+# RG Fitness App 3.10.0 · Smart Training 2.0 en Historie
 
-## Bijwerken vanaf 3.8.0
+## Bijwerken vanaf 3.9.0
 
 1. Rond open trainingen af, synchroniseer beide apparaten en bewaar via Meer → Gegevensbeheer → Exporteer back-up een aparte JSON-kopie. Laat de sitegegevens en de bestaande Dropbox-koppeling staan.
-2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem ook het nieuwe bestand schedule.js en de bijgewerkte thema- en trainingsbestanden mee. INSTALLATIE.md hoeft niet online.
+2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem ook de twee nieuwe bestanden adaptive.js en journal.js en de bijgewerkte thema- en trainingsbestanden mee. INSTALLATIE.md hoeft niet online.
 3. Publiceer alle appbestanden samen in één commit. Behoud .nojekyll, beide pictogrammen en de bestaande Pages-instellingen. Wijzig de regeleinden niet. De offlinecache vergelijkt de bestanden met een controlegetal per bestand.
 4. Houd de Dropbox-redirect op https://relvorelvo.github.io/RG_Fitness_App/ inclusief de afsluitende slash. Je hoeft geen nieuwe Dropbox-app te maken of een back-up te importeren.
-5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.9.0 tonen.
+5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.10.0 tonen.
 6. Klap de synchronisatiestatus bovenaan uit en wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer je laatste training. Als de installatie onvolledig blijft, controleer of alle bestanden samen gepubliceerd zijn en het oorspronkelijke formaat hebben. Wis geen sitegegevens om een oude versie te vervangen.
 
-## Nieuw in 3.9.0
+## Nieuw in 3.10.0
+
+### Van training naar set in twee keer tikken
+
+1. Open **Historie**. Je ziet één kaart per training, gegroepeerd per week. Ook een slimme training die uit meerdere onderdelen bestaat heeft één kaart. Zoek op een oefening, apparaat, spiergroep of notitie. Kies een maand, locatie en trainingsvorm. De filterknop opent de filters voor spieren, routines, trainingsmethode, records, nieuwe skills en notities.
+2. Tik op de training voor de opvallendste verschillen en de oefeningen per trainingsvorm. Open de details voor de tijdverdeling, spierkaart, warming-up, overgeslagen onderdelen, doelen en het verschil tussen plan en uitvoering. Alleen rubrieken waarvoor gegevens beschikbaar zijn verschijnen. Oudere trainingen krijgen geen verzonnen rusttijden of vrijgespeelde niveaus.
+3. Tik op een oefening. Kies een eerdere vergelijkbare uitvoering en tik in de grafiek op een meetpunt voor datum en waarde. Verschillen zijn gemeten veranderingen. Meer kilo’s met minder herhalingen betekent bijvoorbeeld niet automatisch dat je sterker bent geworden. Bij cardio houdt de vergelijking rekening met programma, toestel, niveau en helling. Bij wisselende gewichten zie je de werksets afzonderlijk. Via **Bekijk volledige progressie** kom je bij het dashboard.
+
+Bries in licht en donker is het uitgangspunt voor de schermen. De app behoudt je thema. De vier thema’s gebruiken dezelfde bediening en schermindeling.
+
+### Een training opnieuw gebruiken
+
+Open **•••** rechtsboven bij de training.
+
+- **Exact herhalen** zet de geregistreerde oefeningen, gewichten, aantallen en apparaatinstellingen klaar in een bewerkbaar voorstel. Alle sets staan open. Inspanning, hartslag en nieuwe mobiliteitsmetingen moet je zelf invullen. Overgeslagen oefeningen komen niet terug.
+- **Herhalen met actueel advies** gebruikt de oefeningen met de huidige adviezen. Apparatuur, locatie, gewijzigde registratiemethoden, pijnmeldingen en beschikbaarheid kunnen de selectie beperken. Controleer de waarschuwingen voor je begint.
+- **Opnieuw inplannen** bewaart de selectie bij een kalenderafspraak. De adviezen worden op de dag van uitvoering opnieuw berekend. Een afspraak telt pas als prestatie nadat je de training uitvoert.
+- **Als routine opslaan** bewaart een passende gymroutine bij Mijn gymroutines. Combinaties van trainingsvormen en andere selecties staan onder Trainen → Opgeslagen trainingen.
+- Pas een geregistreerd onderdeel aan of verwijder het. Bij een gecombineerde training kun je ook de hele sessie inclusief de notitie verwijderen. Na bevestiging gaat de verwijdering mee met de synchronisatie.
+
+### Wat beïnvloedt het advies?
+
+- **Persoonlijke modellen** onder Meer → Smart Training bevat zeven schakelaars. Automatische progressie kun je per oefening uitschakelen in Oefeningenbeheer. De berekeningen draaien op je apparaat en werken ook offline.
+- **Notitie toevoegen** is beschikbaar na het afronden en in het logboek. Bewust lichter, weinig tijd, ander apparaat en terug na pauze sluiten de sessie uit van de gewone prestatievergelijking. De werkelijke spierbelasting blijft meetellen. Weinig geslapen, weinig energie en spierpijn tellen mee voor het hersteladvies. Veel energie is een aanduiding voor je logboek. Vrije tekst wordt niet geanalyseerd. De notities gaan mee in een back-up en, bij een koppeling, naar je eigen Dropbox.
+- **Kracht en calisthenics** gebruiken vergelijkbare werksets, inspanning en terugval binnen een oefening. Eenmalige terugval, herhaalde dalingen, een langere onderbreking en vier vergelijkbare trainingen zonder groei kunnen tot verschillende voorstellen leiden. Na een aanpassing evalueert de app de volgende uitvoeringen. Bij uitblijvende verbetering kan ze na drie uitvoeringen een alternatief voorstellen. Bij eenzijdige oefeningen telt de minder sterke kant. Bij ondersteuning op een apparaat betekent minder steun een zwaardere oefening. Netto gewicht en extra gewicht zijn aparte registratiemethoden.
+- **Rust en herstel** gebruiken de feitelijke belasting en recente ervaringen. Bij afnemend setbehoud kan het advies 120 seconden rust worden. De werkelijke timertijd wordt alleen bijgehouden tijdens gebruik van de timer. De richttijd voor herstel begint bij 48 uur. Na voldoende vergelijkbare korte en langere tussenpozen kan dit 36 of 72 uur worden. Het is een schatting.
+- **Verwante oefeningen** kunnen een kleine extra stap opleveren wanneer er voldoende gelijklopende prestaties zijn. Voor skills tellen ook favorieten, doelen en eerdere proefpogingen mee bij het voorstellen van ondersteunende oefeningen. De bestaande voorwaarden voor het vrijspelen blijven geldig.
+- **Cardio** houdt toestel en programma uit elkaar. Lichtere of zwaardere sessies, duur, afstand en eventueel hartslag wegen mee. Bij een nieuw programma kan andere cardio helpen de startduur te bepalen. Kies het eerste niveau zelf.
+- **Mobiliteit** gebruikt de laatst uitgevoerde tijd of herhalingen, de ervaren spanning en herhaalde verschillen tussen links en rechts. Een bereiktest blijft een aparte meting.
+
+De voorstellen zijn aanpasbare vuistregels. Hoe minder vergelijkbare trainingen beschikbaar zijn, hoe minder er over je persoonlijke ontwikkeling te zeggen valt.
+
+## Smart Scheduling uit 3.9.0
 
 ### Je eerste afspraak
 
@@ -120,7 +152,7 @@ Onder Meer → Weergave kies je een visueel thema. De miniaturen tonen de kleure
 
 Mint is de standaard. De keuze wordt lokaal per profiel en browser bewaard. Je kunt verschillende stijlen op je telefoon en pc gebruiken. Het thema wordt niet in je JSON-back-up of in Dropbox opgeslagen. De demo bewaart je keuze alleen tijdelijk. De opstartafbeelding en het apppictogram van het besturingssysteem blijven hetzelfde.
 
-De achtergrondbeelden, pictogrammen en lettertypen staan in de appbestanden. Het ontwerp heeft geen externe fotodienst, webfonts of abonnement nodig. De licentieteksten van de gebundelde lettertypen staan in themes.css. Bries gebruikt één vaste waterfoto.
+De achtergrondbeelden, pictogrammen en lettertypen staan in de appbestanden. Het ontwerp heeft geen externe fotodienst, webfonts of abonnement nodig. De licentieteksten van de gebundelde lettertypen staan in themes.css.
 
 Op Home vind je de thuistraining, Smart Training, je doelen, progressie en historie. Bestaande ingeplande routines en de optie om een training te hervatten blijven beschikbaar. De begroeting volgt het tijdstip op je apparaat.
 
@@ -165,7 +197,7 @@ Ga naar Meer → Oefeningen en routines → Skillkaart beheren. Zoek op naam of 
 2. Deactiveren in de editor haalt de oefening ook uit de trainingskeuze. Via de bibliotheek kun je haar weer activeren.
 3. Uit app verwijderen vraagt bevestiging en verwijdert de oefening voor je profiel uit de bibliotheek, kaart en volgende trainingen. Eerdere registraties blijven onderdeel van je historie. Sluit open trainingen eerst af. Bij verwijdering van je huidige standaardniveau kiest de app waar mogelijk de eerdere stap. Bij een onderbroken reeks kun je het juiste niveau zelf instellen. Voor terugzetten van een verwijderde oefening heb je een eerdere back-up nodig. Controleer bij import welke verwijderingen je wilt terugdraaien.
 
-De wijzigingen gaan met de gewone Dropbox-synchronisatie mee naar andere apparaten op hetzelfde profiel. Gebruik overal versie 3.9.0. Oudere versies herkennen de nieuwe gegevens niet.
+De wijzigingen gaan met de gewone Dropbox-synchronisatie mee naar andere apparaten op hetzelfde profiel. Gebruik overal versie 3.10.0. Oudere versies herkennen de nieuwe gegevens niet.
 
 ## Een eigen profiel per browser
 
@@ -192,16 +224,16 @@ Ga naar Meer → Mijn trainingsomgeving → Mijn thuismateriaal. Vloer en lichaa
 
 ## Controle na installatie
 
-1. Controleer op beide apparaten via Meer → Over de app het versienummer, je laatste eigen training en je Dropbox-koppeling.
-2. Open via Meer de demonstratiemodus om te oefenen met tijdelijke gegevens. Maak via Mijn planning voor vandaag een terugkerende afspraak voor thuis.
-3. Verplaats alleen de afspraak van volgende week en controleer in het maandoverzicht dat de overige dagen gelijk blijven. Probeer ook Overslaan en Herstellen.
-4. Maak vanaf Home een voorstel. Wijzig je energie en controleer de oefeningskeuze. De demo bewaart geen gegevens na herladen.
-5. Ga terug naar je eigen gegevens. Maak desgewenst op één apparaat een rustdag, synchroniseer beide apparaten en controleer de datum op het andere apparaat. Verwijder daarna de testafspraak en synchroniseer opnieuw.
-6. Wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer daarna met de verbinding uit of de kalender opnieuw opent. Zet de verbinding weer aan voor synchronisatie.
+1. Controleer via Meer → Over de app het versienummer, je eigen laatste training en de Dropbox-koppeling op beide apparaten.
+2. Open via Meer de demonstratiemodus met de testmaand. Zoek in Historie op Bench press. Open de recente training met kracht en cardio en vergelijk de werksets. Tik op een meetpunt en kies een andere vergelijkingsdatum.
+3. Markeer in de demo een sessie als Bewust lichter. Controleer dat de sets zichtbaar blijven. Probeer via het menu de twee manieren van herhalen. Controleer of alle sets openstaan.
+4. Maak een afspraak vanuit de historie en bekijk de kalender. Herladen wist de tijdelijke demowijzigingen.
+5. Ga terug naar je eigen gegevens. Voeg desgewenst op één apparaat een korte notitie toe. Synchroniseer en controleer de notitie op het andere apparaat.
+6. Wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer daarna met de verbinding uit of je logboek opent. Zet de verbinding weer aan voor synchronisatie.
 
 ## Uitgevoerde controles
 
-- 437 technische en functionele controles, waarvan 33 nieuwe planningscontroles. Hieronder vallen herhaling, uitzonderingen, datumgrenzen, geschiedenis, trainingskeuze, hervatten, opslagfouten en het samenvoegen van wijzigingen vanaf twee gesimuleerde apparaten.
-- 312 controles in Chrome met de demonstratiegegevens. Dertien controles per combinatie van vier thema’s, licht en donker en de schermbreedtes 320, 390 en 1280 pixels. De controles beoordelen bediening en horizontale overloop.
-- De tests van de synchronisatie en de serviceworker gebruiken een gesimuleerde omgeving. Het archief is gecontroleerd tegen de bestanden van de browserproef en de controlegetallen van alle 14 offlinebestanden.
-- Geen publicatie naar GitHub Pages uitgevoerd. Een live Dropbox-account, installatie op fysieke Android- en Windows-apparaten en de offlinecache op de gepubliceerde site zijn niet getest.
+- 490 technische en functionele controles, waaronder 53 nieuwe controles voor advies, logboek, vergelijken, herhalen, kalender, routines en synchronisatie. Daarnaast zijn de dashboardpagina’s gecontroleerd met een leeg profiel en beide maandbestanden.
+- 432 controles in Chrome met tijdelijke demogegevens. Achttien controles per combinatie van vier thema’s, licht en donker en 320, 390 en 1280 pixels breed. Ze toetsen bediening, getoonde gegevens en horizontale overloop.
+- De tests van de synchronisatie en de serviceworker gebruiken een gesimuleerde omgeving. Het archief is gecontroleerd tegen de bestanden van de browserproef en de controlegetallen van alle 16 offlinebestanden.
+- GitHub Pages is niet gewijzigd. Een live Dropbox-account, installatie op fysieke Android- en Windows-apparaten en de offlinecache op de gepubliceerde site zijn niet getest.

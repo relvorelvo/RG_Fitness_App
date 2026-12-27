@@ -21,7 +21,7 @@ function clean(p){
  return {location:Object.hasOwn(places,p?.location)?p.location:'home',minutes:Number.isInteger(p?.minutes)&&p.minutes>=5&&p.minutes<=120?p.minutes:30,
   focus:smartFocus35.includes(p?.focus)?p.focus:'Automatisch',intensity:['low','normal','high'].includes(p?.intensity)?p.intensity:'auto',
   allowed,required:allowed.filter(x=>p?.required?.includes?.(x)),avoid:muscles.filter(x=>p?.avoid?.includes?.(x)),
-  muscle39:muscles.includes(p?.muscle39)?p.muscle39:''}
+  muscle39:muscles.includes(p?.muscle39)?p.muscle39:'',...(p?.routine310?{routine310:p.routine310}:{})}
 }
 function plans(){
  const list=[];
@@ -90,6 +90,7 @@ function signature(o){
   for(const e of libRows())if(ids.has(e.id)||ids.has(Skills37.stable(e)))merge(e.map)
  }else{
   const p=o.options;
+  if(p.routine310){for(const x of p.routine310.items||[])merge(x.map);if(p.routine310.items?.some(x=>x.type==='cardio'))weights.Cardio=1;return weights}
   const sets={Push:[0,1,2],Pull:[3,4,14,15],Bovenlichaam:[0,1,2,3,4,14,15],Onderlichaam:[6,7,8,9,10,11,12,17],Armen:[1,4,14],Core:[5,18],Skills:[2,5]};
   if(p.allowed.some(f=>f==='Kracht'||f==='Calisthenics')){
    const indices=sets[p.focus]||[];
@@ -166,6 +167,7 @@ function launch(o,adapt=false){
  if(fresh.day!==today()&&!confirm('Deze afspraak staat op '+fmt(fresh.day,true)+'. Nu uitvoeren en op de werkelijke trainingsdatum registreren?'))return;
  snapshot=fresh;
  if(fresh.r)return adapt?R371.adapt(fresh.r,fresh):R371.start(fresh.r,fresh);
+ if(fresh.options.routine310)return Journal310.replay(fresh.options.routine310,false,fresh.id,fresh.options);
  smartOpen35();
  const opt={...smartOptions35,...fresh.options,energy:'normal',appointment371:fresh.id};
  try{smartProposal35=smartPlan35({...opt,fromMap37:true});smartOptions35=opt;smartRender35()}
@@ -228,11 +230,7 @@ function card(o,records){
  btn('Kopiëren',()=>editor(o,'copy')),btn('Deze afspraak wissen',()=>remove(o)),
  repeat?btn('Reeks wijzigen',()=>editor(o.p,'series')):'')+'</details>')+'</article>'
 }
-function toHistory(g){
- show(3);const i=S.history.findIndex(h=>h.id===g[0].id);
- const node=v.querySelector('[onclick="deleteHistory('+i+')"]')?.closest('section');
- if(node){node.style.outline='2px solid var(--accent)';node.scrollIntoView({block:'center'})}
-}
+function toHistory(g){Journal310.from(g[0].id)}
 function header(){
  return rail(btn('Week',()=>{view='week';open(selected)},view==='week'),btn('Maand',()=>{view='month';open(selected)},view==='month'),
  btn('Weekschema',()=>{view='series';open(selected)},view==='series'))
@@ -299,7 +297,7 @@ function editor(src=null,mode='new',seed=null,r=null){
  '<label>Datum<input type="date" id="date39" min="'+(series&&day<today()?day:today())+'" value="'+day+'"></label>'+
  select('kind39','Onderdeel',options,kind)+
  '<div id="routineBox39">'+select('rid39','Gymroutine',routines().map(x=>[R371.key(x),x.name]),rid)+el('Je actuele selectie en inzetbaarheid worden gecontroleerd bij het starten.','muted')+'</div>'+
- '<div id="smartBox39"><label>Naam (optioneel)<input id="name39" maxlength="60" placeholder="Slimme training" value="'+esc(src?.kind==='smart'?src.name:'')+'"></label>'+
+ '<div id="smartBox39"><label>Naam (optioneel)<input id="name39" maxlength="60" placeholder="Slimme training" value="'+esc(src?.kind==='smart'?src.name:seed?.routine310?.name||'')+'"></label>'+
  '<div class="two39">'+select('place39','Locatie',Object.entries(places),opt.location)+'<label>Minuten<input id="min39" type="number" min="5" max="120" value="'+opt.minutes+'"></label></div>'+
  select('focus39','Focus',smartFocus35.map(f=>[f,f]),opt.focus)+
  (muscle?'<label><input id="muscle39" type="checkbox" checked> Extra aandacht voor '+esc(muscle)+'</label>':'')+
@@ -321,6 +319,7 @@ function editor(src=null,mode='new',seed=null,r=null){
  $('date39').onchange=()=>{if(!chosenDays&&!series&&valid($('date39').value))short.forEach((s,i)=>$('day39_'+i).checked=i===dow($('date39').value))};
  $('result39').closest?.('section')?.addEventListener('input',()=>{$('result39').innerHTML=''});
  refresh()
+ if(opt.routine310)Journal310.configure(opt.routine310)
 }
 function refresh(){
  const k=$('kind39').value,w=$('repeat39').checked;
@@ -336,7 +335,7 @@ function read(){
   const minutes=+$('min39').value;
   if(!allowed.length||!Number.isInteger(minutes)||minutes<5||minutes>120)return alert('Kies minstens één trainingsvorm en 5–120 minuten.');
   p.name=$('name39').value.trim().slice(0,60)||'Slimme training';
-  p.options=clean({location:$('place39').value,minutes,allowed,required,focus:$('focus39').value,intensity:$('intensity39').value,
+  p.options=clean({routine310:opt.routine310,location:$('place39').value,minutes,allowed,required,focus:$('focus39').value,intensity:$('intensity39').value,
    avoid:muscles.filter((m,i)=>$('avoid39_'+i).checked),muscle39:opt.muscle39&&$('muscle39').checked?opt.muscle39:''})
  }else if(kind==='routine'){
   p.rid=$('rid39').value;

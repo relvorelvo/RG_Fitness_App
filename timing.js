@@ -17,6 +17,7 @@ const Timing380=(()=>{
    let sec=x.warm?60:e.type==='weight'&&compound||e.registration==='distance'||e.proof37?120:
      e.type==='static'||(!compound&&e.type!=='weight')?60:90;
    const why=x.warm?'Warming-up':sec===120?'Zware variant':sec===60?'Korte basisrust':'Standaardrust';
+   if(!x.warm&&e.rest310===120)return {sec:120,why:'Persoonlijk advies · setbehoud'};
    if(x.effort==='easy')return {sec:Math.max(60,sec-30),why:why+' · makkelijk'};
    if(x.effort==='hard'||x.effort==='failed')return {sec:120,why:x.effort==='hard'?'Zeer zwaar':'Niet gehaald'};
    return {sec,why}
@@ -45,6 +46,7 @@ const Timing380=(()=>{
    if(!owner||!rest)return;
    const ms=Math.min(delta,rest.left);
    owner.time380.restMs=num(owner.time380.restMs)+ms;
+   if(rest.source)rest.source.restMs310=num(rest.source.restMs310)+ms;
    rest.left-=ms;
    if(rest.left<=0){stop('Rust klaar');signal()}
  }
@@ -52,7 +54,7 @@ const Timing380=(()=>{
  function start(sec,why='Handmatig',source=null){
    sync();
    if(!running()||kind!=='strength'||![60,90,120].includes(sec))return;
-   rest={left:sec*1000,total:sec*1000,why,source};
+   source=source||exercise?.setData?.filter(x=>x.done).at(-1);rest={left:sec*1000,total:sec*1000,why,source};
    notice='';if($('presets380'))$('presets380').hidden=true;paint()
  }
  function adjust(sec){

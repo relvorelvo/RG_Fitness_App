@@ -675,5 +675,5 @@ svg.onfocusin=e=>{if(e.target.dataset.node&&e.target.matches(':focus-visible')&&
  }
  mount(shadow);
 }
-return {restoredProfile,legacyVisible,snapshot,ref,stable,standard,allowed,prepare,label,planInput,priority,pending,combine,banner,consume,buttons,toggle,remove,edit,manage,open,deleted,by,hidden};
+return {progress310:(id,h)=>proofCount(by[id],h),restoredProfile,legacyVisible,snapshot,ref,stable,standard,allowed,prepare,label,planInput,priority,pending,combine,banner,consume,buttons,toggle,remove,edit,manage,open,deleted,by,hidden};
 })();

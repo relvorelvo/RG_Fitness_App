@@ -725,3 +725,81 @@ html[data-theme=mint][data-mode=light]{--hero:var(--imageMINTL)}
 .home372 .today372 h2{overflow-wrap:anywhere}
 @media(min-width:940px){.cal39 .layout39{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}.cal39 .grid39 .cell39{min-height:54px}}
 @media(max-width:390px){.cal39 .rail39{gap:4px}.cal39 .rail39 button{padding:9px 6px;font-size:13px}.cal39 .entry39{padding:10px}.grid39,.weekdays39{gap:2px}.cal39 .slide39{font-size:14px}}
+
+/* 3.10 Logbook. All colours are resolved by the active appearance. */
+.journal310{min-width:0;font-variant-numeric:tabular-nums;padding-bottom:16px;max-width:760px;margin:auto;color:var(--fg);overflow-wrap:anywhere}
+.journal310 [hidden]{display:none!important}
+.journal310 :is(section,details,.head310,.line310,div,small,span,b,label,input,select,strong){min-width:0}
+.journal310 :is(input,textarea,select){max-width:100%;margin:0;color:var(--fg);font:inherit}
+.journal310 button{min-width:0;width:auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.28;margin:0;font-size:14px;padding:10px 14px;letter-spacing:normal}
+.journal310 .full{display:flex;width:100%;margin:15px 0;min-height:49px}
+.journal310 :is(button:focus-visible,select:focus-visible,summary:focus-visible,.tag310:focus-within){outline:3px solid var(--accent);outline-offset:2px}
+.journal310 :is(.head310,.meta310,.obs310 b,.hint310,.line310) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--accent);vertical-align:middle}
+.journal310 .head310{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:9px 0}
+.journal310 .head310>button{color:var(--accent);background:var(--soft);padding:10px 12px;border:0}
+.journal310 .head310 .back310{padding-left:0;background:transparent;text-align:left}
+.journal310 .head310 .icon310{flex:0 0 46px;min-width:46px;letter-spacing:2px}
+.journal310 .head310 label{display:flex;align-items:center;border-radius:var(--b);background:var(--soft);padding:0 12px;gap:6px;flex:1;margin:0}
+.journal310 label input[type=search]{background:none;font-size:14px;border:none;padding:10px 0;width:100%;min-height:46px}
+.journal310 input::placeholder,.journal310 textarea::placeholder{color:var(--muted);opacity:1}
+.journal310 .sr310{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.journal310 .filters310{display:grid;grid-template-columns:1fr 1.06fr 1fr;gap:6px}
+.journal310 .extra310{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:7px}
+.journal310 select{font-size:13px;font-weight:700;border-radius:var(--b);border:1px solid var(--border);padding:8px;min-height:40px;width:100%;background:var(--surface)}
+.journal310 .head310 select{width:auto;max-width:46%}
+.journal310 small,.journal310 .stat310{font-size:13px;color:var(--muted);line-height:1.38;font-weight:400}
+.journal310 h2{font-size:clamp(23px,6.8vw,30px);margin:7px 0;font-family:var(--heading),sans-serif}
+.journal310 .head310 h3{margin:0;font-size:19px}
+.journal310 .date310,.journal310 .week310{text-transform:uppercase;font-size:11.5px;font-weight:700;letter-spacing:1.1px;color:var(--muted);margin:22px 0 10px}
+.journal310 .week310:first-child{margin-top:8px}
+.journal310 button.card310,.journal310 .box310{width:100%;display:block;box-shadow:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);text-align:left;overflow:hidden;margin-bottom:14px}
+.journal310 button.card310{padding:15px;text-transform:none;font-family:inherit}
+.journal310 button.card310:is(:hover,:focus-visible),.journal310 button.card310:first-of-type{border-color:var(--accent)}
+.journal310 .meta310{display:grid;grid-template-columns:40px minmax(0,1fr) 18px;gap:12px;align-items:center}
+.journal310 .meta310 i{background:var(--tint);display:grid;place-items:center;height:40px;border-radius:var(--b)}
+.journal310 .meta310 i svg{width:24px;height:24px}
+.journal310 .meta310 .Cardio{background:var(--cool)}
+.journal310 .meta310 .Cardio svg{color:var(--blue)}
+.journal310 .meta310 .Mobiliteit{background:color-mix(in srgb,var(--purple) 12%,var(--surface))}
+.journal310 .meta310 .Mobiliteit svg{color:var(--purple)}
+.journal310 .meta310 strong{display:block;font:700 18px/1.3 var(--heading),sans-serif;color:var(--fg);margin-top:2px}
+.journal310 .stat310{display:block;margin:11px 0 8px}
+.journal310 .hint310{display:flex;align-items:center;gap:7px;background:var(--soft);font-size:13px;font-weight:700;padding:8px 10px;border-radius:10px;color:var(--fg)}
+.journal310 .card310:first-of-type .hint310,.journal310 .obs310{background:var(--tint);color:var(--accent)}
+.journal310 .obs310{padding:15px;border:0;margin:20px 0;border-radius:var(--r)}
+.journal310 .obs310>b{display:flex;gap:8px;align-items:center;margin-bottom:7px;font-size:15px}
+.row310{display:flex;gap:10px;justify-content:space-between;padding:6px 0;align-items:center;color:var(--fg);font-size:14px}
+.row310 b{text-align:right}
+.row310 input[type=checkbox]{flex:none;width:24px;height:24px}
+.journal310 .box310>.line310{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:8px;width:100%;border:0;border-bottom:1px solid var(--border);border-radius:0;text-align:left;padding:12px;background:none;color:var(--fg);font-family:inherit;text-transform:none}
+.journal310 .box310>.line310:last-child{border-bottom:0}
+.journal310 .box310>.line310:hover{background:var(--soft)}
+.journal310 .line310 small{text-align:right;max-width:clamp(112px,38vw,320px)}
+.journal310 .line310 svg{width:15px}
+.journal310 details{padding:9px 0;border:none;border-top:1px solid var(--border);margin:5px 0;background:none;color:var(--fg)}
+.journal310 summary{cursor:pointer;padding:7px 2px;color:var(--accent);font-weight:700}
+.journal310 .rail310,.tags310{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0}
+.journal310 .rail310 button{flex:1 1 138px}
+.journal310 .red310{color:var(--bad)}
+.journal310 .tag310{position:relative;margin:0;cursor:pointer}
+.journal310 .tag310 input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.tag310 span{display:inline-flex;align-items:center;min-height:40px;background:var(--soft);border:1px solid var(--border);border-radius:var(--b);padding:9px;font-weight:700;font-size:14px}
+.tag310 input:checked+span{color:var(--selink);background:var(--selected)}
+.journal310 textarea{background:var(--soft);padding:12px;border:1px solid var(--border);border-radius:var(--b);width:100%;display:block;resize:vertical}
+.journal310 .text310{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:var(--r)}
+.journal310 .body310{display:flex;max-width:315px;margin:12px auto}
+.journal310 .body310 svg{width:50%;height:auto}
+.journal310 .body310 path[data-action]{cursor:pointer}
+.journal310 .trend310{padding:6px 16px 14px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);margin:18px 0}
+.journal310 .trend310>svg{width:100%;max-height:180px;display:block;margin:auto;overflow:visible}
+.journal310 .trend310 text{fill:var(--muted);font-size:10px}
+.journal310 .trend310 g{cursor:pointer}
+.journal310 .trend310 strong{font-size:22px}
+.journal310 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.journal310 th,.journal310 td{white-space:normal;overflow-wrap:anywhere;padding:12px 6px;border-bottom:1px solid var(--border);text-align:center;line-height:1.35}
+.journal310 tr:last-child td,.journal310 tbody tr:last-child th{border-bottom:none}
+.journal310 th{color:var(--muted);font-size:13px}
+.journal310 th:first-child{width:23%}
+.journal310 tr>:last-child{color:var(--accent);font-weight:700}
+@media(min-width:900px){.journal310:has(.list310){max-width:1050px}.journal310 .list310{display:grid;gap:0 14px;grid-template-columns:repeat(2,minmax(0,1fr))}.journal310 .week310{grid-column:1/-1}.journal310 button.card310{height:calc(100% - 14px)}}
+@media(max-width:420px){.journal310 .filters310 select{font-size:12px;padding:6px 2px}.journal310 .head310 button{padding:9px}.journal310 .box310>.line310{font-size:13px;padding:10px 9px;gap:5px}.journal310 .line310 small{font-size:12px}.journal310 .week310{font-size:11px}.journal310 .row310{font-size:13px}.journal310 .head310 h3{font-size:17px}}
