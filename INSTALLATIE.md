@@ -1,15 +1,43 @@
-# RG Fitness App 3.11.0 · Personal Coaching
+# RG Fitness App 3.12.0 · Oefeningengids
 
-## Bijwerken vanaf 3.10.0
+## Bijwerken vanaf 3.11.0
 
 1. Rond open trainingen af, synchroniseer beide apparaten en bewaar via Meer → Gegevensbeheer → Exporteer back-up een aparte JSON-kopie. Laat de sitegegevens en de bestaande Dropbox-koppeling staan.
-2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem ook het nieuwe bestand coaching.js en de bestaande modules en de bijgewerkte thema- en trainingsbestanden mee. INSTALLATIE.md hoeft niet online.
+2. Sluit de app en oude tabbladen op beide apparaten. Pak de ZIP uit en zet de bestanden in de bestaande publicatiemap van relvorelvo/RG_Fitness_App, op hetzelfde niveau als de huidige index.html. Vervang de vorige bestanden en neem alle modules, de nieuwe bestanden guidance.js en instructions.js en de volledige map guides/ met 32 MP4-bestanden mee. Bewaar de mapstructuur uit de ZIP. INSTALLATIE.md hoeft niet online.
 3. Publiceer alle appbestanden samen in één commit. Behoud .nojekyll, beide pictogrammen en de bestaande Pages-instellingen. Wijzig de regeleinden niet. De offlinecache vergelijkt de bestanden met een controlegetal per bestand.
 4. Houd de Dropbox-redirect op https://relvorelvo.github.io/RG_Fitness_App/ inclusief de afsluitende slash. Je hoeft geen nieuwe Dropbox-app te maken of een back-up te importeren.
-5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.11.0 tonen.
+5. Open de URL na publicatie eerst online op beide apparaten. Gebruik de updateknop als die verschijnt of sluit de app helemaal en open opnieuw. Controleer via Meer → Over de app of beide apparaten versie 3.12.0 tonen.
 6. Klap de synchronisatiestatus bovenaan uit en wacht op de melding ‘Offline beschikbaar op dit apparaat.’ Controleer je laatste training. Als de installatie onvolledig blijft, controleer of alle bestanden samen gepubliceerd zijn en het oorspronkelijke formaat hebben. Wis geen sitegegevens om een oude versie te vervangen.
 
-## Nieuw in 3.11.0
+## Nieuw in 3.12.0
+
+### De oefeningengids openen
+
+Kies Trainen → Oefeningengids of Meer → Oefeningen en routines → Oefeningengids. Zoek op een oefening, spiergroep of lichaamsgebied. Kies Met animatie om de eerste zeven bewegingsvoorbeelden te bekijken. Je kunt ook een latere skill alvast bekijken. Dit verandert je niveau of de beschikbaarheid in de planner niet.
+
+Bij een oefening opent het boekje of de knop Uitleg dezelfde gids. Je vindt die tijdens het samenstellen, in Smart Training en tijdens het uitvoeren van een training. Ook op de skillkaart, in oefeningenbeheer, bij persoonlijke doelen en bij oefeningen op de spier- en gewrichtskaart kun je uitleg openen. Sluiten brengt je terug bij je invoer. De gids pauzeert de trainingstijd en rusttimer niet. Gebruik voor een langere onderbreking de bestaande pauzeknop.
+
+De 232 standaardoefeningen hebben een startpositie, beweging, afronding en aandachtspunt. De gids gebruikt de actuele spierindeling en waar van toepassing de materiaalregels. Varianten en ondersteuning toont gekoppelde oefeningen als die er zijn. Voor eigen oefeningen kun je een instructie toevoegen in Oefeningenbeheer. Een eigen tekst bij een standaardoefening staat onder Instructie uit oefeningenbeheer.
+
+### Bewegingsvoorbeelden
+
+- Wall push-up, incline parallette push-up, push-up, pull-up, bodyweight squat, calf raise en knee-to-wall. De aparte enkelmeting heeft eigen meetinstructies.
+- Tik op het beeld om te pauzeren of af te spelen. Gebruik de schuifbalk voor een specifiek moment. Tik op een bewegingsfase voor een stilstaand voorbeeld. De snelheidsknop wisselt tussen normaal en half tempo. Met de pijlen in een lus wissel je tussen herhalen en eenmalig afspelen.
+- Tik bij de squat op Zijaanzicht of Vooraanzicht om te wisselen. Het tijdstip, de snelheid en de pauzestand blijven behouden.
+- Roze toont het hoofdaccent en oranje het zichtbare ondersteunende accent. Bij de enkelbeweging licht de bewegingsregio op. De legenda volgt het gekozen beeld. De lijst eronder volgt je eigen spierindeling. De kleuren in de video zijn vaste illustraties en veranderen niet als je de spierindeling bewerkt.
+- De animatie volgt de lichte of donkere modus van de app. Bij een systeemvoorkeur voor minder beweging start de video gepauzeerd.
+- De video's gebruiken samen circa 14 MB. De app bewaart ze met de overige offlinebestanden op elk apparaat. De gids schrijft geen afspeelgegevens naar Dropbox. Een browser zonder geschikte videodecoder kan de tekststappen gebruiken.
+
+De uitleg is een korte geheugensteun. Laat complexe bewegingen zoals inversies, sprongen en eenarmige steun eerst onder begeleiding aanleren. Een proefniveau geeft geen garantie dat je een oefening al veilig beheerst.
+
+### Voorbeelden van geraadpleegde oefenbeschrijvingen
+
+- [ACE – Push-up](https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/)
+- [ACE – Bodyweight squat](https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/)
+- [NHS – Knee-to-wall](https://www.opalreturntowork.nhs.uk/exercises/knee-to-wall/)
+- [NHS – My keep active handbook](https://www.esht.nhs.uk/wp-content/uploads/2026/04/My-keep-active-handbook.pdf#page=15)
+
+## Persoonlijke coaching uit 3.11.0
 
 ### Persoonlijke coach
 
@@ -251,15 +279,16 @@ Ga naar Meer → Mijn trainingsomgeving → Mijn thuismateriaal. Vloer en lichaa
 ## Controle na installatie
 
 1. Controleer op beide apparaten de versie, je laatste training en de Dropbox-koppeling.
-2. Open via Meer de tijdelijke demonstratiemaand. Open Home → Persoonlijke coach en kies 10 trainingen. Controleer de telling en probeer het locatiefilter.
-3. Kies Vooruitblik. Het voorbeeld voor de bench press heeft ruimte tot de streefdatum. Bij de crosstrainer is de datum krap. Bekijk de analyse en open een training via de datum.
-4. Stel in de evaluatie een advies zeven dagen uit. Zet het terug in Voorkeuren. Probeer ook Training samenstellen en Inplannen.
-5. Herladen wist wijzigingen in de demo. Ga terug naar je eigen gegevens en wacht op de melding dat de app offline beschikbaar is. Controleer daarna de coach zonder verbinding.
-6. Zet de verbinding weer aan en controleer de synchronisatie van een gewijzigde coachvoorkeur op je tweede apparaat.
+2. Open Trainen → Oefeningengids → Met animatie. Bij een ongewijzigde bibliotheek zie je zeven oefeningen.
+3. Pauzeer de push-up halverwege, verplaats de tijdlijn en schakel de spieraccenten uit en weer in. Controleer ook de licht- en donkermodus.
+4. Open Bodyweight squat en kies Zakken. Wissel van kijkhoek. De positie moet gelijk blijven.
+5. Open een thuistraining, verander het aantal herhalingen, bekijk Uitleg en sluit de gids. Dezelfde set en het gewijzigde aantal moeten blijven staan.
+6. Wacht tot de app offline beschikbaar is. Ga offline en open de gids met een andere animatie. Zet daarna de verbinding weer aan.
 
-## Uitgevoerde controles
+## Uitgevoerde controles voor 3.12.0
 
-- 514 technische en functionele controles, waaronder 77 gerichte controles op coaching en de koppelingen met historie, planning, herstel, opslag en synchronisatie. Daarnaast zijn de dashboardpagina’s gecontroleerd met een leeg profiel en beide maandbestanden.
-- 792 controles in Chrome met tijdelijke demogegevens. Elke combinatie van vier thema’s, licht en donker en 320, 390 en 1280 pixels breed doorliep 33 controles op bediening, gegevens en horizontale overloop.
-- De synchronisatie en offlinecache zijn getest met een gesimuleerde Dropbox en serviceworker. Alle 17 offlinebestanden zijn gecontroleerd tegen hun controlegetallen en de browserproef.
-- Er is niets gepubliceerd naar GitHub Pages. Een live Dropbox-account, de gepubliceerde offlinecache en fysieke Android- en Windows-apparaten zijn niet getest.
+- De technische tests controleren de 232 standaardinstructies, 930 verwijzingen, zeven geanimeerde oefeningen, het wisselen van skillniveaus, eigen tekst en het behoud van profielgegevens. De integratietests gebruiken een leeg profiel en twee maanddatasets met ieder 29 sessies.
+- De regressiecontroles omvatten onder meer planning, trainingsvormen, progressie, historie, de skillkaart, tijdregistratie, updates en gesimuleerde Dropbox-synchronisatie. De cachetest vergelijkt ook alle 32 offlinevideobestanden byte voor byte.
+- In Chrome zijn bediening, zoeken, de lichte en donkere weergave, de skillkaart en het behoud van invoer getest. De gids is ook gemeten op vensterbreedtes van 320 en 390 pixels.
+- De lokale testserver voegt code toe aan index.html. Voor de browserproef is alleen in de testkopie het controlegetal daarvan aangepast. De ZIP gebruikt de originele bestanden met hun eigen 51 controlegetallen. De offlineproef zonder netwerk gebruikt een gesimuleerde serviceworkeromgeving.
+- Er is geen publicatie uitgevoerd. De gepubliceerde site, een live Dropbox-account en fysieke Android- en Windows-apparaten zijn niet getest.
