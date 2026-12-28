@@ -67,7 +67,7 @@ const RGSync35 = (() => {
     if(o!==undefined){
       if(!object(o))return false;
       if(o.location!==undefined&&!['home','gym','out'].includes(o.location))return false;
-      if(o.minutes!==undefined&&(!Number.isInteger(o.minutes)||o.minutes<5||o.minutes>120))return false;
+      if(o.minutes!==undefined&&(!Number.isInteger(o.minutes)||o.minutes<5||o.minutes>240))return false;
       if(o.focus!==undefined&&!smartFocus35.includes(o.focus))return false;
       if(o.intensity!==undefined&&!['auto','low','normal','high'].includes(o.intensity))return false;
       if(o.allowed!==undefined&&(!list(o.allowed,x=>smartForms35.includes(x))||!o.allowed.length))return false;

@@ -121,13 +121,13 @@ function derive(state,library,location,now=Date.now()){
   return {preferences,timings,choices};
 }
 // Clock anchors stay in this closure. A reload cannot accrue offline time.
-function clock(now,onMeasured){
+function clock(now,onMeasured,wallTime=false){
   let current=null,last=0;
   function flush(){
     if(!current)return;
     const t=now(),delta=t-last;
     last=t;
-    if(!Number.isFinite(delta)||delta<0||delta>30000){
+    if(!Number.isFinite(delta)||delta<0||delta>(wallTime?86400000:30000)){
       current.invalidTime=true;
       return;
     }

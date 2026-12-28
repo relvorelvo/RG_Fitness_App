@@ -179,7 +179,7 @@ function detail(g,finished=false){
  const wins=uniq([...g.wins,...goals,...g.pr.map(n=>'Persoonlijk record · '+n)]);
  const notes=rail(button(g.note.text||g.tags.length?'Notitie wijzigen':'Notitie toevoegen',()=>editNote(g)),button('Herhalen',()=>{ $('menu310').hidden=false;window.scrollTo?.(0,0)}));
  const note=p(g.note.text,'text310')+p(g.tags.map(k=>A.tags[k]).join(' · '));
- const timing=(g.h.time380?Timing380.history(g.h).replace('</details>',(g.h.smartLearning?.sessionMs!=null?row('Sessietijd',smartDuration35(g.h.smartLearning.sessionMs))+g.records.map(h=>row(h.type,smartDuration35(h.smartLearning?.activeMs||0))).join(''):'')+'</details>'):'')||(g.h.smartLearning?.sessionMs!=null?fold('Tijdverdeling',g.records.map(h=>row(h.type,dur(h.smartLearning?.activeMs))).join('')+p('Deze eerdere registratie bevat geen afzonderlijke rustmeting.')):'');
+ const timing=(g.h.time380?Timing380.history(g.h).replace('</details>',(g.h.smartLearning?.sessionMs!=null?row('Sessietijd',smartDuration35(g.h.smartLearning.sessionMs))+(g.h.time380?.version121?p('Per trainingsvorm zie je alleen de tijd in open oefeningen. De tijd in het overzicht telt mee in het totaal.'):'')+g.records.map(h=>row(h.type,smartDuration35(h.smartLearning?.activeMs||0))).join(''):'')+'</details>'):'')||(g.h.smartLearning?.sessionMs!=null?fold('Tijdverdeling',g.records.map(h=>row(h.type,dur(h.smartLearning?.activeMs))).join('')+p('Deze eerdere registratie bevat geen afzonderlijke rustmeting.')):'');
  paint(intro+(finished?p('Training afgerond','flash39')+notes:'')+observe+list+extra+note+(!finished?notes:'')+
  fold('Prestaties en doelen',wins.map(s=>p(s,'')).join(''))+timing+fold('Getrainde spieren',map(g))+
  fold('Overgeslagen',skipped.map(x=>row(x.name,x.all?'Hele oefening':x.sets+' sets')).join(''))+
@@ -242,7 +242,8 @@ function table(g,e,b){
 function item(g,e,b=e.prev){
  actions=[];
  const n=Skills37.ref(e),s=allSets(e);
- const rest=s.map((x,i)=>row((x.warm?'Warming-up ':'Set ')+(i+1),join([setText(e,x),effort[x.effort],x.restMs310?Math.round(x.restMs310/1000)+' sec rust':'']))).join('');
+ let workNumber=0;
+ const rest=s.map(x=>row(x.warm?'Warming-up':'Set '+(++workNumber),join([setText(e,x),effort[x.effort],x.restMs310?Math.round(x.restMs310/1000)+' sec rust':'']))).join('');
  const extra=n&&e.reps?fold('Skillontwikkeling',p(n.name+' · '+(e.proof37?'Proefniveau':e.level!=null?'Niveau '+(e.level+1):'Uitgevoerd'),'')+p(A.skillHint(e))+button('Bekijk op de skillkaart',()=>Skills37.open(false,false,false,null,n.id))):'';
  const planned=e.prediction?row('Voorstel',join([e.prediction.sets+' sets',e.prediction.target!=null?e.prediction.target+' '+unit(e):'',weight(e,e.prediction.weight)])):'';
  paint(back(g.title,()=>detail(g),manage(g))+`<div class="date310">${esc(form(e)+' · '+date(e.time,true))}</div><h2>${esc(e.name)}</h2>`+

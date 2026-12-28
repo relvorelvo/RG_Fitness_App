@@ -1,4 +1,4 @@
-/* RG Fitness 3.12.0 · read-only view over the live exercise library */
+/* RG Fitness 3.12.1 · read-only view over the live exercise library */
 const Guide312=(()=>{
  const media={__proto__:null,
   'lv37-h0-2':[0,'Borst','Triceps','Zakken','Opdrukken'],
@@ -113,7 +113,7 @@ const Guide312=(()=>{
  }
  function movie([code,a,b,m,r]){
   return '<div class="movie312"><div class="frame312"><video muted playsinline loop aria-label="Voorbeeld van de beweging"></video><span role="status">Animatie laden…</span></div>'+
-   '<div class="controls312"><button id="play312" aria-label="Pauzeren">'+icon('pause')+'</button><input id="time312" type="range" min="0" max="119" step="1" value="0" aria-label="Positie in de beweging"><button id="rate312" aria-label="Halve snelheid">1×</button><button id="loop312" aria-label="Herhalen">'+icon('loop')+'</button></div>'+
+   '<div class="controls312"><button id="play312" aria-label="Pauzeren">'+icon('pause')+'</button><input id="time312" type="range" min="0" max="143" step="1" value="0" aria-label="Positie in de beweging"><button id="rate312" aria-label="Halve snelheid">1×</button><button id="loop312" aria-label="Herhalen">'+icon('loop')+'</button></div>'+
    '<div class="phase312">'+['Start',m,r].map(t=>'<button>'+t+'</button>').join('')+'</div>'+
    '<div class="tools312"><button id="marks312">'+(code===5?'Accent':'Spieraccenten')+'</button>'+(code===2?'<button id="angle312">Zijaanzicht</button>':'')+'</div>'+
    '<div id="legend312"><span>'+a+'</span>'+(b?'<span>'+b+'</span>':'')+'</div></div>'
@@ -124,7 +124,7 @@ const Guide312=(()=>{
   const press=(el,on)=>el.setAttribute('aria-pressed',String(on))
   function paint(){
    const idx=t<.32||t>4.65?0:t<=2.41?1:2
-   range.value=Math.round(t*25);range.setAttribute('aria-valuetext',t.toFixed(1)+' seconden')
+   range.value=Math.round(t*30);range.setAttribute('aria-valuetext',t.toFixed(1)+' seconden')
    phases.forEach((s,j)=>press(s,j===idx))
   }
   function toggle(){
@@ -142,7 +142,7 @@ const Guide312=(()=>{
   async function load(){
    if(ready)t=video.currentTime
    release();const id=rev
-   const file='guides/'+(code+Number(front))+Number(Theme372.appearance==='dark')+Number(show)+'.mp4?v=3.12.0'
+   const file='guides/'+(code+Number(front))+Number(Theme372.appearance==='dark')+Number(show)+'.mp4?v=3.12.1'
    msg.hidden=false;msg.textContent='Animatie laden…'
    press(marks,show);legend.hidden=!show
    if(angle){angle.textContent=front?'Vooraanzicht':'Zijaanzicht';angle.title=front?'Bekijk van opzij':'Bekijk van voren';legend.lastElementChild.hidden=front}
@@ -174,7 +174,7 @@ const Guide312=(()=>{
   marks.onclick=()=>{show=!show;load()}
   if(angle)angle.onclick=()=>{front=!front;load()}
   phases.forEach((p,i)=>p.onclick=()=>seek([0,2.4,3.6][i]))
-  range.oninput=()=>seek(Number(range.value)/25)
+  range.oninput=()=>seek(Number(range.value)/30)
   press(loop,true);press(rate,false);toggle();paint();load()
   cleanup=()=>{video.ontimeupdate=video.onended=null;release()}
  }

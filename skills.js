@@ -214,12 +214,13 @@ function open(manager=false,queueFirst=false,embed=false,goalPick=null,focus373=
  const goBack=()=>goalPick?goalPick(null):manager?manage():D36.jump(0);
  shadow.getElementById('back37').onclick=goBack;
  if(goalPick){
- shadow.getElementById('back37').textContent='← Doelen';
+ shadow.getElementById('back37').textContent=goalPick.picker?'← Oefeningen':'← Doelen';
  for(const id of ['manage37','legacy37','queueButton'])shadow.getElementById(id).style.display='none'
  }
  shadow.getElementById('manage37').onclick=manage;
  shadow.getElementById('legacy37').onclick=()=>D36.legacy(true);
  let selected=list.find(n=>n.state==='now'&&stars.has(n.id))?.id||list.find(n=>stars.has(n.id))?.id||list.find(n=>n.state==='now')?.id||list[0]?.id;
+ if(goalPick?.picker)selected=list.find(n=>goalPick.picker.includes(n.entry.id)&&!!n.mobility===goalPick.mob)?.id||list.find(n=>goalPick.picker.includes(n.entry.id))?.id||selected;
  if(!list.length){shadow.querySelector('main').innerHTML='<p>Geen zichtbare oefeningen.</p><button id="empty37">Kaart beheren</button>';shadow.getElementById('empty37').onclick=goalPick?goBack:manage;return}
  const setStar=id=>change(()=>{let k=by[id].key,a=favorites();mark('skillFav',a.includes(k)?a.filter(x=>x!==k):[...a,k])});
  const schedule=(id,place)=>change(()=>{
@@ -232,7 +233,7 @@ function open(manager=false,queueFirst=false,embed=false,goalPick=null,focus373=
  const subtitle=n=>[dest(n)&&'Thuis',n.entry.locations.includes('gym')&&'Gym',n.entry.locations.includes('out')&&'Buiten'].filter(Boolean).join(' / ')||'Geen beschikbare locatie';
  const targets=n=>[n.entry.min,n.entry.max,n.entry.type==='static'?'sec':'reps'];
  const bodyNames=muscles;
- let showMob=get('s37.mobility',true);if(selected&&nodes[selected].mobility&&!showMob)selected=list.find(x=>!x.mobility)?.id||selected;
+ let showMob=!!goalPick?.picker||get('s37.mobility',true);if(selected&&nodes[selected].mobility&&!showMob)selected=list.find(x=>!x.mobility)?.id||selected;
  if(nodes[selected].mobility)showMob=true;
  const W=2490,H=1950,cx=W/2,cy=H/2,groups=['Push','Pull','Legs','Core','Skills'];
  const routeOf=n=>{let path=[];while(n){path.unshift(n);n=nodes[n.parent]}return path};
@@ -574,7 +575,8 @@ function render(){
  panel.querySelector('#fav').style.display='none';
  const choose=panel.ownerDocument.createElement('button');
  choose.textContent=n.mobility?'Kies een calisthenicsstap':'Kies als prestatiedoel';
- choose.disabled=!!n.mobility;choose.style.width='100%';
+ choose.disabled=!!n.mobility;
+ if(goalPick.picker){choose.disabled=!goalPick.picker.includes(n.entry.id);choose.textContent=choose.disabled?'Niet beschikbaar voor deze keuze':'Deze oefening kiezen'}choose.style.width='100%';
  choose.onclick=()=>goalPick(n.entry);
  panel.querySelector('.hero').after(choose);
  panel.querySelectorAll('[data-plan],[data-level37]').forEach(x=>x.style.display='none');

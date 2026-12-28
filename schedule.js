@@ -18,7 +18,7 @@ const linked=()=>new Set(S.history.filter(h=>h.entries?.length).map(h=>h.context
 const draftId=()=>mixed35?.options?.appointment371||S.draft?.context?.appointment371;
 function clean(p){
  let allowed=Array.isArray(p?.allowed)?forms.filter(x=>p.allowed.includes(x)):[...forms];
- return {location:Object.hasOwn(places,p?.location)?p.location:'home',minutes:Number.isInteger(p?.minutes)&&p.minutes>=5&&p.minutes<=120?p.minutes:30,
+ return {location:Object.hasOwn(places,p?.location)?p.location:'home',minutes:Number.isInteger(p?.minutes)&&p.minutes>=5&&p.minutes<=240?p.minutes:30,
   focus:smartFocus35.includes(p?.focus)?p.focus:'Automatisch',intensity:['low','normal','high'].includes(p?.intensity)?p.intensity:'auto',
   allowed,required:allowed.filter(x=>p?.required?.includes?.(x)),avoid:muscles.filter(x=>p?.avoid?.includes?.(x)),
   muscle39:muscles.includes(p?.muscle39)?p.muscle39:'',...(p?.coach311?.title?{coach311:p.coach311}:{}),...(p?.routine310?{routine310:p.routine310}:{})}
@@ -298,7 +298,7 @@ function editor(src=null,mode='new',seed=null,r=null){
  select('kind39','Onderdeel',options,kind)+
  '<div id="routineBox39">'+select('rid39','Gymroutine',routines().map(x=>[R371.key(x),x.name]),rid)+el('Je actuele selectie en inzetbaarheid worden gecontroleerd bij het starten.','muted')+'</div>'+
  '<div id="smartBox39"><label>Naam (optioneel)<input id="name39" maxlength="60" placeholder="Slimme training" value="'+esc(src?.kind==='smart'?src.name:seed?.routine310?.name||opt.coach311?.title||'')+'"></label>'+
- '<div class="two39">'+select('place39','Locatie',Object.entries(places),opt.location)+'<label>Minuten<input id="min39" type="number" min="5" max="120" value="'+opt.minutes+'"></label></div>'+
+ '<div class="two39">'+select('place39','Locatie',Object.entries(places),opt.location)+'<label>Minuten<input id="min39" type="number" min="5" max="240" value="'+opt.minutes+'"></label></div>'+
  select('focus39','Focus',smartFocus35.map(f=>[f,f]),opt.focus)+(opt.coach311?el('Coach · '+opt.coach311.title+' · bij de start opnieuw getoetst aan je voorkeuren.','muted'):'')+
  (muscle?'<label><input id="muscle39" type="checkbox" checked> Extra aandacht voor '+esc(muscle)+'</label>':'')+
  '<details '+(opt.required.length||opt.allowed.length!==forms.length?'open':'')+'><summary>Trainingsvormen en intensiteit</summary>'+
@@ -333,7 +333,7 @@ function read(){
  if(kind==='smart'){
   const allowed=forms.filter((x,i)=>$('form39_'+i).value!=='off'),required=forms.filter((x,i)=>$('form39_'+i).value==='require');
   const minutes=+$('min39').value;
-  if(!allowed.length||!Number.isInteger(minutes)||minutes<5||minutes>120)return alert('Kies minstens één trainingsvorm en 5–120 minuten.');
+  if(!allowed.length||!Number.isInteger(minutes)||minutes<5||minutes>240)return alert('Kies minstens één trainingsvorm en 5–240 minuten.');
   p.name=$('name39').value.trim().slice(0,60)||'Slimme training';
   p.options=clean({coach311:opt.coach311,routine310:opt.routine310,location:$('place39').value,minutes,allowed,required,focus:$('focus39').value,intensity:$('intensity39').value,
    avoid:muscles.filter((m,i)=>$('avoid39_'+i).checked),muscle39:opt.muscle39&&$('muscle39').checked?opt.muscle39:''})

@@ -81,7 +81,7 @@ const Theme372=(()=>{
  function sets(e){
    if(focusItem!==e){focusItem=e;at=Math.max(0,e.setData.findIndex(x=>!x.done));all=false}
    at=Math.min(at,e.setData.length-1);
-   return '<div class="setlist372" aria-label="Sets">'+e.setData.map((x,i)=>'<button class="alt" aria-pressed="'+(!all&&i===at)+'" onclick="Theme372.focus('+i+')" data-complete="'+!!x.done+'">'+(x.done?'✓ ':'')+(x.warm?'W-up ':'Set ')+(i+1)+'</button>').join('')+'<button class="alt" aria-pressed="'+all+'" onclick="Theme372.focus(-1)">Alle</button></div>'
+   return '<div class="setlist372" aria-label="Sets">'+e.setData.map((x,i)=>'<button class="alt" aria-pressed="'+(!all&&i===at)+'" onclick="Theme372.focus('+i+')" data-complete="'+!!x.done+'">'+(x.done?'✓ ':'')+Flow.setName(e,i)+'</button>').join('')+'<button class="alt" aria-pressed="'+all+'" onclick="Theme372.focus(-1)">Alle</button></div>'
  }
  function focus(i){all=i<0;if(!all)at=i;session()}
  function appended(){if(!all)at=item().setData.length-1}
@@ -95,5 +95,5 @@ const Theme372=(()=>{
    let a=e.setData,step=360/a.length;
    return '<svg class="ring372" aria-hidden="true" viewBox="0 0 120 120">'+a.map((x,j)=>'<circle cx="60" cy="60" r="55" pathLength="360" fill="none" stroke="'+(x.done?'var(--positive)':j===i?'var(--accent)':'var(--border)')+'" stroke-dasharray="'+(step-Math.min(step*.16,4))+' 360" stroke-width="4" transform="rotate('+(step*j-90)+' 60 60)"/>').join('')+'</svg>'
  }
- return {get current(){return current},get name(){return describe()},get appearance(){return actual()},get setting(){return selected()},mode,toggle:()=>mode(actual()==='dark'?'light':'dark'),init,choose,picker,home,icon,sets,focus,advance,appended,ring,visible:i=>all||at===i}
+ return {get all(){return all},get current(){return current},get name(){return describe()},get appearance(){return actual()},get setting(){return selected()},mode,toggle:()=>mode(actual()==='dark'?'light':'dark'),init,choose,picker,home,icon,sets,focus,advance,appended,ring,visible:i=>all||at===i}
 })();
