@@ -60,10 +60,10 @@ const Instructions312={
   "Laat je heupen niet eerder zakken dan je borst."
  ],
  "sk37-plpress": [
-  "Zet je handen onder of net buiten je schouders. Maak je romp stevig.",
+  "Plaats je handen op schouderbreedte. Spreid je vingers, draai je handen iets naar buiten en duw de vloer weg.",
   "Buig vanuit een beheerste planche beide armen terwijl je benen vrij van de grond blijven.",
-  "Duw de steun weg en kom als één geheel terug.",
-  "Laat je heupen niet eerder zakken dan je borst."
+  "Duw je lichaam als één geheel omhoog. Je handen blijven ter hoogte van je middel.",
+  "Houd je schouders vóór je polsen en duw je schouderbladen uit elkaar."
  ],
  "sk37-sphinx": [
   "Zet je handen onder of net buiten je schouders. Maak je romp stevig.",
@@ -732,19 +732,19 @@ const Instructions312={
   "Vermijd een overgang met één elleboog tegelijk."
  ],
  "eq362-inv": [
-  "Pak de lage stang of ringen vast en houd je lichaam in een rechte lijn.",
-  "Hang aan de ringen of handgrepen met je hielen op de vloer. Trek je borst tussen je handen.",
+  "Pak de stang bovenhands. Krul je vingers over de stang en sluit je duim aan de andere kant. Houd je polsen in het verlengde van je onderarmen.",
+  "Steun op je hielen. Houd je lichaam recht en trek je borst naar de stang.",
   "Laat je lichaam langzaam terugzakken met gestrekte armen.",
   "Laat je heupen niet achterblijven tijdens het trekken."
  ],
  "sk37-incr": [
-  "Pak de lage stang of ringen vast en houd je lichaam in een rechte lijn.",
-  "Kies een hogere greep zodat je schuin staat. Trek je borst tussen je handen.",
+  "Pak de stang bovenhands. Krul je vingers over de stang en sluit je duim aan de andere kant. Houd je polsen in het verlengde van je onderarmen.",
+  "Gebruik een hogere stang zodat je schuiner staat. Houd je lichaam recht en trek je borst naar de stang.",
   "Laat je lichaam langzaam terugzakken met gestrekte armen.",
   "Laat je heupen niet achterblijven tijdens het trekken."
  ],
  "sk37-dr": [
-  "Pak de lage stang of ringen vast en houd je lichaam in een rechte lijn.",
+  "Pak de stang bovenhands. Krul je vingers over de stang en sluit je duim aan de andere kant. Houd je polsen in het verlengde van je onderarmen.",
   "Plaats je voeten op een stabiele verhoging en trek je borst omhoog.",
   "Laat je lichaam langzaam terugzakken met gestrekte armen.",
   "Laat je heupen niet achterblijven tijdens het trekken."
@@ -780,7 +780,7 @@ const Instructions312={
   "Vermijd het optillen van je romp om hoger te komen."
  ],
  "lv37-h2-4": [
-  "Ga rechtop zitten of staan. Pak de ene pols met je andere hand vast.",
+  "Pak met je vrije hand de andere onderarm net boven de pols vast. Houd de trekkende hand vrij.",
   "Trek je elleboog naar achteren terwijl de andere hand de beweging tegenhoudt.",
   "Geef rustig mee en wissel van kant.",
   "Houd de weerstand gelijkmatig."
@@ -894,16 +894,16 @@ const Instructions312={
   "Laat je schouders niet inzakken. Houd je nek vrij van belasting."
  ],
  "sk37-lean": [
-  "Steun op beide handen, spreid je vingers en duw de vloer weg.",
-  "Houd je voeten op de grond en verplaats je schouders beheerst voorbij je polsen.",
-  "Keer gecontroleerd terug naar de startpositie en breng je voeten omlaag.",
-  "Laat je schouders niet inzakken. Houd je nek vrij van belasting."
+  "Plaats je handen op schouderbreedte. Spreid je vingers, draai je handen iets naar buiten en duw de vloer weg.",
+  "Houd je armen gestrekt. Leun vanuit de opdrukhouding naar voren, rol mee over je voorvoeten en houd contact met de vloer.",
+  "Verplaats je gewicht rustig terug. Je handen blijven op dezelfde plek.",
+  "Houd je schouders vóór je polsen en duw je schouderbladen uit elkaar."
  ],
  "sk37-tuckp": [
-  "Steun op beide handen, spreid je vingers en duw de vloer weg.",
-  "Trek de knieën naar je borst en houd je voeten vrij met de schouders vóór je handen.",
+  "Plaats je handen op schouderbreedte. Spreid je vingers, draai je handen iets naar buiten en duw de vloer weg.",
+  "Steun alleen op je handen. Trek je knieën naar je borst en houd knieën en voeten los van de vloer.",
   "Keer gecontroleerd terug naar de startpositie en breng je voeten omlaag.",
-  "Laat je schouders niet inzakken. Houd je nek vrij van belasting."
+  "Houd je schouders vóór je polsen en duw je schouderbladen uit elkaar."
  ],
  "sk37-strp": [
   "Steun op beide handen, spreid je vingers en duw de vloer weg.",
@@ -912,16 +912,16 @@ const Instructions312={
   "Laat je schouders niet inzakken. Houd je nek vrij van belasting."
  ],
  "sk37-onep": [
-  "Steun op beide handen, spreid je vingers en duw de vloer weg.",
-  "Houd één knie bij je borst en strek het andere been naar achteren. Wissel van kant.",
+  "Plaats je handen op schouderbreedte. Spreid je vingers, draai je handen iets naar buiten en duw de vloer weg.",
+  "Steun alleen op je handen. Trek één knie in en strek het andere been. Beide voeten blijven in de lucht.",
   "Keer gecontroleerd terug naar de startpositie en breng je voeten omlaag.",
-  "Laat je schouders niet inzakken. Houd je nek vrij van belasting."
+  "Houd je schouders vóór je polsen en duw je schouderbladen uit elkaar."
  ],
  "sk37-plan": [
-  "Steun op beide handen, spreid je vingers en duw de vloer weg.",
-  "Houd je lichaam op gestrekte armen horizontaal met je benen bij elkaar.",
+  "Plaats je handen op schouderbreedte. Spreid je vingers, draai je handen iets naar buiten en duw de vloer weg.",
+  "Houd je armen gestrekt, de handen ongeveer ter hoogte van je heupen. Beide voeten blijven vrij van de grond.",
   "Keer gecontroleerd terug naar de startpositie en breng je voeten omlaag.",
-  "Laat je schouders niet inzakken. Houd je nek vrij van belasting."
+  "Houd je schouders vóór je polsen en duw je schouderbladen uit elkaar."
  ],
  "sk37-elbow": [
   "Steun op beide handen, spreid je vingers en duw de vloer weg.",
@@ -1302,10 +1302,10 @@ const Instructions312={
   "Beweeg binnen een pijnvrij bereik en blijf ademen."
  ],
  "m9": [
-  "Zet één voet een klein stukje voor de muur en plaats de andere naar achteren.",
+  "Begin met enkele centimeters tussen je voorste tenen en de muur. Zet de andere voet achter je.",
   "Beweeg de voorste knie rustig naar de muur. Heen en terug telt als één herhaling.",
   "Beweeg terug en wissel na de reeks van kant.",
-  "Houd de hiel laag en laat je knie de richting van de tenen volgen."
+  "Houd je voorste hiel op de grond en beweeg je knie in de richting van je tenen. Kom dichterbij als je hiel omhoogkomt."
  ],
  "t9": [
   "Zet één voet een klein stukje voor de muur en plaats de andere naar achteren.",

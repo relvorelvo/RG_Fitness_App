@@ -14,7 +14,7 @@ const Guide312=(()=>{
   'lv37-h2-1':[121, "Rug", "Schouders", "T", "W"],
   'lv37-h2-2':[122, "Rug", "Schouders", "Uitstrekken", "Terug"],
   'lv37-h2-3':[123, "Rug", "Schouders", "Trekken", "Uitstrekken"],
-  'lv37-h2-4':[124, "Rug", "Schouders", "Trekken", "Terug"],
+  'lv37-h2-4':[124, "Rug", "Biceps", "Trekken", "Terug"],
   'lv37-h3-0':[130, "Billen", "Hamstrings", "Heffen", "Zakken"],
   'lv37-h3-1':[131, "Billen", "Hamstrings", "Heffen", "Zakken"],
   'lv37-h3-2':[132, "Billen", "Hamstrings", "Heffen", "Zakken"],
@@ -74,13 +74,16 @@ const Guide312=(()=>{
   'sk37-sit':[241, "Centrale buikspieren", "Heupflexoren", "Opkomen", "Zakken"],
 
   'lv37-h0-2':[0,'Borst','Triceps','Zakken','Opdrukken'],
-  'new-pu':[1,'Rug','Onderarmen','Optrekken','Zakken'],
+  'new-pu':[1,'Rug','Biceps','Optrekken','Zakken'],
   'lv37-h1-0':[2,'Quadriceps','Billen','Zakken','Opstaan'],
   'lv37-h7-0':[4,'Kuiten','','Heffen','Zakken'],
   m9:[5,'Enkel','','Naar voren','Terug'],
   'lv37-h0-0':[6,'Borst','Triceps','Zakken','Wegduwen'],
   'lv37-h0-1':[7,'Borst','Triceps','Zakken','Opdrukken']
  }
+ const holds=new Set([140,144,151,152,153,154,160,161,162,163,164,165,166,180,200,201,210,211,212,220,221,222])
+ const backView=new Set([180,220,221,222])
+ const path=(code,ext)=>'guides/'+code+(Theme372.appearance==='dark'?'11':'01')+'.'+ext+'?v=3.12.2-r2'
  const special={__proto__:null,'new-back':'Rugextensiebank','new-tib':'Muur','sk37-se':'Rugextensiebank','sk37-longext':'Rugextensiebank','sk37-flagup':'Stevige bank met vaste handgreep','sk37-dragon':'Stevige bank met vaste handgreep','sk37-inv':'Inversietoestel','sk37-straight':'Vaste horizontale stang','sk37-mu':'Hoge optrekstang','sk37-smu':'Hoge optrekstang','sk37-stat':'Hoge optrekstang','sk37-human':'Verticale stang','sk37-sk':'Ringen of vaste stang','sk37-nord':'Mat en enkelsteun','sk37-advn':'Mat en enkelsteun'}
  const icons={book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',play:'M6 4v16l13-8Z',pause:'M8 5v14M16 5v14',close:'M6 6l12 12M6 18 18 6',back:'M19 12H5m7-7-7 7 7 7',more:'m9 6 6 6-6 6',loop:'M3 11V9a3 3 0 0 1 3-3h14m-4-4 4 4-4 4M21 13v2a3 3 0 0 1-3 3H4m4-4-4 4 4 4',movie:'M3 5h13v14H3zM16 10l5-3v10l-5-3'}
  const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
@@ -103,12 +106,14 @@ const Guide312=(()=>{
   if(c===230||c===231)return 0;
   return 10
  }
- let box,rows,byId,stack,cleanup,query,filter,source,seriesId=-1
+ let box,rows,byId,stack,sequence,allMedia,cleanup,query,filter,source,seriesId=-1
  function launch(k){
   if(box?.open){go(k);return}
   // The dialog close event can be queued until the next rendering opportunity.
   if(box)dispose(box)
   rows=libRows()
+  allMedia=rows.filter(e=>e.active!==false&&media[key(e)]).sort((a,b)=>group(a)-group(b)||key(a).localeCompare(key(b),'nl',{numeric:true})).map(key)
+  sequence=allMedia
   byId=new Map(rows.map(e=>[e.id,e]))
   for(const e of rows)byId.set(key(e),e)
   source=document.activeElement;stack=[];query='';filter='Alle';seriesId=-1
@@ -141,10 +146,33 @@ const Guide312=(()=>{
   if(!k)catalog(body)
   else if(e){
    body.innerHTML=detail(e,rows)
-   if(media[key(e)])player(media[key(e)])
+   if(media[key(e)]){
+    browseButtons(key(e))
+    const entry=media[key(e)]
+    if(holds.has(entry[0]))photo(entry[0])
+    else player(entry)
+   }
   }else body.innerHTML='<p>Deze oefening staat niet meer in je bibliotheek.</p>'
   body.scrollTop=stack.at(-1).top
   if(box.open)get('#close312').focus({preventScroll:true})
+ }
+ function browseButtons(k){
+  const list=sequence.includes(k)?sequence:allMedia
+  const i=list.indexOf(k)
+  if(i<0||list.length<2)return
+  const nav=document.createElement('div');nav.setAttribute('role','group')
+  nav.className='step312'
+  nav.setAttribute('aria-label','Oefeningen met beeld')
+  nav.innerHTML='<button id="prev312">'+icon('back')+' Vorige</button><span aria-live="polite">'+(i+1)+' / '+list.length+'</span><button id="next312">Volgende '+icon('more')+'</button>'
+  get('.bar312').after(nav)
+  function step(dir,id){
+   const next=list[(i+dir+list.length)%list.length]
+   stack[stack.length-1]={k:next,top:0}
+   go(next,true)
+   get(id)?.focus({preventScroll:true})
+  }
+  get('#prev312').onclick=()=>step(-1,'#prev312')
+  get('#next312').onclick=()=>step(1,'#next312')
  }
  function link(e,label){
   return '<button class="link312" data-jump="'+esc(key(e))+'"><span><small>'+esc(label)+'</small>'+esc(e.name)+'</span>'+(media[key(e)]?icon('movie'):'')+icon('more')+'</button>'
@@ -167,9 +195,10 @@ const Guide312=(()=>{
    const q=normalize(query)
    const hits=data.filter(({e,m,s})=>s.includes(q)&&(filter==='Alle'||(filter==='Met animatie'?m&&(seriesId<0||group(e)===seriesId):type(e)===filter)))
    if(filter==='Met animatie')hits.sort((x,y)=>group(x.e)-group(y.e)||key(x.e).localeCompare(key(y.e),'nl',{numeric:true}))
+   sequence=hits.filter(x=>x.m).map(x=>key(x.e))
    filters.forEach(b=>b.setAttribute('aria-pressed',b.textContent===filter))
    get('#count312').textContent=hits.length?hits.length+(hits.length===1?' oefening':' oefeningen'):'Geen resultaten. Kies een ander filter of een kortere zoekterm.'
-   get('#list312').innerHTML=hits.map(({e,m})=>link(e,type(e)+Skills37.label(e)+(m?' · Animatie':''))).join('')
+   get('#list312').innerHTML=hits.map(({e,m})=>link(e,type(e)+Skills37.label(e)+(m?holds.has(media[key(e)][0])?' · Twee aanzichten':' · Animatie':''))).join('')
   }
   filters.forEach(b=>b.onclick=()=>{filter=b.textContent;seriesId=-1;list.value='-1';update()})
   get('#find312').oninput=ev=>{query=ev.target.value;update()};update()
@@ -212,13 +241,29 @@ const Guide312=(()=>{
  function chapters(code,m,r){
   if(code===121)return [['Y',.4],['T',1.2],['W',2]];
   if(code===105||code===150)return [['Start',0],[m,1.2],[r,3.6]];
-  if(code===164)return [['Eén been',0],['Wissel',1.2],['Ander been',2.4]];
-  if([140,144,151,152,153,154,160,161,162,163,165,180,200,210,211,212,220,221,222].includes(code))
-   return [['Start',0],['Houding',1.2],['Balans',2.4]];
   return [['Start',0],[m,2.4],[r,3.6]]
  }
+ function photo(code){
+  const picture=get('#pose312')
+  const buttons=box.querySelectorAll('.angles312 button')
+  const status=get('[role=status]')
+  picture.onload=()=>{status.hidden=true}
+  picture.onerror=()=>{status.textContent='Beeld ontbreekt. Volg de stappen hieronder.'}
+  function select(index){
+   picture.style.objectPosition=index?'center bottom':'center top'
+   picture.alt=get('#title312').textContent+' · '+buttons[index].textContent
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)))
+  }
+  buttons.forEach((b,j)=>b.onclick=()=>select(j))
+  select(0)
+  picture.src=path(code,'webp')
+  cleanup=()=>{picture.onload=picture.onerror=null}
+ }
  function movie([code,a,b,m,r]){
-  const fps=code>=100?25:30;
+  if(holds.has(code))return '<div class="movie312"><div class="frame312"><img id="pose312" alt=""><span role="status">Houding laden…</span></div>'+
+   '<div class="tools312 angles312"><button>Zijaanzicht</button><button>'+(backView.has(code)?'Achteraanzicht':'Vooraanzicht')+'</button></div>'+
+   '<div id="legend312"><span>'+a+'</span>'+(b?'<span>'+b+'</span>':'')+'</div></div>'
+  const fps=25;
   return '<div class="movie312"><div class="frame312"><video muted playsinline loop aria-label="Voorbeeld van de beweging"></video><span role="status">Animatie laden…</span></div>'+
    '<div class="controls312"><button id="play312" aria-label="Pauzeren">'+icon('pause')+'</button><input id="time312" type="range" min="0" max="'+(4.8*fps-1)+'" step="1" value="0" aria-label="Positie in de beweging"><button id="rate312" aria-label="Halve snelheid">1×</button><button id="loop312" aria-label="Herhalen">'+icon('loop')+'</button></div>'+
    '<div class="phase312">'+chapters(code,m,r).map(([t])=>'<button>'+t+'</button>').join('')+'</div>'+
@@ -226,12 +271,12 @@ const Guide312=(()=>{
    '<div id="legend312"><span>'+a+'</span>'+(b?'<span>'+b+'</span>':'')+'</div></div>'
  }
  function player([code,a,b,m,r]){
-  const fps=code>=100?25:30,stops=chapters(code,m,r).map(x=>x[1]);
+  const fps=25,stops=chapters(code,m,r).map(x=>x[1]);
   const video=get('video'),msg=get('[role=status]'),play=get('#play312'),rate=get('#rate312'),loop=get('#loop312'),range=get('#time312'),angle=get('#angle312'),phases=box.querySelectorAll('.phase312 button'),legend=get('#legend312')
   let t=0,speed=1,want=!matchMedia('(prefers-reduced-motion: reduce)').matches,repeat=true,front=false,ready=false,url,rev=0,request
   const press=(el,on)=>el.setAttribute('aria-pressed',String(on))
   function paint(){
-   const cycle=code===121||code===164||stops[2]===2.4;
+   const cycle=code===121;
    const pos=cycle?Math.min(t,4.8-t):t;
    const idx=stops.reduce((best,x,i)=>Math.abs(pos-x)<Math.abs(pos-stops[best])?i:best,0)
    range.value=Math.min(+range.max,Math.round(t*fps));range.setAttribute('aria-valuetext',t.toFixed(1)+' seconden')
@@ -252,7 +297,7 @@ const Guide312=(()=>{
   async function load(){
    if(ready)t=video.currentTime
    release();const id=rev
-   const file='guides/'+(code+Number(front))+Number(Theme372.appearance==='dark')+'1.mp4?v=3.12.2'
+   const file=path(code+Number(front),'mp4')
    msg.hidden=false;msg.textContent='Animatie laden…'
    if(angle){angle.textContent=front?'Vooraanzicht':'Zijaanzicht';angle.title=front?'Bekijk van opzij':'Bekijk van voren';legend.lastElementChild.hidden=front}
    const fail=()=>{if(id===rev){ready=false;msg.hidden=false;msg.textContent='Animatie niet beschikbaar. Volg de stappen hieronder.'}}
@@ -286,5 +331,5 @@ const Guide312=(()=>{
   press(loop,true);press(rate,false);toggle();paint();load()
   cleanup=()=>{video.ontimeupdate=video.onended=null;release()}
  }
- return {open:launch,browse:()=>launch(null),button,detail,media}
+ return {open:launch,browse:()=>launch(null),button,detail,media,isHold:code=>holds.has(code)}
 })()
