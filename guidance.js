@@ -14,12 +14,11 @@ const Guide312=(()=>{
   'lv37-h2-1':[121, "Rug", "Schouders", "T", "W"],
   'lv37-h2-2':[122, "Rug", "Schouders", "Uitstrekken", "Terug"],
   'lv37-h2-3':[123, "Rug", "Schouders", "Trekken", "Uitstrekken"],
-  'lv37-h2-4':[124, "Rug", "Biceps", "Trekken", "Terug"],
   'lv37-h3-0':[130, "Billen", "Hamstrings", "Heffen", "Zakken"],
   'lv37-h3-1':[131, "Billen", "Hamstrings", "Heffen", "Zakken"],
   'lv37-h3-2':[132, "Billen", "Hamstrings", "Heffen", "Zakken"],
   'lv37-h3-3':[133, "Billen", "Hamstrings", "Uitlopen", "Terug"],
-  'lv37-h3-4':[134, "Billen", "Hamstrings", "Uitlopen", "Terug"],
+  'lv37-h3-4':[134, "Hamstrings", "Billen", "Uitschuiven", "Terug"],
   'lv37-h4-0':[140, "Schouders", "Triceps", "Vasthouden", "Terug"],
   'lv37-h4-1':[141, "Schouders", "Triceps", "Zakken", "Opdrukken"],
   'lv37-h4-2':[142, "Schouders", "Triceps", "Zakken", "Opdrukken"],
@@ -83,7 +82,7 @@ const Guide312=(()=>{
  }
  const holds=new Set([140,144,151,152,153,154,160,161,162,163,164,165,166,180,200,201,210,211,212,220,221,222])
  const backView=new Set([180,220,221,222])
- const path=(code,ext)=>'guides/'+code+(Theme372.appearance==='dark'?'11':'01')+'.'+ext+'?v=3.12.2-r2'
+ const path=(code,ext)=>'guides/'+code+(Theme372.appearance==='dark'?'11':'01')+'.'+ext+'?v=3.12.2-r3'
  const special={__proto__:null,'new-back':'Rugextensiebank','new-tib':'Muur','sk37-se':'Rugextensiebank','sk37-longext':'Rugextensiebank','sk37-flagup':'Stevige bank met vaste handgreep','sk37-dragon':'Stevige bank met vaste handgreep','sk37-inv':'Inversietoestel','sk37-straight':'Vaste horizontale stang','sk37-mu':'Hoge optrekstang','sk37-smu':'Hoge optrekstang','sk37-stat':'Hoge optrekstang','sk37-human':'Verticale stang','sk37-sk':'Ringen of vaste stang','sk37-nord':'Mat en enkelsteun','sk37-advn':'Mat en enkelsteun'}
  const icons={book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',play:'M6 4v16l13-8Z',pause:'M8 5v14M16 5v14',close:'M6 6l12 12M6 18 18 6',back:'M19 12H5m7-7-7 7 7 7',more:'m9 6 6 6-6 6',loop:'M3 11V9a3 3 0 0 1 3-3h14m-4-4 4 4-4 4M21 13v2a3 3 0 0 1-3 3H4m4-4-4 4 4 4',movie:'M3 5h13v14H3zM16 10l5-3v10l-5-3'}
  const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
@@ -263,10 +262,12 @@ const Guide312=(()=>{
   if(holds.has(code))return '<div class="movie312"><div class="frame312"><img id="pose312" alt=""><span role="status">Houding laden…</span></div>'+
    '<div class="tools312 angles312"><button>Zijaanzicht</button><button>'+(backView.has(code)?'Achteraanzicht':'Vooraanzicht')+'</button></div>'+
    '<div id="legend312"><span>'+a+'</span>'+(b?'<span>'+b+'</span>':'')+'</div></div>'
+  const grip=[181,184].includes(code)?'Onderhands · handpalmen naar je toe':[1,182,183,185].includes(code)?'Bovenhands · handpalmen van je af':'';
   const fps=25;
   return '<div class="movie312"><div class="frame312"><video muted playsinline loop aria-label="Voorbeeld van de beweging"></video><span role="status">Animatie laden…</span></div>'+
    '<div class="controls312"><button id="play312" aria-label="Pauzeren">'+icon('pause')+'</button><input id="time312" type="range" min="0" max="'+(4.8*fps-1)+'" step="1" value="0" aria-label="Positie in de beweging"><button id="rate312" aria-label="Halve snelheid">1×</button><button id="loop312" aria-label="Herhalen">'+icon('loop')+'</button></div>'+
    '<div class="phase312">'+chapters(code,m,r).map(([t])=>'<button>'+t+'</button>').join('')+'</div>'+
+   (grip?'<div class="grip312">'+grip+'</div>':'')+
    (code===2?'<div class="tools312"><button id="angle312">Zijaanzicht</button></div>':'')+
    '<div id="legend312"><span>'+a+'</span>'+(b?'<span>'+b+'</span>':'')+'</div></div>'
  }

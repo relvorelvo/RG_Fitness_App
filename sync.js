@@ -102,7 +102,7 @@ const RGSync35 = (() => {
         (e.locations===undefined||list(e.locations,k=>['home','out','gym'].includes(k)))&&
         ['fields','qualityOptions','alts','excluded'].every(k=>e[k]===undefined||list(e[k],id))))&&
       Array.isArray(x.levels)&&x.levels.length===G.length&&
-      x.levels.every((n,i)=>Number.isInteger(n)&&n>=0&&n<G[i].l.length)&&
+      x.levels.every((n,i)=>Number.isInteger(n)&&n>=0&&(n<G[i].l.length||i===2&&n===4))&&
       [2,3].includes(x.sets)&&validPlanner(x.planner);
   }
   function share(state){
@@ -110,10 +110,11 @@ const RGSync35 = (() => {
     const out={version,history,custom,routines,library:library||[],deletedHistory,sets,levels,draft:null};
     if(state.performance36)out.performance36=state.performance36;const p=mergePlanner(state.planner);
     if(Object.keys(p).length)out.planner=p;
-    return clone(out);
+    return profile312(clone(out));
   }
   function merge(local,remote,base,conflicts=[]){
     if(!remote)return share(local);
+    local=profile312(clone(local));remote=profile312(clone(remote));if(base)base=profile312(clone(base));
     const out=share(local);
     if(local.performance36||remote.performance36){
       const combined=new Map();

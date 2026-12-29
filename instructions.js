@@ -372,10 +372,10 @@ const Instructions312={
   "Eindig met gestrekte heupen zonder je onderrug hol te trekken."
  ],
  "lv37-h3-4": [
-  "Ga op je rug liggen met je knieën gebogen en voeten op de vloer.",
-  "Houd je heupen omhoog en stap met één hiel naar buiten en terug. Wissel van been.",
-  "Laat je bekken rustig zakken en ontspan kort.",
-  "Eindig met gestrekte heupen zonder je onderrug hol te trekken."
+  "Ga op je rug liggen. Zet één hiel op een glijschijf of een gevouwen handdoek op een gladde vloer. Til je andere been op.",
+  "Til je heupen op. Druk je hiel in de schijf en schuif hem langzaam van je af. Houd je bekken recht.",
+  "Trek je hiel terug met de achterkant van je bovenbeen. Houd contact met de schijf. Wissel na de herhalingen van kant.",
+  "Verkort de beweging als je bekken wegzakt of draait. Kies de gewone hamstring walkout als je niet kunt glijden."
  ],
  "eq362-curl": [
   "Ga op je rug liggen met je knieën gebogen en voeten op de vloer.",
@@ -606,7 +606,7 @@ const Instructions312={
   "Trek met de ellebogen en vermijd schommelen met je romp."
  ],
  "new-pu": [
-  "Pak een vaste stang boven je hoofd. Begin in een stabiele hang.",
+  "Pak de stang bovenhands vast, met je handpalmen van je af. Sluit je duimen om de stang.",
   "Pak de stang bovenhands. Trek je ellebogen omlaag en breng je kin boven de stang.",
   "Laat jezelf beheerst zakken tot je armen weer lang zijn.",
   "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
@@ -630,7 +630,7 @@ const Instructions312={
   "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
  ],
  "sk37-expl": [
-  "Pak een vaste stang boven je hoofd. Begin in een stabiele hang.",
+  "Pak de stang bovenhands vast, met je handpalmen van je af. Sluit je duimen om de stang.",
   "Trek jezelf snel omhoog met je borst richting de stang.",
   "Laat jezelf beheerst zakken tot je armen weer lang zijn.",
   "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
@@ -648,13 +648,13 @@ const Instructions312={
   "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
  ],
  "sk37-widepull": [
-  "Pak een vaste stang boven je hoofd. Begin in een stabiele hang.",
+  "Pak de stang bovenhands vast, met je handpalmen van je af. Sluit je duimen om de stang.",
   "Pak de stang breder dan schouderbreedte en trek je borst omhoog.",
   "Laat jezelf beheerst zakken tot je armen weer lang zijn.",
   "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
  ],
  "sk37-lsitpull": [
-  "Pak een vaste stang boven je hoofd. Begin in een stabiele hang.",
+  "Pak de stang bovenhands vast, met je handpalmen van je af. Sluit je duimen om de stang.",
   "Houd beide benen voor je in een L en trek jezelf omhoog zonder de hoek te verliezen.",
   "Laat jezelf beheerst zakken tot je armen weer lang zijn.",
   "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
@@ -666,13 +666,13 @@ const Instructions312={
   "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
  ],
  "sk37-chin": [
-  "Pak een vaste stang boven je hoofd. Begin in een stabiele hang.",
-  "Pak de stang onderhands op schouderbreedte en trek je kin boven de stang.",
+  "Pak de stang onderhands vast, met je handpalmen naar je toe. Sluit je duimen om de stang.",
+  "Houd je handen op schouderbreedte en trek je kin boven de stang.",
   "Laat jezelf beheerst zakken tot je armen weer lang zijn.",
   "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
  ],
  "sk37-lsch": [
-  "Pak een vaste stang boven je hoofd. Begin in een stabiele hang.",
+  "Pak de stang onderhands vast, met je handpalmen naar je toe. Sluit je duimen om de stang.",
   "Houd je benen horizontaal terwijl je onderhands optrekt.",
   "Laat jezelf beheerst zakken tot je armen weer lang zijn.",
   "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
@@ -778,12 +778,6 @@ const Instructions312={
   "Strek je armen voor je uit en trek de ellebogen langs je ribben naar achteren.",
   "Leg je armen beheerst terug op de vloer.",
   "Vermijd het optillen van je romp om hoger te komen."
- ],
- "lv37-h2-4": [
-  "Pak met je vrije hand de andere onderarm net boven de pols vast. Houd de trekkende hand vrij.",
-  "Trek je elleboog naar achteren terwijl de andere hand de beweging tegenhoudt.",
-  "Geef rustig mee en wissel van kant.",
-  "Houd de weerstand gelijkmatig."
  ],
  "lv37-h4-0": [
   "Steun op beide handen, spreid je vingers en duw de vloer weg.",

@@ -983,3 +983,5 @@ body button.guide312.mini312{min-width:42px;width:42px;flex:none;padding:0;margi
 #g312 .angles312{margin:12px 0 6px}
 #g312 .angles312 button{font-size:14px;min-height:44px}
 @media(max-width:360px){#g312 .step312{gap:6px;padding:7px 12px}#g312 .step312 button{font-size:13px}}
+
+#g312 .grip312{text-align:center;font-size:.88rem;font-weight:650;padding:.42rem .5rem .1rem;line-height:1.35;overflow-wrap:normal}
