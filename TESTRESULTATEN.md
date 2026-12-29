@@ -1,18 +1,26 @@
-# Controles van RG Fitness App 3.12.1
+# RG Fitness App 3.12.2
 
-Offlineversie **3.12.1-495a552751dcd8e3**. De tests gebruikten lokale, geïsoleerde gegevens. Er is niets op GitHub gepubliceerd of naar een persoonlijk Dropbox-account geschreven.
+Offlineversie **3.12.2-a80ee46cc2e59f63**. De controles gebruikten geïsoleerde gegevens. Er is niets op GitHub gepubliceerd of naar een persoonlijk Dropbox-account geschreven.
 
-## Geslaagd
+## Gezamenlijke controlelijst voor 3.12.1 en 3.12.2
 
-- JavaScript-syntaxis en laden van de scripts in de volgorde van index.html.
-- 19 bestaande regressiescripts, bijgewerkt voor de nieuwe versie, de gewijzigde klokregels en het vervallen van de losse warming-up. Daarvan rapporteerden 18 scripts samen 425 geslaagde testgevallen. Het overige script doorliep de progressieschermen met een lege historie en de twee referentiedatasets van 29 sessies. Het hersteladvies verschilde zoals verwacht.
-- Acht aanvullende tests voor de warming-up, tijd zonder tussentijdse kloksignalen, rust na een oefeningwissel en herladen, handmatige pauze, schermwissels, context en overslaan, cardio op positie één en een training van 150 minuten.
-- Browserproef in Chrome met een geïsoleerde gegevensopslag. Op 360 pixels zijn voorkeuren, spierkaart, skillkaart, verplaatsen, invoegpositie, invoerfocus, rusttimer, overzicht, context en navigatie getest. Op 1366 pixels zijn overzicht, vroeg afronden en voorkeuren getest. De voorkeuren zijn bij 390 pixels gecontroleerd in de acht combinaties van thema en kleurmodus.
-- Chrome laadde alle zeven geanimeerde oefeningen, het extra frontale aanzicht, een variant zonder spieraccenten en een daglichtvariant. Alle 32 videobestanden zijn volledig gedecodeerd met FFmpeg. Elk bestand bevat 144 beelden op 30 beelden per seconde. De goedgekeurde push-up en knee-to-wall zijn byte voor byte vergeleken met de referenties.
-- 52 gecontroleerde offlinebestanden. De 11 tests van de service worker omvatten installatie, onderbroken installatie, herstel, beschikbaarheid van de video’s en een offline sessie. Daarnaast zijn 27 synchronisatietests met een gesimuleerde Dropbox en zes updatetests uitgevoerd. Deze aantallen zijn onderdeel van de regressietests.
+1. **Update** — Kijk bij Meer → Over de app of 3.12.2 wordt getoond. Controleer je laatste training en enkele eigen instellingen. Wacht tot de synchronisatiestatus meldt dat de app offline beschikbaar is.
+2. **Oefeningengids** — Kies bij Trainen → Oefeningengids het filter Met animatie. Kies Pike en handstand en zoek op ‘pike’. Bekijk een oefening, ga terug en controleer of je selectie bewaard blijft. Wissel snel naar een andere oefening en controleer of naam en beweging overeenkomen.
+3. **Beeld** — Probeer bij Y-T-W raises de drie fasen en halve snelheid. Pauzeer en schakel de accenten uit. Bekijk een Full L-sit en een Reverse lunge in beide kleurstanden. Vergelijk ook de push-up en knee-to-wall met de eerdere versie.
+4. **Voorstel** — Kies in Slimme training de locatie, tijd, energie en trainingsvormen. Sluit een spiergroep uit, zet een oefening vast en voeg cardio op de eerste plek toe. Verplaats een oefening en controleer of die in beeld blijft. Start en kijk of de eerste oefening meteen opent.
+5. **Werksets** — Voeg één warming-up toe voor de eerste krachtset. Wijzig op Android het gewicht met het schermtoetsenbord en tik meerdere keren op plus of min bij herhalingen. Controleer de scrollpositie, de inspanningsknoppen en de kleur van de oefening na een gedeeltelijke en volledige afronding.
+6. **Tijd** — Controleer of de rusttimer bovenaan blijft tijdens het scrollen. Noteer de resterende rust en vergrendel de telefoon langer dan die tijd. Controleer bij terugkomst de trainingstijd en de afgelopen rust. Controleer daarna of handmatig pauzeren beide timers stilzet.
+7. **Offline en synchronisatie** — Open offline een nieuwe animatie. Registreer een set, vul eventueel de context in en rond de sessie na bevestiging af. Ga weer online en controleer of de sessie één keer in de historie op de pc verschijnt en open onderdelen als overgeslagen zijn gemarkeerd.
 
-## Nog op eigen toestel te controleren
+## Uitgevoerde technische controles
 
-1. Noteer de resterende rust, vergrendel de telefoon langer dan die tijd en controleer bij terugkomst de trainingstijd en de afgelopen rust. Test geluid en trillen ook bij je gewone batterij- en geluidsinstellingen.
-2. Wijzig op Android het gewicht met het schermtoetsenbord en tik meerdere keren op plus of min bij herhalingen. De browserproef controleerde invoerfocus. Het fysieke Android-toetsenbord en schermvergrendeling zijn niet getest.
-3. Wacht na publicatie op de melding dat de app offline beschikbaar is. Open offline een oefenvoorbeeld en hervat een lokale training. Rond deze af, ga weer online en controleer de historie op de pc. De echte Dropbox-koppeling en GitHub Pages-update zijn niet live getest.
+- De 20 bestaande testscripts zijn geslaagd. Daarvan rapporteerden er 19 samen 433 geslaagde controles, inclusief de acht specifieke tests van 3.12.1. Het andere script opende de progressieschermen zonder historie en met de twee referentiedatasets van elk 29 sessies.
+- Zeven aanvullende controles voor 3.12.2 verifieerden de 78 unieke koppelingen, de 47 basisniveaus, de volledige bestandslijst, de instructies en alle 232 detailweergaven op drie verschillende voortgangsstanden. Het opbouwen van de detailweergaven liet de opgeslagen trainingsstatus ongewijzigd.
+- Chrome laadde de 78 animaties in donkere stand en de lichte voorbeelden van Full planche en Knee-to-wall. De test omvatte zoeken binnen een reeks, teruggaan, fasen, snelheid, herhalen, tijdlijn, pauze, het extra aanzicht van de squat en wisselen van spieraccenten. Na correctie van een vertraagde dialoogsluiting slaagde ook de snelle wissel naar Full planche.
+- In Chrome zijn bij 360 pixels breedte de voorkeuren, spierkaart, skillkaart, invoegpositie, invoerfocus, rusttimer, overzicht, context en navigatie getest. Bij 1366 pixels zijn overzicht, vroeg afronden, voorkeuren en de lichte planche getest. Bij 390 pixels zijn de voorkeuren in alle acht combinaties van thema en kleurmodus gecontroleerd.
+- Alle 316 H.264-bestanden zijn volledig gedecodeerd met FFmpeg. De 284 nieuwe video's bevatten elk 120 beelden in 4,8 seconden. De 32 bestanden uit 3.12.1 zijn byte voor byte behouden. De 316 bestanden bestaan uit vier varianten voor elk van 78 oefeningen en vier extra varianten voor het tweede aanzicht van de squat.
+- De offlinecontrole omvatte 336 bestanden. De 11 tests van de service worker, 27 synchronisatietests met een gesimuleerde Dropbox en zes updatetests vallen binnen de regressietests. Alle video's zijn in de offline-simulatie zonder netwerk uitgelezen en vergeleken met de bronbestanden. Een extra onderbreking in de laatste downloadgroep liet de vorige cache intact.
+
+## Grenzen van de controles
+
+Chrome draaide met tijdelijke testgegevens. De service worker is apart met gesimuleerde browserfuncties getest. De echte GitHub Pages-update, Dropbox-koppeling, Android-schermvergrendeling, trillingen, geluid en het fysieke schermtoetsenbord zijn niet op je apparaten getest. Android kan het rustsignaal vertragen of onderdrukken. De animaties zijn illustraties en zijn niet door een onafhankelijke trainer beoordeeld.

@@ -1,4 +1,4 @@
-/* Training and proposal components, 3.12.1. All ids remain native library ids. */
+/* Training and proposal components, 3.12.2. All ids remain native library ids. */
 const Flow=(()=>{
  const tri={allow:['Toegestaan','○'],require:['Verplicht','✓'],off:['Uitgesloten','−']};
  const glyph=['M2 9v6M5 6v12m14-12v12m3-9v6M5 12h14','M3 4h18M6 4v5l6 3 6-3V4M12 12v5l-4 5m4-5 4 5M11 8h2','M2 12h5l3-8 4 16 3-8h5','M11 4a1.8 1.8 0 1 1 3.6 0 1.8 1.8 0 1 1-3.6 0M3 7l10 2 7-5m-7 5-3 6-6 6m6-6 10 5'];

@@ -1,15 +1,26 @@
-# RG Fitness App 3.12.1
+# RG Fitness App 3.12.2
 
-## Bijwerken vanaf 3.12.0 op GitHub Pages
+Deze installatie bevat alle wijzigingen van 3.12.1. Je kunt beide updates in één keer installeren en testen. In TESTRESULTATEN.md vind je een gezamenlijke controlelijst.
+
+## Bijwerken vanaf 3.12.0 of 3.12.1 op GitHub Pages
 
 1. Rond je open training af, synchroniseer beide apparaten en maak via **Meer → Gegevensbeheer → Exporteer back-up** een aparte JSON-kopie. Bewaar die privé.
-2. Sluit de app en de oude tabbladen op beide apparaten. Pak de ZIP uit. Zet de inhoud in de bestaande publicatiemap van **relvorelvo/RG_Fitness_App**. Vervang de oude bestanden met dezelfde naam. De nieuwe index.html hoort op dezelfde plaats als de oude.
-3. Publiceer alle appbestanden samen in één commit, inclusief **flow.js**, **sw.js**, **.nojekyll** en de volledige map **guides** met 32 MP4-bestanden. De twee Markdown-bestanden zijn alleen documentatie en hoeven niet online. Bewaar de oorspronkelijke bestandsnamen en regeleinden. De offlinecache vergelijkt ieder bestand met een controlegetal.
+2. Sluit de app en de oude tabbladen op beide apparaten. Pak de ZIP uit. Gebruik bij voorkeur GitHub Desktop om de hele map in één keer te publiceren. Zet de uitgepakte inhoud in de bestaande publicatiemap van **relvorelvo/RG_Fitness_App**. Vervang de oude bestanden met dezelfde naam. Laat je .git-map en eigen bestanden staan. De nieuwe index.html hoort op dezelfde plaats als de oude.
+3. Publiceer alle appbestanden samen in één commit, inclusief **flow.js**, **sw.js**, **.nojekyll** en de volledige map **guides** met 316 MP4-bestanden. De twee Markdown-bestanden zijn alleen documentatie en hoeven niet online. Bewaar de oorspronkelijke bestandsnamen en regeleinden. De offlinecache vergelijkt ieder bestand met een controlegetal.
 4. Houd de bestaande GitHub Pages-instellingen en Dropbox-redirect [https://relvorelvo.github.io/RG_Fitness_App/](https://relvorelvo.github.io/RG_Fitness_App/) intact, inclusief de laatste schuine streep. Je hoeft geen back-up te importeren of je account opnieuw te koppelen.
-5. Open de app op beide apparaten eerst online. Gebruik **App bijwerken** als dat verschijnt of sluit de app helemaal en open opnieuw. Controleer bij **Meer → Over de app** of versie **3.12.1** wordt getoond. Werk beide apparaten bij voordat je een tijd boven 120 minuten synchroniseert.
+5. Open de app op beide apparaten eerst online, liefst via wifi. Voor offline gebruik haalt de app per apparaat ongeveer 74 MB op. Gebruik **App bijwerken** als dat verschijnt of sluit de app helemaal en open opnieuw. Controleer bij **Meer → Over de app** of versie **3.12.2** wordt getoond. Werk beide apparaten bij voordat je een tijd boven 120 minuten synchroniseert.
 6. Klap de synchronisatiestatus uit. Wacht op **Offline beschikbaar op dit apparaat**. Controleer je laatste training. Als de installatie onvolledig blijft, controleer de gepubliceerde bestanden en regeleinden. Laat sitegegevens staan.
 
-## Zo gebruik je de vernieuwingen
+## Nieuw in 3.12.2
+
+Open **Trainen → Oefeningengids → Met animatie**. Kies bij **Animatiereeks** bijvoorbeeld **Steun en L-sit**. Zoek binnen de reeks of ga terug naar **Alle reeksen**. Na het bekijken van een oefening brengt de pijl je terug naar dezelfde selectie.
+
+- 71 nieuwe voorbeelden brengen het totaal op 78. Alle 47 niveaus van de acht basisreeksen hebben nu een animatie. De uitbreiding bevat ook een selectie van andere skills, zoals chin-up, dips, planche en front lever.
+- De animatie volgt de lichte of donkere stand van het thema. Je kunt de spieraccenten uitzetten, de snelheid halveren, de tijdlijn verschuiven en een fase kiezen. De bodyweight squat heeft twee aanzichten.
+- Je kunt een oefening bekijken zonder haar te ontgrendelen of toe te voegen. Overige oefeningen houden de bestaande tekstuitleg. Je trainingsgegevens en voortgang blijven in het bestaande formaat.
+
+## Ook inbegrepen uit 3.12.1
+
 
 - Kies in Slimme training de locatie en energie met één tik. Sleep voor 30 tot 120 minuten of tik op het getal voor 5 tot 240 minuten. Tik op een trainingsvorm om te wisselen tussen toegestaan, verplicht en uitgesloten. Onder **Gericht trainen** staan specifieke accenten. Onder **Aanvullende voorkeuren** kun je op de spierkaart aangeven wat je wilt ontzien.
 - Zet een oefening vast om de details in te klappen. Je kunt de opties weer openen zonder haar los te maken. Kies bij toevoegen eerst de invoegpositie. Gebruik de spierkaart, de skillkaart voor calisthenics en mobiliteit, de cardiolijst of de zoekfunctie. Zo kun je cardio op de eerste plek zetten.
@@ -18,4 +29,3 @@
 - In het overzicht betekent grijs open, geel deels voltooid, groen voltooid en rood geheel of gedeeltelijk overgeslagen. Je kunt ook vroeg afronden. Na bevestiging blijven uitgevoerde prestaties bewaard en gelden open onderdelen als overgeslagen.
 - De tijd loopt tijdens schermwissels en vergrendeling door. **Pauzeren** stopt de trainingstijd en een lopende rusttimer. Tik op **Hervat** om verder te gaan. Getimede rust is onderdeel van de totale trainingstijd. De tijd per trainingsvorm voor tempoadvies omvat alleen de tijd in open oefeningen. Voor cardio blijft de ingevoerde duur bepalend voor de prestatie.
 - Je kunt de automatische rust en het signaal per apparaat instellen. De timer kiest 60, 90 of 120 seconden op basis van oefening en inspanning. Gebruik de knoppen voor 15 seconden extra of minder. Bij pijn start geen nieuwe timer. Een browser kan geluid en trilling bij vergrendeling uitstellen of blokkeren. Na terugkeer wordt de timer bijgewerkt. Bij een onbetrouwbare kloksprong van meer dan 24 uur wordt het interval niet meegeteld. Houd de actieve training op één apparaat in één tabblad.
-- Open **Trainen → Oefeningengids** en kies **Met animatie**. De zeven geanimeerde oefeningen hebben lichte en donkere varianten en schakelbare accenten. De squat heeft twee aanzichten. De zoomknop is verwijderd.

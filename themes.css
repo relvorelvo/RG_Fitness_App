@@ -967,3 +967,9 @@ body button.guide312.mini312{min-width:42px;width:42px;flex:none;padding:0;margi
  .effort121 button{flex-basis:29%;font-size:12px}
 }
 
+
+#g312 #series312{margin:0 0 12px}
+#g312 #series312 label{display:block;color:var(--muted);font-size:13px;font-weight:650;margin-bottom:4px}
+#g312 #group312{display:block;width:100%;margin:0;min-height:44px;background:var(--soft);color:var(--fg);border:1px solid var(--border);border-radius:12px;padding:8px 10px;font:inherit}
+#g312 #series312[hidden]{display:none}
+#g312 #legend312 span{overflow-wrap:normal}

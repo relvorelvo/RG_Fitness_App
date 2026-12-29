@@ -1,6 +1,78 @@
-/* RG Fitness 3.12.1 · read-only view over the live exercise library */
+/* RG Fitness 3.12.2 · read-only view over the live exercise library */
 const Guide312=(()=>{
  const media={__proto__:null,
+  'lv37-h0-3':[103, "Borst", "Triceps", "Pauze", "Opdrukken"],
+  'lv37-h0-4':[104, "Borst", "Triceps", "Dicht bij vloer", "Opdrukken"],
+  'lv37-h0-5':[105, "Borst", "Triceps", "Eén kant", "Andere kant"],
+  'lv37-h0-6':[106, "Borst", "Triceps", "Voorover", "Opdrukken"],
+  'lv37-h1-1':[111, "Quadriceps", "Billen", "Pauze", "Opstaan"],
+  'lv37-h1-2':[112, "Quadriceps", "Billen", "Uitstappen", "Terugstappen"],
+  'lv37-h1-3':[113, "Quadriceps", "Billen", "Zakken", "Omhoog"],
+  'lv37-h1-4':[114, "Quadriceps", "Billen", "Zakken", "Omhoog"],
+  'lv37-h1-5':[115, "Quadriceps", "Billen", "Zakken", "Omhoog"],
+  'lv37-h2-0':[120, "Rug", "Schouders", "Optillen", "Zak terug"],
+  'lv37-h2-1':[121, "Rug", "Schouders", "T", "W"],
+  'lv37-h2-2':[122, "Rug", "Schouders", "Uitstrekken", "Terug"],
+  'lv37-h2-3':[123, "Rug", "Schouders", "Trekken", "Uitstrekken"],
+  'lv37-h2-4':[124, "Rug", "Schouders", "Trekken", "Terug"],
+  'lv37-h3-0':[130, "Billen", "Hamstrings", "Heffen", "Zakken"],
+  'lv37-h3-1':[131, "Billen", "Hamstrings", "Heffen", "Zakken"],
+  'lv37-h3-2':[132, "Billen", "Hamstrings", "Heffen", "Zakken"],
+  'lv37-h3-3':[133, "Billen", "Hamstrings", "Uitlopen", "Terug"],
+  'lv37-h3-4':[134, "Billen", "Hamstrings", "Uitlopen", "Terug"],
+  'lv37-h4-0':[140, "Schouders", "Triceps", "Vasthouden", "Terug"],
+  'lv37-h4-1':[141, "Schouders", "Triceps", "Zakken", "Opdrukken"],
+  'lv37-h4-2':[142, "Schouders", "Triceps", "Zakken", "Opdrukken"],
+  'lv37-h4-3':[143, "Schouders", "Triceps", "Zakken", "Opdrukken"],
+  'lv37-h4-4':[144, "Schouders", "Triceps", "Vasthouden", "Balans"],
+  'lv37-h4-5':[145, "Schouders", "Triceps", "Kort zakken", "Opdrukken"],
+  'lv37-h4-6':[146, "Schouders", "Triceps", "Zakken", "Opdrukken"],
+  'lv37-h5-0':[150, "Centrale buikspieren", "", "Eén kant", "Andere kant"],
+  'lv37-h5-1':[151, "Centrale buikspieren", "", "Houding", "Balans"],
+  'lv37-h5-2':[152, "Centrale buikspieren", "", "Houding", "Balans"],
+  'lv37-h5-3':[153, "Centrale buikspieren", "", "Houding", "Balans"],
+  'lv37-h5-4':[154, "Centrale buikspieren", "", "Houding", "Balans"],
+  'lv37-h5-5':[155, "Centrale buikspieren", "", "Vooruit", "Terug"],
+  'lv37-h6-0':[160, "Buik en heupflexoren", "Schouders", "Houding", "Balans"],
+  'lv37-h6-1':[161, "Buik en heupflexoren", "Schouders", "Houding", "Balans"],
+  'lv37-h6-2':[162, "Buik en heupflexoren", "Schouders", "Houding", "Balans"],
+  'lv37-h6-3':[163, "Buik en heupflexoren", "Schouders", "Houding", "Balans"],
+  'lv37-h6-4':[164, "Buik en heupflexoren", "Schouders", "Wissel", "Terug"],
+  'lv37-h6-5':[165, "Buik en heupflexoren", "Schouders", "Houding", "Balans"],
+  'lv37-h6-6':[166, "Buik en heupflexoren", "Schouders", "Omhoog", "Terug"],
+  'lv37-h7-1':[171, "Kuiten", "", "Vasthouden", "Zakken"],
+  'lv37-h7-2':[172, "Kuiten", "", "Heffen", "Zakken"],
+  'lv37-h7-3':[173, "Kuiten", "", "Vasthouden", "Zakken"],
+  'sk37-hang':[180, "Rug", "", "Houding", "Balans"],
+  'sk37-chin':[181, "Rug", "Biceps", "Optrekken", "Zakken"],
+  'sk37-widepull':[182, "Rug", "Biceps", "Optrekken", "Zakken"],
+  'sk37-lsitpull':[183, "Rug", "Biceps", "Optrekken", "Zakken"],
+  'sk37-lsch':[184, "Rug", "Biceps", "Optrekken", "Zakken"],
+  'sk37-expl':[185, "Rug", "Biceps", "Optrekken", "Zakken"],
+  'eq362-inv':[190, "Rug", "Biceps", "Trekken", "Zakken"],
+  'sk37-incr':[191, "Rug", "Biceps", "Trekken", "Zakken"],
+  'sk37-dr':[192, "Rug", "Biceps", "Trekken", "Zakken"],
+  'new-dips':[193, "Borst en triceps", "", "Zakken", "Opdrukken"],
+  'new-knee':[194, "Centrale buikspieren", "Heupflexoren", "Heffen", "Zakken"],
+  'sk37-hl':[195, "Centrale buikspieren", "Heupflexoren", "Heffen", "Zakken"],
+  'sk37-ttb':[196, "Centrale buikspieren", "Heupflexoren", "Heffen", "Zakken"],
+  'sk37-free':[200, "Schouders", "Triceps", "Houding", "Balans"],
+  'sk37-tuckhand':[201, "Schouders", "Triceps", "Intrekken", "Uitstrekken"],
+  'sk37-tuckp':[210, "Schouders", "Centrale buikspieren", "Houding", "Balans"],
+  'sk37-onep':[211, "Schouders", "Centrale buikspieren", "Houding", "Balans"],
+  'sk37-plan':[212, "Schouders", "Centrale buikspieren", "Houding", "Balans"],
+  'sk37-lean':[213, "Schouders", "Centrale buikspieren", "Leunen", "Terug"],
+  'sk37-plpress':[214, "Borst", "Triceps", "Zakken", "Opdrukken"],
+  'sk37-tuckl':[220, "Rug", "Centrale buikspieren", "Houding", "Balans"],
+  'sk37-atuckl':[221, "Rug", "Centrale buikspieren", "Houding", "Balans"],
+  'sk37-fl':[222, "Rug", "Centrale buikspieren", "Houding", "Balans"],
+  'sk37-trow':[223, "Rug", "Centrale buikspieren", "Trekken", "Zakken"],
+  'sk37-frow':[224, "Rug", "Centrale buikspieren", "Trekken", "Zakken"],
+  'sk37-wide':[230, "Borst", "Triceps", "Zakken", "Opdrukken"],
+  'sk37-decl':[231, "Borst", "Triceps", "Zakken", "Opdrukken"],
+  'sk37-cr':[240, "Centrale buikspieren", "Heupflexoren", "Opkomen", "Zakken"],
+  'sk37-sit':[241, "Centrale buikspieren", "Heupflexoren", "Opkomen", "Zakken"],
+
   'lv37-h0-2':[0,'Borst','Triceps','Zakken','Opdrukken'],
   'new-pu':[1,'Rug','Onderarmen','Optrekken','Zakken'],
   'lv37-h1-0':[2,'Quadriceps','Billen','Zakken','Opstaan'],
@@ -13,20 +85,33 @@ const Guide312=(()=>{
  const icons={book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',play:'M6 4v16l13-8Z',pause:'M8 5v14M16 5v14',close:'M6 6l12 12M6 18 18 6',back:'M19 12H5m7-7-7 7 7 7',more:'m9 6 6 6-6 6',loop:'M3 11V9a3 3 0 0 1 3-3h14m-4-4 4 4-4 4M21 13v2a3 3 0 0 1-3 3H4m4-4-4 4 4 4',movie:'M3 5h13v14H3zM16 10l5-3v10l-5-3'}
  const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
  const key=e=>typeof e==='string'?e:Skills37.stable(e)
- const type=e=>e.cat==='mob'?'Mobiliteit':e.cat==='cardio'?'Cardio':e.skill37||e.type==='body'?'Calisthenics':'Kracht'
+ const type=e=>e.cat==='mob'?'Mobiliteit':e.cat==='cardio'?'Cardio':e.skill37||e.type==='body'||e.type==='static'?'Calisthenics':'Kracht'
  const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')
  function button(e,small=false){
   if(!e||!key(e))return ''
   const name=typeof e==='string'?'':e.name
   return '<button type="button" class="alt guide312 '+(small?'mini312':'')+'" data-key="'+esc(key(e))+'" title="Uitleg" aria-label="Uitleg'+(name?' bij '+esc(name):'')+'" onclick="event.preventDefault();event.stopPropagation();Guide312.open(this.dataset.key)">'+icon('book')+(small?'':' Uitleg')+'</button>'
  }
- let box,rows,byId,stack,cleanup,query,filter,source
+ const series=['Push-ups','Squats en lunges','Rug en schouderbladen','Heupbruggen','Pike en handstand','Plank en hollow','Steun en L-sit','Kuiten','Optrekken en roeien','Planche en front lever','Overige'];
+ function group(e){
+  const k=key(e),level=/^lv37-h([0-7])-/.exec(k);
+  if(level)return Number(level[1]);
+  const c=media[k]?.[0];
+  if(c===1||c>=180&&c<=192)return 8;
+  if(c===200||c===201)return 4;
+  if(c>=210&&c<=224)return 9;
+  if(c===230||c===231)return 0;
+  return 10
+ }
+ let box,rows,byId,stack,cleanup,query,filter,source,seriesId=-1
  function launch(k){
-  if(box){if(box.open)go(k);return}
+  if(box?.open){go(k);return}
+  // The dialog close event can be queued until the next rendering opportunity.
+  if(box)dispose(box)
   rows=libRows()
   byId=new Map(rows.map(e=>[e.id,e]))
   for(const e of rows)byId.set(key(e),e)
-  source=document.activeElement;stack=[];query='';filter='Alle'
+  source=document.activeElement;stack=[];query='';filter='Alle';seriesId=-1
   box=document.createElement('dialog');box.id='g312';box.setAttribute('aria-labelledby','title312')
   document.body.appendChild(box)
   box.addEventListener('click',ev=>{
@@ -34,7 +119,10 @@ const Guide312=(()=>{
    if(hit){go(hit.dataset.jump);return}
    if(ev.target===box)box.close()
   })
-  box.onclose=()=>{
+  box.onclose=ev=>dispose(ev.currentTarget)
+  function dispose(dialog){
+   if(dialog!==box)return
+   dialog.onclose=null
    cleanup?.();cleanup=null;box.remove();box=null;byId=null;rows=null
    if(source?.isConnected)source.focus({preventScroll:true})
   }
@@ -63,17 +151,27 @@ const Guide312=(()=>{
  }
  function catalog(body){
   const types=['Alle','Met animatie','Calisthenics','Kracht','Mobiliteit','Cardio']
-  body.innerHTML='<input id="find312" type="search" aria-label="Zoek in de gids" placeholder="Zoek een oefening of spiergroep" value="'+esc(query)+'"><div class="filters312">'+types.map(t=>'<button>'+t+'</button>').join('')+'</div><small id="count312" aria-live="polite"></small><div id="list312"></div>'
+  body.innerHTML='<input id="find312" type="search" aria-label="Zoek in de gids" placeholder="Zoek een oefening of spiergroep" value="'+esc(query)+'"><div class="filters312">'+types.map(t=>'<button>'+t+'</button>').join('')+'</div><div id="series312" hidden></div><small id="count312" aria-live="polite"></small><div id="list312"></div>'
   const filters=body.querySelectorAll('.filters312 button')
   const data=rows.filter(e=>e.active!==false).map(e=>({e,m:!!media[key(e)],s:normalize([e.name,e.area,e.family,...Object.keys(e.map||{})].join(' '))})).sort((a,b)=>b.m-a.m||a.e.name.localeCompare(b.e.name,'nl'))
+  const groups=get('#series312');
+  groups.innerHTML='<label for="group312">Animatiereeks</label><select id="group312"><option value="-1">Alle reeksen</option>'+series.map((label,i)=>{
+   const count=data.filter(x=>x.m&&group(x.e)===i).length;
+   return count?'<option value="'+i+'">'+label+' ('+count+')</option>':''
+  }).join('')+'</select>';
+  const list=get('#group312');
+  list.value=String(seriesId);
+  list.onchange=()=>{seriesId=Number(list.value);update()};
   function update(){
+   groups.hidden=filter!=='Met animatie';
    const q=normalize(query)
-   const hits=data.filter(({e,m,s})=>s.includes(q)&&(filter==='Alle'||(filter==='Met animatie'?m:type(e)===filter)))
+   const hits=data.filter(({e,m,s})=>s.includes(q)&&(filter==='Alle'||(filter==='Met animatie'?m&&(seriesId<0||group(e)===seriesId):type(e)===filter)))
+   if(filter==='Met animatie')hits.sort((x,y)=>group(x.e)-group(y.e)||key(x.e).localeCompare(key(y.e),'nl',{numeric:true}))
    filters.forEach(b=>b.setAttribute('aria-pressed',b.textContent===filter))
    get('#count312').textContent=hits.length?hits.length+(hits.length===1?' oefening':' oefeningen'):'Geen resultaten. Kies een ander filter of een kortere zoekterm.'
    get('#list312').innerHTML=hits.map(({e,m})=>link(e,type(e)+Skills37.label(e)+(m?' · Animatie':''))).join('')
   }
-  filters.forEach(b=>b.onclick=()=>{filter=b.textContent;update()})
+  filters.forEach(b=>b.onclick=()=>{filter=b.textContent;seriesId=-1;list.value='-1';update()})
   get('#find312').oninput=ev=>{query=ev.target.value;update()};update()
  }
  const primaryArea=e=>Object.keys(e.map||{}).find(m=>e.map[m]>=1)
@@ -111,20 +209,32 @@ const Guide312=(()=>{
    (ins&&note?'<details><summary>Instructie uit oefeningenbeheer</summary>'+note+'</details>':note||(!ins?'<p>Je kunt bij Oefeningenbeheer zelf een uitvoeringsinstructie toevoegen.</p>':''))+
    related(e,all)
  }
+ function chapters(code,m,r){
+  if(code===121)return [['Y',.4],['T',1.2],['W',2]];
+  if(code===105||code===150)return [['Start',0],[m,1.2],[r,3.6]];
+  if(code===164)return [['Eén been',0],['Wissel',1.2],['Ander been',2.4]];
+  if([140,144,151,152,153,154,160,161,162,163,165,180,200,210,211,212,220,221,222].includes(code))
+   return [['Start',0],['Houding',1.2],['Balans',2.4]];
+  return [['Start',0],[m,2.4],[r,3.6]]
+ }
  function movie([code,a,b,m,r]){
+  const fps=code>=100?25:30;
   return '<div class="movie312"><div class="frame312"><video muted playsinline loop aria-label="Voorbeeld van de beweging"></video><span role="status">Animatie laden…</span></div>'+
-   '<div class="controls312"><button id="play312" aria-label="Pauzeren">'+icon('pause')+'</button><input id="time312" type="range" min="0" max="143" step="1" value="0" aria-label="Positie in de beweging"><button id="rate312" aria-label="Halve snelheid">1×</button><button id="loop312" aria-label="Herhalen">'+icon('loop')+'</button></div>'+
-   '<div class="phase312">'+['Start',m,r].map(t=>'<button>'+t+'</button>').join('')+'</div>'+
+   '<div class="controls312"><button id="play312" aria-label="Pauzeren">'+icon('pause')+'</button><input id="time312" type="range" min="0" max="'+(4.8*fps-1)+'" step="1" value="0" aria-label="Positie in de beweging"><button id="rate312" aria-label="Halve snelheid">1×</button><button id="loop312" aria-label="Herhalen">'+icon('loop')+'</button></div>'+
+   '<div class="phase312">'+chapters(code,m,r).map(([t])=>'<button>'+t+'</button>').join('')+'</div>'+
    '<div class="tools312"><button id="marks312">'+(code===5?'Accent':'Spieraccenten')+'</button>'+(code===2?'<button id="angle312">Zijaanzicht</button>':'')+'</div>'+
    '<div id="legend312"><span>'+a+'</span>'+(b?'<span>'+b+'</span>':'')+'</div></div>'
  }
- function player([code,a,b]){
+ function player([code,a,b,m,r]){
+  const fps=code>=100?25:30,stops=chapters(code,m,r).map(x=>x[1]);
   const video=get('video'),msg=get('[role=status]'),play=get('#play312'),rate=get('#rate312'),loop=get('#loop312'),range=get('#time312'),marks=get('#marks312'),angle=get('#angle312'),phases=box.querySelectorAll('.phase312 button'),legend=get('#legend312')
   let t=0,speed=1,want=!matchMedia('(prefers-reduced-motion: reduce)').matches,repeat=true,show=true,front=false,ready=false,url,rev=0,request
   const press=(el,on)=>el.setAttribute('aria-pressed',String(on))
   function paint(){
-   const idx=t<.32||t>4.65?0:t<=2.41?1:2
-   range.value=Math.round(t*30);range.setAttribute('aria-valuetext',t.toFixed(1)+' seconden')
+   const cycle=code===121||code===164||stops[2]===2.4;
+   const pos=cycle?Math.min(t,4.8-t):t;
+   const idx=stops.reduce((best,x,i)=>Math.abs(pos-x)<Math.abs(pos-stops[best])?i:best,0)
+   range.value=Math.min(+range.max,Math.round(t*fps));range.setAttribute('aria-valuetext',t.toFixed(1)+' seconden')
    phases.forEach((s,j)=>press(s,j===idx))
   }
   function toggle(){
@@ -142,7 +252,7 @@ const Guide312=(()=>{
   async function load(){
    if(ready)t=video.currentTime
    release();const id=rev
-   const file='guides/'+(code+Number(front))+Number(Theme372.appearance==='dark')+Number(show)+'.mp4?v=3.12.1'
+   const file='guides/'+(code+Number(front))+Number(Theme372.appearance==='dark')+Number(show)+'.mp4?v=3.12.2'
    msg.hidden=false;msg.textContent='Animatie laden…'
    press(marks,show);legend.hidden=!show
    if(angle){angle.textContent=front?'Vooraanzicht':'Zijaanzicht';angle.title=front?'Bekijk van opzij':'Bekijk van voren';legend.lastElementChild.hidden=front}
@@ -167,14 +277,14 @@ const Guide312=(()=>{
   }
   video.ontimeupdate=()=>{if(ready){t=video.currentTime;paint()}}
   video.onended=()=>{if(ready&&!repeat){want=false;toggle()}}
-  play.onclick=()=>{if(video.ended)seek(0);want=!want;toggle()}
+  play.onclick=()=>{if(video.ended){seek(0);want=true}else want=!want;toggle()}
   video.onclick=()=>play.click()
   rate.onclick=()=>{speed=speed===1 ? .5 : 1;video.playbackRate=speed;rate.textContent=speed===1?'1×':'½×';press(rate,speed===.5)}
   loop.onclick=()=>{repeat=!repeat;video.loop=repeat;press(loop,repeat)}
   marks.onclick=()=>{show=!show;load()}
   if(angle)angle.onclick=()=>{front=!front;load()}
-  phases.forEach((p,i)=>p.onclick=()=>seek([0,2.4,3.6][i]))
-  range.oninput=()=>seek(Number(range.value)/30)
+  phases.forEach((p,i)=>p.onclick=()=>seek(stops[i]))
+  range.oninput=()=>seek(Number(range.value)/fps)
   press(loop,true);press(rate,false);toggle();paint();load()
   cleanup=()=>{video.ontimeupdate=video.onended=null;release()}
  }
