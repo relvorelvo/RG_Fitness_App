@@ -2,13 +2,15 @@
 
 Deze installatie bevat alle wijzigingen van 3.12.1. Je kunt beide updates in één keer installeren en testen. In TESTRESULTATEN.md vind je een gezamenlijke controlelijst.
 
-## Bijwerken vanaf 3.12.0 of 3.12.1 op GitHub Pages
+## Bijwerken op GitHub Pages
+
+Deze herziene uitgave behoudt versienummer 3.12.2. Je herkent haar aan de vaste spieraccenten en het ontbreken van de schakelaar in de oefeningengids.
 
 1. Rond je open training af, synchroniseer beide apparaten en maak via **Meer → Gegevensbeheer → Exporteer back-up** een aparte JSON-kopie. Bewaar die privé.
-2. Sluit de app en de oude tabbladen op beide apparaten. Pak de ZIP uit. Gebruik bij voorkeur GitHub Desktop om de hele map in één keer te publiceren. Zet de uitgepakte inhoud in de bestaande publicatiemap van **relvorelvo/RG_Fitness_App**. Vervang de oude bestanden met dezelfde naam. Laat je .git-map en eigen bestanden staan. De nieuwe index.html hoort op dezelfde plaats als de oude.
-3. Publiceer alle appbestanden samen in één commit, inclusief **flow.js**, **sw.js**, **.nojekyll** en de volledige map **guides** met 316 MP4-bestanden. De twee Markdown-bestanden zijn alleen documentatie en hoeven niet online. Bewaar de oorspronkelijke bestandsnamen en regeleinden. De offlinecache vergelijkt ieder bestand met een controlegetal.
+2. Sluit de app en de oude tabbladen op beide apparaten. Pak de ZIP uit. Gebruik bij voorkeur GitHub Desktop om de hele map in één keer te publiceren. Zet de uitgepakte inhoud in de bestaande publicatiemap van **relvorelvo/RG_Fitness_App**. Vervang de oude bestanden met dezelfde naam. Vervang de hele appmap **guides** door de nieuwe map. Bij samenvoegen blijven oude varianten zonder accenten in de repository staan. Bewaar eventuele eigen toevoegingen apart. Laat je .git-map en eigen bestanden staan. De nieuwe index.html hoort op dezelfde plaats als de oude.
+3. Publiceer alle appbestanden samen in één commit, inclusief **flow.js**, **sw.js**, **.nojekyll** en de volledige map **guides** met 158 MP4-bestanden. De twee Markdown-bestanden zijn alleen documentatie en hoeven niet online. Bewaar de oorspronkelijke bestandsnamen en regeleinden. De offlinecache vergelijkt ieder bestand met een controlegetal.
 4. Houd de bestaande GitHub Pages-instellingen en Dropbox-redirect [https://relvorelvo.github.io/RG_Fitness_App/](https://relvorelvo.github.io/RG_Fitness_App/) intact, inclusief de laatste schuine streep. Je hoeft geen back-up te importeren of je account opnieuw te koppelen.
-5. Open de app op beide apparaten eerst online, liefst via wifi. Voor offline gebruik haalt de app per apparaat ongeveer 74 MB op. Gebruik **App bijwerken** als dat verschijnt of sluit de app helemaal en open opnieuw. Controleer bij **Meer → Over de app** of versie **3.12.2** wordt getoond. Werk beide apparaten bij voordat je een tijd boven 120 minuten synchroniseert.
+5. Open de app op beide apparaten eerst online, liefst via wifi. Voor offline gebruik haalt de app per apparaat ongeveer 38 MB op. Gebruik **App bijwerken** als dat verschijnt of sluit de app helemaal en open opnieuw. Controleer bij **Meer → Over de app** of versie **3.12.2** wordt getoond. Werk beide apparaten bij voordat je een tijd boven 120 minuten synchroniseert.
 6. Klap de synchronisatiestatus uit. Wacht op **Offline beschikbaar op dit apparaat**. Controleer je laatste training. Als de installatie onvolledig blijft, controleer de gepubliceerde bestanden en regeleinden. Laat sitegegevens staan.
 
 ## Nieuw in 3.12.2
@@ -16,7 +18,7 @@ Deze installatie bevat alle wijzigingen van 3.12.1. Je kunt beide updates in é�
 Open **Trainen → Oefeningengids → Met animatie**. Kies bij **Animatiereeks** bijvoorbeeld **Steun en L-sit**. Zoek binnen de reeks of ga terug naar **Alle reeksen**. Na het bekijken van een oefening brengt de pijl je terug naar dezelfde selectie.
 
 - 71 nieuwe voorbeelden brengen het totaal op 78. Alle 47 niveaus van de acht basisreeksen hebben nu een animatie. De uitbreiding bevat ook een selectie van andere skills, zoals chin-up, dips, planche en front lever.
-- De animatie volgt de lichte of donkere stand van het thema. Je kunt de spieraccenten uitzetten, de snelheid halveren, de tijdlijn verschuiven en een fase kiezen. De bodyweight squat heeft twee aanzichten.
+- De animatie volgt de lichte of donkere stand van het thema. De spieraccenten zijn altijd zichtbaar. Je kunt de snelheid halveren, de tijdlijn verschuiven en een fase kiezen. De bodyweight squat heeft twee aanzichten.
 - Je kunt een oefening bekijken zonder haar te ontgrendelen of toe te voegen. Overige oefeningen houden de bestaande tekstuitleg. Je trainingsgegevens en voortgang blijven in het bestaande formaat.
 
 ## Ook inbegrepen uit 3.12.1

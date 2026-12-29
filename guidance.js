@@ -222,13 +222,13 @@ const Guide312=(()=>{
   return '<div class="movie312"><div class="frame312"><video muted playsinline loop aria-label="Voorbeeld van de beweging"></video><span role="status">Animatie laden…</span></div>'+
    '<div class="controls312"><button id="play312" aria-label="Pauzeren">'+icon('pause')+'</button><input id="time312" type="range" min="0" max="'+(4.8*fps-1)+'" step="1" value="0" aria-label="Positie in de beweging"><button id="rate312" aria-label="Halve snelheid">1×</button><button id="loop312" aria-label="Herhalen">'+icon('loop')+'</button></div>'+
    '<div class="phase312">'+chapters(code,m,r).map(([t])=>'<button>'+t+'</button>').join('')+'</div>'+
-   '<div class="tools312"><button id="marks312">'+(code===5?'Accent':'Spieraccenten')+'</button>'+(code===2?'<button id="angle312">Zijaanzicht</button>':'')+'</div>'+
+   (code===2?'<div class="tools312"><button id="angle312">Zijaanzicht</button></div>':'')+
    '<div id="legend312"><span>'+a+'</span>'+(b?'<span>'+b+'</span>':'')+'</div></div>'
  }
  function player([code,a,b,m,r]){
   const fps=code>=100?25:30,stops=chapters(code,m,r).map(x=>x[1]);
-  const video=get('video'),msg=get('[role=status]'),play=get('#play312'),rate=get('#rate312'),loop=get('#loop312'),range=get('#time312'),marks=get('#marks312'),angle=get('#angle312'),phases=box.querySelectorAll('.phase312 button'),legend=get('#legend312')
-  let t=0,speed=1,want=!matchMedia('(prefers-reduced-motion: reduce)').matches,repeat=true,show=true,front=false,ready=false,url,rev=0,request
+  const video=get('video'),msg=get('[role=status]'),play=get('#play312'),rate=get('#rate312'),loop=get('#loop312'),range=get('#time312'),angle=get('#angle312'),phases=box.querySelectorAll('.phase312 button'),legend=get('#legend312')
+  let t=0,speed=1,want=!matchMedia('(prefers-reduced-motion: reduce)').matches,repeat=true,front=false,ready=false,url,rev=0,request
   const press=(el,on)=>el.setAttribute('aria-pressed',String(on))
   function paint(){
    const cycle=code===121||code===164||stops[2]===2.4;
@@ -252,9 +252,8 @@ const Guide312=(()=>{
   async function load(){
    if(ready)t=video.currentTime
    release();const id=rev
-   const file='guides/'+(code+Number(front))+Number(Theme372.appearance==='dark')+Number(show)+'.mp4?v=3.12.2'
+   const file='guides/'+(code+Number(front))+Number(Theme372.appearance==='dark')+'1.mp4?v=3.12.2'
    msg.hidden=false;msg.textContent='Animatie laden…'
-   press(marks,show);legend.hidden=!show
    if(angle){angle.textContent=front?'Vooraanzicht':'Zijaanzicht';angle.title=front?'Bekijk van opzij':'Bekijk van voren';legend.lastElementChild.hidden=front}
    const fail=()=>{if(id===rev){ready=false;msg.hidden=false;msg.textContent='Animatie niet beschikbaar. Volg de stappen hieronder.'}}
    try{
@@ -281,7 +280,6 @@ const Guide312=(()=>{
   video.onclick=()=>play.click()
   rate.onclick=()=>{speed=speed===1 ? .5 : 1;video.playbackRate=speed;rate.textContent=speed===1?'1×':'½×';press(rate,speed===.5)}
   loop.onclick=()=>{repeat=!repeat;video.loop=repeat;press(loop,repeat)}
-  marks.onclick=()=>{show=!show;load()}
   if(angle)angle.onclick=()=>{front=!front;load()}
   phases.forEach((p,i)=>p.onclick=()=>seek(stops[i]))
   range.oninput=()=>seek(Number(range.value)/fps)
