@@ -82,7 +82,7 @@ const Guide312=(()=>{
  }
  const holds=new Set([140,144,151,152,153,154,160,161,162,163,164,165,166,180,200,201,210,211,212,220,221,222])
  const backView=new Set([180,220,221,222])
- const path=(code,ext)=>'guides/'+code+(Theme372.appearance==='dark'?'11':'01')+'.'+ext+'?v=3.12.2-r3'
+ const path=(code,ext)=>'guides/'+code+(Theme372.appearance==='dark'?'11':'01')+'.'+ext+'?v=3.12.2-'+([1,4,171,172,173,182,183,185].includes(code)?'r4':'r3')
  const special={__proto__:null,'new-back':'Rugextensiebank','new-tib':'Muur','sk37-se':'Rugextensiebank','sk37-longext':'Rugextensiebank','sk37-flagup':'Stevige bank met vaste handgreep','sk37-dragon':'Stevige bank met vaste handgreep','sk37-inv':'Inversietoestel','sk37-straight':'Vaste horizontale stang','sk37-mu':'Hoge optrekstang','sk37-smu':'Hoge optrekstang','sk37-stat':'Hoge optrekstang','sk37-human':'Verticale stang','sk37-sk':'Ringen of vaste stang','sk37-nord':'Mat en enkelsteun','sk37-advn':'Mat en enkelsteun'}
  const icons={book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',play:'M6 4v16l13-8Z',pause:'M8 5v14M16 5v14',close:'M6 6l12 12M6 18 18 6',back:'M19 12H5m7-7-7 7 7 7',more:'m9 6 6 6-6 6',loop:'M3 11V9a3 3 0 0 1 3-3h14m-4-4 4 4-4 4M21 13v2a3 3 0 0 1-3 3H4m4-4-4 4 4 4',movie:'M3 5h13v14H3zM16 10l5-3v10l-5-3'}
  const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'

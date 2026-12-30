@@ -1,6 +1,6 @@
 # RG Fitness App 3.12.2
 
-Offlineversie **3.12.2-c9df54d1ec8053a6**. De controles gebruikten geïsoleerde gegevens. Er is niets op GitHub gepubliceerd of naar een persoonlijk Dropbox-account geschreven.
+Offlineversie **3.12.2-caacb5a6f31ada0a**. De controles gebruikten geïsoleerde gegevens. Er is niets op GitHub gepubliceerd of naar een persoonlijk Dropbox-account geschreven.
 
 ## Gezamenlijke controlelijst voor 3.12.1 en 3.12.2
 
@@ -11,6 +11,10 @@ Offlineversie **3.12.2-c9df54d1ec8053a6**. De controles gebruikten geïsoleerde 
 5. **Werksets** — Voeg één warming-up toe voor de eerste krachtset. Wijzig op Android het gewicht met het schermtoetsenbord en tik meerdere keren op plus of min bij herhalingen. Controleer de scrollpositie, de inspanningsknoppen en de kleur van de oefening na een gedeeltelijke en volledige afronding.
 6. **Tijd** — Controleer of de rusttimer bovenaan blijft tijdens het scrollen. Noteer de resterende rust en vergrendel de telefoon langer dan die tijd. Controleer bij terugkomst de trainingstijd en de afgelopen rust. Controleer daarna of handmatig pauzeren beide timers stilzet.
 7. **Offline en synchronisatie** — Open offline een nieuwe animatie. Registreer een set, vul eventueel de context in en rond de sessie na bevestiging af. Ga weer online en controleer of de sessie één keer in de historie op de pc verschijnt en open onderdelen als overgeslagen zijn gemarkeerd.
+
+## Controle van de schouders in revisie 4
+
+Bekijk de calf raise, slow calf raise en de eenbenige varianten van achteren. Controleer bij de pull-up de overgang van rug naar arm in de hang, halverwege en bovenaan. Wissel van licht naar donker. De beelden zijn vergeleken met revisie 3 en de gewijzigde mediabestanden zijn gecontroleerd op basis van hun inhoud.
 
 ## Extra controles voor revisie 3
 

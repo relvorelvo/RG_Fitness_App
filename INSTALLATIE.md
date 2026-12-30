@@ -4,7 +4,7 @@ Deze installatie bevat alle wijzigingen van 3.12.1. Je kunt beide updates in é�
 
 ## Bijwerken op GitHub Pages
 
-Deze herziene uitgave behoudt versienummer 3.12.2. Bij **Meer → Over de app** staat **3.12.2 · revisie 3 · 77 oefenvoorbeelden**.
+Deze herziene uitgave behoudt versienummer 3.12.2. Bij **Meer → Over de app** staat **3.12.2 · revisie 4 · 77 oefenvoorbeelden**.
 
 1. Rond je open training af, synchroniseer beide apparaten en maak via **Meer → Gegevensbeheer → Exporteer back-up** een aparte JSON-kopie. Bewaar die privé.
 2. Sluit de app en de oude tabbladen op beide apparaten. Pak de ZIP uit. Gebruik bij voorkeur GitHub Desktop om de hele map in één keer te publiceren. Zet de uitgepakte inhoud in de bestaande publicatiemap van **relvorelvo/RG_Fitness_App**. Vervang de oude bestanden met dezelfde naam. Vervang de hele appmap **guides** door de nieuwe map. Bij samenvoegen blijven verouderde filmpjes in de repository staan. Bewaar eventuele eigen toevoegingen apart. Laat je .git-map en eigen bestanden staan. De nieuwe index.html hoort op dezelfde plaats als de oude.
@@ -12,6 +12,10 @@ Deze herziene uitgave behoudt versienummer 3.12.2. Bij **Meer → Over de app** 
 4. Houd de bestaande GitHub Pages-instellingen en Dropbox-redirect [https://relvorelvo.github.io/RG_Fitness_App/](https://relvorelvo.github.io/RG_Fitness_App/) intact, inclusief de laatste schuine streep. Je hoeft geen back-up te importeren of je account opnieuw te koppelen.
 5. Open de app op beide apparaten eerst online, liefst via wifi. Voor offline gebruik haalt de app per apparaat ongeveer 33 MB op. Gebruik **App bijwerken** als dat verschijnt of sluit de app helemaal en open opnieuw. Controleer bij **Meer → Over de app** of versie **3.12.2** wordt getoond. Werk beide apparaten bij voordat je weer traint of materiaal wijzigt.
 6. Klap de synchronisatiestatus uit. Wacht op **Offline beschikbaar op dit apparaat**. Controleer je laatste training. Als de installatie onvolledig blijft, controleer de gepubliceerde bestanden en regeleinden. Laat sitegegevens staan.
+
+## Wijzigingen in revisie 4
+
+De schouders, bovenarmen en rug vormen nu één doorlopend oppervlak bij de vier calf raises en bij de gewone, brede, explosieve en L-sit pull-up. Bij het optrekken bewegen de schouders mee. Alle 16 betrokken filmpjes hebben een nieuw versiekenmerk voor de offlineopslag. De overige 140 mediabestanden zijn ongewijzigd.
 
 ## Wijzigingen in revisie 3
 
