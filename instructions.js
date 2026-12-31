@@ -138,16 +138,16 @@ const Instructions312={
   "Laat je knieën de richting van je tenen volgen. Houd je hielen op de vloer."
  ],
  "new-squat": [
-  "Zet je voeten ongeveer op schouderbreedte met de tenen licht naar buiten.",
-  "Leg de stang op je bovenrug, stap uit het rek en zak met de stang boven je middenvoet.",
-  "Duw de vloer weg en strek heupen en knieën tegelijk.",
-  "Laat je knieën de richting van je tenen volgen. Houd je hielen op de vloer."
+  "Laat de stang op je bovenrug rusten, onder je nek. Pak de stang met beide handen vast en zet je voeten stevig neer.",
+  "Buig je knieën en heupen tegelijk. Laat je knieën in de richting van je tenen bewegen.",
+  "Duw met beide voeten in de vloer en kom omhoog met borst en heupen tegelijk.",
+  "Stel de veiligheidssteunen in het rek vooraf in en houd de hele voet op de grond."
  ],
  "new-goblet": [
-  "Zet je voeten ongeveer op schouderbreedte met de tenen licht naar buiten.",
-  "Houd het gewicht dicht voor je borst en zak tussen je benen.",
-  "Duw de vloer weg en strek heupen en knieën tegelijk.",
-  "Laat je knieën de richting van je tenen volgen. Houd je hielen op de vloer."
+  "Houd één dumbbell rechtop met beide handen onder de bovenste schijf dicht bij je borst.",
+  "Zak tussen je heupen en houd je ellebogen dicht bij je romp. Laat je knieën je tenen volgen.",
+  "Duw vanuit je hele voet omhoog en houd het gewicht bij je borst.",
+  "Kies een diepte waarbij je hielen op de vloer blijven."
  ],
  "new-hack": [
   "Zet je voeten ongeveer op schouderbreedte met de tenen licht naar buiten.",
@@ -168,10 +168,10 @@ const Instructions312={
   "Houd je bekken stabiel en je knie in lijn met je voet."
  ],
  "new-lunge": [
-  "Sta rechtop. Verdeel je gewicht over de hele voorvoet en hiel van je standbeen.",
-  "Stap achteruit en buig beide knieën. Breng je achterste voet weer naar voren.",
-  "Strek je standbeen rustig en wissel na de geplande herhalingen van kant.",
-  "Houd je bekken stabiel en je knie in lijn met je voet."
+  "Sta rechtop met twee dumbbells naast je lichaam.",
+  "Stap met één been achteruit. Zak gecontroleerd door beide knieën met je voorste voet plat op de vloer.",
+  "Duw jezelf via je voorste voet omhoog en stap terug naar de start. Herhaal aan de andere kant.",
+  "Houd wat ruimte tussen je voeten in de breedte om je balans te bewaren."
  ],
  "lv37-h1-3": [
   "Sta rechtop. Verdeel je gewicht over de hele voorvoet en hiel van je standbeen.",
@@ -180,10 +180,10 @@ const Instructions312={
   "Houd je bekken stabiel en je knie in lijn met je voet."
  ],
  "new-bss": [
-  "Sta rechtop. Verdeel je gewicht over de hele voorvoet en hiel van je standbeen.",
-  "Laat de achterste voet op een stevige bank rusten. Zak op het voorste been.",
-  "Strek je standbeen rustig en wissel na de geplande herhalingen van kant.",
-  "Houd je bekken stabiel en je knie in lijn met je voet."
+  "Zet één voet voor een stabiele bank en laat je achterste voet erop rusten. Houd een dumbbell naast elke heup.",
+  "Buig je voorste knie en laat de achterste knie rustig zakken. Houd je bekken recht.",
+  "Druk je voorste voet in de vloer en kom weer omhoog. Wissel na de set van been.",
+  "Kies de afstand tot de bank zo dat je voorste voet volledig contact houdt."
  ],
  "lv37-h1-4": [
   "Sta rechtop. Verdeel je gewicht over de hele voorvoet en hiel van je standbeen.",
@@ -198,10 +198,10 @@ const Instructions312={
   "Houd je bekken stabiel en je knie in lijn met je voet."
  ],
  "sk37-weightp": [
-  "Sta rechtop. Verdeel je gewicht over de hele voorvoet en hiel van je standbeen.",
-  "Houd het gewicht voor je borst. Zak op één been terwijl je het andere gestrekt voor je houdt.",
-  "Strek je standbeen rustig en wissel na de geplande herhalingen van kant.",
-  "Houd je bekken stabiel en je knie in lijn met je voet."
+  "Begin op één been met een lichte dumbbell in beide handen. Breng je vrije been naar voren.",
+  "Buig je standbeen. Breng het gewicht iets naar voren voor evenwicht en houd je vrije voet boven de vloer.",
+  "Duw via je hele standvoet omhoog en breng het gewicht terug. Wissel van kant.",
+  "Oefen deze variant pas wanneer de gewone pistol squat beheerst lukt."
  ],
  "sk37-shrimp": [
   "Sta rechtop. Verdeel je gewicht over de hele voorvoet en hiel van je standbeen.",
@@ -276,10 +276,10 @@ const Instructions312={
   "Voorkom dat je enkels naar buiten rollen."
  ],
  "sk37-extra": [
-  "Plaats je voeten parallel en zoek zo nodig steun aan de muur.",
-  "Houd het gewicht stabiel en kom op één voorvoet omhoog. Wissel van kant.",
-  "Laat de hielen beheerst terugzakken.",
-  "Voorkom dat je enkels naar buiten rollen."
+  "Sta op één voet met een dumbbell in elke hand. Houd je andere voet los van de vloer.",
+  "Breng de hiel van je standbeen omhoog en houd de enkel stabiel.",
+  "Laat de hiel gecontroleerd terugzakken. Wissel na de set van kant.",
+  "Kies bij twijfel over je balans één gewicht en gebruik je vrije hand voor steun."
  ],
  "new-calf": [
   "Plaats je voeten parallel en zoek zo nodig steun aan de muur.",
@@ -408,70 +408,70 @@ const Instructions312={
   "Houd romp en bovenbenen op één lijn. Gebruik hulp bij het aanleren."
  ],
  "new-rdl": [
-  "Begin stabiel met het gewicht dicht bij je lichaam.",
-  "Houd de stang voor je bovenbenen. Duw je heupen naar achteren en laat de stang langs je benen zakken.",
-  "Keer gecontroleerd terug langs dezelfde baan.",
-  "Houd je romp aangespannen en vermijd een ruk aan het gewicht."
+  "Start rechtop met de stang voor je bovenbenen. Ontspan je knieën een beetje.",
+  "Schuif je heupen naar achteren. Houd de stang dicht bij je benen en laat je bovenlichaam als één geheel voorover kantelen.",
+  "Kom vanuit je heupen terug tot je weer rechtop staat.",
+  "Keer om zodra je spanning achter in je bovenbenen voelt en je rug nog stabiel blijft. De schijven hoeven de vloer niet te raken."
  ],
  "new-drdl": [
-  "Begin stabiel met het gewicht dicht bij je lichaam.",
-  "Schuif beide dumbbells langs je benen terwijl je met licht gebogen knieën vanuit je heupen scharniert.",
-  "Keer gecontroleerd terug langs dezelfde baan.",
-  "Houd je romp aangespannen en vermijd een ruk aan het gewicht."
+  "Sta rechtop met een dumbbell in iedere hand, de handpalmen naar elkaar en de knieën licht gebogen.",
+  "Breng je heupen naar achteren. Laat beide gewichten vlak langs de buitenkant van je benen zakken.",
+  "Duw je heupen naar voren tot je rechtop staat. Houd de dumbbells op gelijke hoogte.",
+  "Houd de kniehoek ongeveer gelijk. Stop voordat je je rug moet ronden om verder te komen."
  ],
  "new-dead": [
-  "Begin stabiel met het gewicht dicht bij je lichaam.",
-  "Zet je middenvoet onder de stang. Pak de stang vast, bouw spanning op en duw de vloer weg tot je rechtop staat.",
-  "Keer gecontroleerd terug langs dezelfde baan.",
-  "Houd je romp aangespannen en vermijd een ruk aan het gewicht."
+  "Zet je voeten onder de stang, ongeveer op heupbreedte. Buig vanuit je heupen én knieën en pak de stang net buiten je benen vast.",
+  "Span je romp aan. Duw de vloer weg en strek heupen en knieën terwijl de stang dicht langs je schenen beweegt.",
+  "Sta rechtop. Duw je heupen terug, buig je knieën zodra de stang erlangs is en zet de schijven rustig neer.",
+  "Elke herhaling begint op de vloer. Houd je armen lang en trek de stang zonder ruk omhoog."
  ],
  "new-thrust": [
-  "Begin stabiel met het gewicht dicht bij je lichaam.",
-  "Steun met je bovenrug op de bank. Duw je heupen omhoog met de belasting op de heupplooi.",
-  "Keer gecontroleerd terug langs dezelfde baan.",
-  "Houd je romp aangespannen en vermijd een ruk aan het gewicht."
+  "Steun met je bovenrug tegen een stabiele bank. Leg de stang met een beschermkussen over je heupplooi en houd haar op haar plaats.",
+  "Duw je voeten in de vloer en hef je heupen tot je romp en bovenbenen ongeveer één lijn vormen.",
+  "Laat je heupen rustig zakken en houd contact met de bank.",
+  "Houd je ribben laag en voorkom dat je de beweging afrondt door je onderrug hol te trekken."
  ],
  "new-farmer": [
-  "Zet een dumbbell naast elke voet. Buig je heupen en knieën en pak beide grepen vast.",
-  "Kom rechtop en loop de geplande afstand met korte, gelijkmatige passen.",
-  "Buig je heupen en knieën en zet beide gewichten beheerst neer.",
-  "Blijf rechtop en laat de gewichten niet slingeren."
+  "Neem in elke hand een dumbbell en ga rechtop staan. Kies een vrije looproute.",
+  "Loop met korte, gelijkmatige stappen en houd de gewichten stabiel naast je heupen.",
+  "Kom rustig tot stilstand en zet de gewichten neer door je heupen en knieën te buigen.",
+  "Het filmpje toont een deel van de wandeling. Houd je romp recht en blijf rustig doorademen."
  ],
  "g0": [
-  "Ga liggen met je voeten stevig op de vloer en je bovenrug stabiel op de bank.",
-  "Pak de stang iets breder dan je schouders. Laat de stang beheerst naar het midden van je borst zakken.",
-  "Druk de gewichten omhoog tot boven je schouders.",
-  "Houd je polsen boven je ellebogen. Laat het gewicht niet op je borst stuiteren."
+  "Ga op een vlakke bank liggen. Houd je voeten stevig op de vloer en de stang boven je schouders, iets breder dan schouderbreedte vast.",
+  "Laat de stang gecontroleerd richting het midden van je borst zakken. Houd je polsen boven je ellebogen.",
+  "Duw de stang omhoog en iets terug tot boven je schouders.",
+  "Gebruik de veiligheidssteunen van het rek of vraag een spotter. Laat de stang niet op je borst veren."
  ],
  "bench-alt-0": [
-  "Ga liggen met je voeten stevig op de vloer en je bovenrug stabiel op de bank.",
-  "Laat de dumbbells aan weerszijden van je borst zakken met je onderarmen ongeveer verticaal.",
-  "Druk de gewichten omhoog tot boven je schouders.",
-  "Houd je polsen boven je ellebogen. Laat het gewicht niet op je borst stuiteren."
+  "Ga op een vlakke bank liggen met een dumbbell in elke hand boven je borst. Zet beide voeten neer.",
+  "Laat de gewichten naar weerszijden van je borst zakken. Houd je bovenarmen schuin naast je romp.",
+  "Duw beide gewichten omhoog en iets naar elkaar toe tot boven je schouders.",
+  "Houd de gewichten in balans en laat ze elkaar bovenin niet raken."
  ],
  "bench-alt-1": [
-  "Ga liggen met je voeten stevig op de vloer en je bovenrug stabiel op de bank.",
-  "Gebruik een schuin opgestelde bank. Laat de stang naar het bovenste deel van je borst zakken.",
-  "Druk de gewichten omhoog tot boven je schouders.",
-  "Houd je polsen boven je ellebogen. Laat het gewicht niet op je borst stuiteren."
+  "Zet de rugleuning licht schuin omhoog. Houd je voeten stevig op de vloer en pak de stang bovenhands vast.",
+  "Laat de stang richting de bovenkant van je borst zakken met je onderarmen ongeveer verticaal.",
+  "Duw de stang omhoog tot boven je schouders en houd contact met de schuine bank.",
+  "Stel de veiligheidssteunen in of gebruik een spotter. Houd de stang weg van je hals."
  ],
  "bench-alt-2": [
-  "Ga liggen met je voeten stevig op de vloer en je bovenrug stabiel op de bank.",
-  "Gebruik een schuine bank en laat de dumbbells naast je bovenborst zakken.",
-  "Druk de gewichten omhoog tot boven je schouders.",
-  "Houd je polsen boven je ellebogen. Laat het gewicht niet op je borst stuiteren."
+  "Steun met hoofd en rug tegen de schuine bank. Begin met een dumbbell boven elke schouder.",
+  "Laat beide gewichten gecontroleerd naast de bovenkant van je borst zakken.",
+  "Duw de gewichten tegelijk omhoog en iets naar elkaar toe.",
+  "Houd je voeten op de vloer en je polsen in het verlengde van je onderarmen."
  ],
  "g1": [
-  "Begin met je romp stabiel en houd je ribben boven je bekken.",
-  "Breng de stang vanaf je schouders boven je hoofd. Houd de stang dicht langs je gezicht.",
-  "Breng de weerstand beheerst terug naar de startpositie.",
-  "Beweeg zonder je onderrug hol te trekken of je schouders op te halen."
+  "Sta met de halterstang voor je schouders. Pak haar bovenhands iets breder dan schouderbreedte vast.",
+  "Breng je kin iets terug en druk de stang langs je gezicht omhoog. Breng je hoofd onder de stang zodra die voorbij is.",
+  "Laat de stang rustig langs dezelfde baan naar je schouders terugkeren.",
+  "Span je romp aan en houd je knieën rustig. Voorkom dat je achterover gaat hangen."
  ],
  "new-dsp": [
-  "Begin met je romp stabiel en houd je ribben boven je bekken.",
-  "Duw de dumbbells vanaf schouderhoogte omhoog. Houd de ellebogen iets voor je romp.",
-  "Breng de weerstand beheerst terug naar de startpositie.",
-  "Beweeg zonder je onderrug hol te trekken of je schouders op te halen."
+  "Sta stevig met een dumbbell naast elke schouder en je ellebogen iets voor je romp.",
+  "Duw de gewichten tegelijk omhoog en iets naar binnen tot boven je schouders.",
+  "Laat ze rustig terugzakken tot de uitgangspositie.",
+  "Houd je romp stabiel. Kies een bewegingsuitslag waarbij beide schouders prettig bewegen."
  ],
  "new-msp": [
   "Begin met je romp stabiel en houd je ribben boven je bekken.",
@@ -498,10 +498,10 @@ const Instructions312={
   "Beweeg zonder je onderrug hol te trekken of je schouders op te halen."
  ],
  "new-lat": [
-  "Begin met je romp stabiel en houd je ribben boven je bekken.",
-  "Til de dumbbells zijwaarts met zachte ellebogen tot ongeveer schouderhoogte.",
-  "Breng de weerstand beheerst terug naar de startpositie.",
-  "Beweeg zonder je onderrug hol te trekken of je schouders op te halen."
+  "Sta met de dumbbells naast je bovenbenen. Buig je ellebogen een beetje.",
+  "Hef je armen zijwaarts en iets naar voren tot ongeveer schouderhoogte.",
+  "Laat beide gewichten rustig langs dezelfde baan zakken.",
+  "Houd de hoek in je ellebogen gelijk en vermijd zwaaien met je romp."
  ],
  "new-rear": [
   "Begin met je romp stabiel en houd je ribben boven je bekken.",
@@ -522,10 +522,10 @@ const Instructions312={
   "Beweeg zonder je onderrug hol te trekken of je schouders op te halen."
  ],
  "new-shrug": [
-  "Begin met je romp stabiel en houd je ribben boven je bekken.",
-  "Houd de dumbbells naast je lichaam en trek je schouders recht omhoog.",
-  "Breng de weerstand beheerst terug naar de startpositie.",
-  "Vermijd het ronddraaien van je schouders."
+  "Sta rechtop met een dumbbell in elke hand. Laat je armen lang langs je lichaam hangen.",
+  "Til je schouders recht omhoog en houd bovenin kort vast.",
+  "Laat je schouders langzaam terugzakken.",
+  "Houd je nek neutraal en rol je schouders niet rond."
  ],
  "new-pallof": [
   "Begin met je romp stabiel en houd je ribben boven je bekken.",
@@ -540,28 +540,28 @@ const Instructions312={
   "Beweeg zonder je onderrug hol te trekken of je schouders op te halen."
  ],
  "g6": [
-  "Houd de bovenarmen rustig en de polsen recht.",
-  "Buig beide ellebogen met de handpalmen naar voren en breng de gewichten naar je schouders.",
-  "Laat de weerstand langzaam terugkomen.",
-  "Vermijd zwaaien met je romp of meebewegen vanuit de schouders."
+  "Houd twee dumbbells naast je heupen met de handpalmen naar voren.",
+  "Buig je ellebogen en breng de gewichten naar je schouders.",
+  "Laat beide gewichten rustig zakken tot je armen weer bijna gestrekt zijn.",
+  "Houd je bovenarmen naast je romp en vermijd een aanzet met de heupen."
  ],
  "new-ic": [
-  "Houd de bovenarmen rustig en de polsen recht.",
-  "Leun tegen een schuine bank, laat je armen hangen en buig de ellebogen.",
-  "Laat de weerstand langzaam terugkomen.",
-  "Vermijd zwaaien met je romp of meebewegen vanuit de schouders."
+  "Leun tegen een schuin ingestelde bank. Laat je armen naast je lichaam omlaag hangen met je handpalmen naar voren.",
+  "Buig je ellebogen terwijl je bovenarmen achter de lijn van je romp blijven.",
+  "Laat de dumbbells gecontroleerd zakken en houd je rug op de bank.",
+  "Laat je schouders niet naar voren komen om het gewicht hoger te krijgen."
  ],
  "new-hammer": [
-  "Houd de bovenarmen rustig en de polsen recht.",
-  "Houd de handpalmen naar elkaar en breng de dumbbells richting schouders.",
-  "Laat de weerstand langzaam terugkomen.",
-  "Vermijd zwaaien met je romp of meebewegen vanuit de schouders."
+  "Sta rechtop met de handpalmen naar elkaar en een dumbbell in elke hand.",
+  "Buig beide ellebogen. Houd je duimen tijdens de hele beweging bovenaan de greep.",
+  "Laat de gewichten rustig terugzakken naast je heupen.",
+  "Houd je polsen recht en blijf dezelfde neutrale greep gebruiken."
  ],
  "new-bcurl": [
-  "Houd de bovenarmen rustig en de polsen recht.",
-  "Pak de stang onderhands vast en buig je ellebogen tot de stang voor je bovenlichaam is.",
-  "Laat de weerstand langzaam terugkomen.",
-  "Vermijd zwaaien met je romp of meebewegen vanuit de schouders."
+  "Sta met de stang voor je bovenbenen en pak haar onderhands ongeveer op schouderbreedte vast.",
+  "Buig beide ellebogen en breng de stang in een boog naar je borst.",
+  "Laat de stang gecontroleerd langs dezelfde baan zakken.",
+  "Houd je bovenarmen rustig en gebruik geen vaart vanuit je rug."
  ],
  "g7": [
   "Houd de bovenarmen rustig en de polsen recht.",
@@ -570,10 +570,10 @@ const Instructions312={
   "Vermijd zwaaien met je romp of meebewegen vanuit de schouders."
  ],
  "new-ote": [
-  "Houd de bovenarmen rustig en de polsen recht.",
-  "Houd je bovenarmen naast je hoofd en strek de ellebogen vanuit de gebogen positie achter je hoofd.",
-  "Laat de weerstand langzaam terugkomen.",
-  "Vermijd zwaaien met je romp of meebewegen vanuit de schouders."
+  "Houd één dumbbell met beide handen boven je hoofd. Zet je voeten stevig neer en span je romp aan.",
+  "Buig je ellebogen en laat het gewicht beheerst achter je hoofd zakken.",
+  "Strek je ellebogen en breng het gewicht weer boven je hoofd.",
+  "Houd je bovenarmen zo stil mogelijk. Kies een licht gewicht en voldoende ruimte achter je hoofd."
  ],
  "g2": [
   "Zet je romp vast en pak de grepen met lange armen.",
@@ -588,10 +588,10 @@ const Instructions312={
   "Trek met de ellebogen en vermijd schommelen met je romp."
  ],
  "new-dr": [
-  "Zet je romp vast en pak de grepen met lange armen.",
-  "Steun met één hand op de bank. Trek de dumbbell langs je zij richting je heup.",
-  "Strek de armen weer zonder het gewicht te laten vallen.",
-  "Trek met de ellebogen en vermijd schommelen met je romp."
+  "Zet één voet voor en steun met de vrije hand op je voorste bovenbeen. Kantel vanuit je heupen. Laat de dumbbell aan de andere kant onder je schouder hangen.",
+  "Trek je elleboog langs je romp naar achteren en beweeg het gewicht richting je heup.",
+  "Laat je arm gecontroleerd lang worden. Wissel na de set van kant.",
+  "Houd je borst naar de vloer gericht en draai je schouder niet omhoog."
  ],
  "new-tbar": [
   "Zet je romp vast en pak de grepen met lange armen.",
@@ -624,10 +624,10 @@ const Instructions312={
   "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
  ],
  "g-weighted-pullup": [
-  "Pak een vaste stang boven je hoofd. Begin in een stabiele hang.",
-  "Bevestig het extra gewicht stabiel en trek jezelf zonder zwaai omhoog.",
-  "Laat jezelf beheerst zakken tot je armen weer lang zijn.",
-  "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
+  "Trek een passend gewichtsvest aan. Pak de stang bovenhands iets breder dan je schouders vast en hang stabiel.",
+  "Trek de ellebogen naar beneden tot je kin boven de stang komt.",
+  "Zak beheerst tot je armen weer lang zijn.",
+  "Gebruik pas extra gewicht als je de gewone pull-up zonder zwaaien beheerst."
  ],
  "sk37-expl": [
   "Pak de stang bovenhands vast, met je handpalmen van je af. Sluit je duimen om de stang.",
@@ -678,10 +678,10 @@ const Instructions312={
   "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
  ],
  "sk37-wch": [
-  "Pak een vaste stang boven je hoofd. Begin in een stabiele hang.",
-  "Gebruik een veilig bevestigd gewicht en trek jezelf met onderhandse greep omhoog.",
-  "Laat jezelf beheerst zakken tot je armen weer lang zijn.",
-  "Blijf uit de zwaai en trek je kin niet geforceerd naar voren."
+  "Maak je gewichtsvest goed vast. Pak de stang op ongeveer schouderbreedte vast met je handpalmen naar je toe.",
+  "Trek je ellebogen omlaag en breng je kin boven de stang.",
+  "Laat je lichaam rustig zakken tot je armen weer lang zijn.",
+  "Beheers eerst de gewone chin-up. Houd je nek neutraal en vermijd zwaaien."
  ],
  "sk37-oac": [
   "Pak een vaste stang boven je hoofd. Begin in een stabiele hang.",
