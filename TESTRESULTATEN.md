@@ -1,25 +1,17 @@
-# Technische controle van RG Fitness App 3.12.3-r1
+# RG Fitness App 3.12.3-r2
 
-De installatie is gebaseerd op versie 3.12.3. De offlineversie is **3.12.3-r1-1fee90849ea47020**. Het gegevensformaat en de synchronisatiecode zijn ongewijzigd.
+De controle vergelijkt deze installatie met 3.12.3-r1. De nieuwe offlineversie is **3.12.3-r2-3fd2f77a1b55555a**.
 
 ## Resultaten
 
-- De syntaxis van de JavaScript-bestanden en de koppelingen tussen de gids, instructies en mediabestanden zijn gecontroleerd. De 20 bestaande regressiesuites zijn geslaagd. Verwachte aantallen en versieverwijzingen in de controles zijn bijgewerkt.
-- De weergave van 232 standaarditems is gecontroleerd bij de startniveaus en de laagste en hoogste niveaus. Alle 46 basisniveaus van de skillreeksen zijn nog gekoppeld. De 105 voorbeelden hebben elk een eigen identificatie en tekstuitleg.
-- De gesimuleerde bediening controleert beide kleurstanden, de 27 vrije gewichten, de kabelvariant, zoeken en filteren, gripteksten, de videobediening en behoud van gebruikersgegevens bij bladeren.
-- De thuismateriaaltest omvat alle vier combinaties van bank en dumbbells. De kabelvariant blijft standaard in de gym. Een proef met een oude dumbbellsessie van 12 kg en een kabelsessie van 25 kg gaf afzonderlijke gewichtssuggesties. De oude oefeningsnaam in de historie bleef intact.
-- De oriëntatie van de vingers, duim en hand is per bewegingsstap aan beide zijden doorgerekend. Bij de vier curls is de grootste draaiing tussen twee opeenvolgende beelden ongeveer 3 graden. De persbewegingen en squat zijn gecontroleerd op richting van de greep.
-- FFmpeg heeft de 56 opnieuw gemaakte bestanden volledig gedecodeerd. Ieder bestand bevat 120 beelden van 704 × 528 pixels in 4,8 seconden, H.264, 25 beelden per seconde en geen geluidsspoor. De 156 overige mediabestanden komen byte voor byte overeen met de vorige versie. Voor de visuele beoordeling zijn meerdere momenten in de bewegingen bekeken.
-- De serviceworker is getest met 232 bestanden. Onder meer alle 212 offline mediabestanden, een onderbroken installatie, het detecteren van onjuiste inhoud, herstel van ontbrekende bestanden en het opruimen van de vorige appcache zijn gecontroleerd.
+- De mediavergelijking bevestigt dat alleen guides/30301.mp4 en guides/30311.mp4 gewijzigd zijn. De overige 210 mediabestanden zijn byte voor byte identiek.
+- Beide vernieuwde H.264-video’s zijn gedecodeerd. Per bestand zijn 120 beelden van 704 × 528 pixels en een duur van 4,8 seconden vastgesteld.
+- De handpositie is vanuit de voor- en achterzijde in detail bekeken. De afzonderlijke vergelijkingsvideo toont de oude en de nieuwe greep en daarna de beelden zoals ze in de app staan.
+- De appwijzigingen buiten de video’s betreffen index.html, guidance.js en sw.js. De oefeningengids is gecontroleerd in de lichte en donkere stand, met 232 standaarditems en 105 voorbeelden. De navigatie, bediening, registratie van de kabelvariant en de materiaalfilters zijn getest.
+- De 11 serviceworkertests zijn geslaagd, inclusief ophalen van alle 212 offline mediabestanden, afkeuren van een gemengde installatie, opruimen van de voorgaande appcache en herstellen van ontbrekende bestanden. Ook het uitstellen van updates tijdens een actieve training is gecontroleerd.
 
-## Grenzen van de controle
+De tests van de interface en offlinecache gebruikten gesimuleerde browserfuncties. Er is geen live publicatie, Dropbox-test of test op een fysieke Android-telefoon of Windows-pc uitgevoerd.
 
-De interface, opslag, serviceworker en Dropbox zijn met nagebootste browserfuncties en testgegevens gecontroleerd. Er is geen test op een fysieke Android-telefoon of Windows-pc uitgevoerd. Er is geen live GitHub-publicatie of verbinding met een persoonlijk Dropbox-account gemaakt. De visuele controle is een steekproef en geen biomechanische validatie.
+## Controle na de update
 
-## Korte gebruikerscontrole na publicatie
-
-1. Controleer in Meer → Over de app op beide apparaten de versie 3.12.3-r1.
-2. Bekijk bij halve snelheid de barbell curl rond de horizontale stand van de onderarmen. Vergelijk de greep met die van de shoulder press.
-3. Bekijk de steunpunten bij de dumbbell row en het vest bij de weighted chin-up en pull-up.
-4. Zoek in alle reeksen op “overhead triceps” en vergelijk de filmpjes en registratie van beide varianten.
-5. Wacht tot de app offline beschikbaar is. Open vervolgens zonder verbinding een nieuwe animatie en een bestaande vaste houding. Maak daarna opnieuw verbinding.
+Kijk onder Meer → Over de app of 3.12.3-r2 actief is. Open Barbell squat in de oefeningengids en bekijk de hand die het dichtst bij de camera zit. Controleer na het downloaden van de offlineversie ook in de andere kleurstand of de animatie opent zonder verbinding.
