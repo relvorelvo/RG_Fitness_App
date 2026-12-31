@@ -1,4 +1,4 @@
-/* RG Fitness 3.12.3 · read-only view over the live exercise library */
+/* RG Fitness 3.12.3-r1 · read-only view over the live exercise library */
 const Guide312=(()=>{
  const media={__proto__:null,
   "new-dead":[300, "Benen en billen", "Rug en grip", "Rechtop", "Terug"],
@@ -27,6 +27,7 @@ const Guide312=(()=>{
   "new-ic":[323, "Biceps", "Onderarmen", "Buigen", "Zakken"],
   "new-hammer":[324, "Biceps en onderarmen", "", "Buigen", "Zakken"],
   "new-bcurl":[325, "Biceps", "Onderarmen", "Buigen", "Zakken"],
+  "new-ote-cable":[327, "Triceps", "", "Strekken", "Buigen"],
   "new-ote":[326, "Triceps", "", "Buigen", "Strekken"],
 
   'lv37-h0-3':[103, "Borst", "Triceps", "Pauze", "Opdrukken"],
@@ -110,8 +111,8 @@ const Guide312=(()=>{
  }
  const holds=new Set([140,144,151,152,153,154,160,161,162,163,164,165,166,180,200,201,210,211,212,220,221,222])
  const backView=new Set([180,220,221,222])
- const path=(code,ext)=>'guides/'+code+(Theme372.appearance==='dark'?'11':'01')+'.'+ext+(code>=300?'?v=3.12.3':'?v=3.12.2-'+([1,4,171,172,173,182,183,185].includes(code)?'r4':'r3'))
- const special={__proto__:null,'new-back':'Rugextensiebank','new-tib':'Muur','sk37-se':'Rugextensiebank','sk37-longext':'Rugextensiebank','sk37-flagup':'Stevige bank met vaste handgreep','sk37-dragon':'Stevige bank met vaste handgreep','sk37-inv':'Inversietoestel','sk37-straight':'Vaste horizontale stang','sk37-mu':'Hoge optrekstang','sk37-smu':'Hoge optrekstang','sk37-stat':'Hoge optrekstang','sk37-human':'Verticale stang','sk37-sk':'Ringen of vaste stang','sk37-nord':'Mat en enkelsteun','sk37-advn':'Mat en enkelsteun'}
+ const path=(code,ext)=>'guides/'+code+(Theme372.appearance==='dark'?'11':'01')+'.'+ext+(code>=300?'?v=3.12.3-r1':'?v=3.12.2-'+([1,4,171,172,173,182,183,185].includes(code)?'r4':'r3'))
+ const special={__proto__:null,'new-ote-cable':'Kabelstation met touw','new-back':'Rugextensiebank','new-tib':'Muur','sk37-se':'Rugextensiebank','sk37-longext':'Rugextensiebank','sk37-flagup':'Stevige bank met vaste handgreep','sk37-dragon':'Stevige bank met vaste handgreep','sk37-inv':'Inversietoestel','sk37-straight':'Vaste horizontale stang','sk37-mu':'Hoge optrekstang','sk37-smu':'Hoge optrekstang','sk37-stat':'Hoge optrekstang','sk37-human':'Verticale stang','sk37-sk':'Ringen of vaste stang','sk37-nord':'Mat en enkelsteun','sk37-advn':'Mat en enkelsteun'}
  const icons={book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',play:'M6 4v16l13-8Z',pause:'M8 5v14M16 5v14',close:'M6 6l12 12M6 18 18 6',back:'M19 12H5m7-7-7 7 7 7',more:'m9 6 6 6-6 6',loop:'M3 11V9a3 3 0 0 1 3-3h14m-4-4 4 4-4 4M21 13v2a3 3 0 0 1-3 3H4m4-4-4 4 4 4',movie:'M3 5h13v14H3zM16 10l5-3v10l-5-3'}
  const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
  const key=e=>typeof e==='string'?e:Skills37.stable(e)
@@ -123,10 +124,10 @@ const Guide312=(()=>{
   return '<button type="button" class="alt guide312 '+(small?'mini312':'')+'" data-key="'+esc(key(e))+'" title="Uitleg" aria-label="Uitleg'+(name?' bij '+esc(name):'')+'" onclick="event.preventDefault();event.stopPropagation();Guide312.open(this.dataset.key)">'+icon('book')+(small?'':' Uitleg')+'</button>'
  }
  const series=['Push-ups','Squats en lunges','Rug en schouderbladen','Heupbruggen','Pike en handstand','Plank en hollow','Steun en L-sit','Kuiten','Optrekken en roeien','Planche en front lever','Overige','Vrije gewichten','Deadlifts','Squats, heupen en kuiten','Borst en schouders','Rug, grip en optrekken','Armen'];
- const inSeries=(e,id)=>id===11?media[key(e)]?.[0]>=300:group(e)===id;
+ const inSeries=(e,id)=>id===11?media[key(e)]?.[0]>=300&&media[key(e)][0]<=326:group(e)===id;
  const order=(a,b)=>group(a)-group(b)||(media[key(a)][0]>=300?media[key(a)][0]-media[key(b)][0]:key(a).localeCompare(key(b),'nl',{numeric:true}));
  const variant=e=>key(e)==='new-lunge'?' · Dumbbells':key(e)==='lv37-h1-2'?' · Lichaamsgewicht':'';
- const aliases=e=>({g0:'barbell bench press',g1:'barbell shoulder press',g6:'dumbbell biceps curl','new-lunge':'dumbbell reverse lunge','new-rdl':'barbell romanian deadlift rdl','new-drdl':'dumbbell rdl','new-dead':'barbell deadlift','new-thrust':'barbell hip thrust','new-ote':'dumbbell overhead triceps extension'})[key(e)]||'';
+ const aliases=e=>({g0:'barbell bench press',g1:'barbell shoulder press',g6:'dumbbell biceps curl','new-lunge':'dumbbell reverse lunge','new-rdl':'barbell romanian deadlift rdl','new-drdl':'dumbbell rdl','new-dead':'barbell deadlift','new-thrust':'barbell hip thrust','new-ote':'dumbbell overhead triceps extension','new-ote-cable':'overhead cable triceps extension cable overhead triceps extension kabelstation touw rope extension'})[key(e)]||'';
  function group(e){
   const k=key(e),level=/^lv37-h([0-7])-/.exec(k);
   if(level)return Number(level[1]);
@@ -296,7 +297,21 @@ const Guide312=(()=>{
   if(holds.has(code))return '<div class="movie312"><div class="frame312"><img id="pose312" alt=""><span role="status">Houding laden…</span></div>'+
    '<div class="tools312 angles312"><button>Zijaanzicht</button><button>'+(backView.has(code)?'Achteraanzicht':'Vooraanzicht')+'</button></div>'+
    '<div id="legend312"><span>'+a+'</span>'+(b?'<span>'+b+'</span>':'')+'</div></div>'
-  const grip=[181,184,321].includes(code)?'Onderhands · handpalmen naar je toe':[1,182,183,185,320].includes(code)?'Bovenhands · handpalmen van je af':'';
+  const grip=({
+   303:'Bovenhands · vingers achter de stang, duimen ervoor',
+   310:'Bovenhands · handpalmen richting je voeten',
+   311:'Bovenhands · handpalmen richting je voeten',
+   312:'Bovenhands · handpalmen richting je voeten',
+   313:'Bovenhands · handpalmen richting je voeten',
+   314:'Bovenhands · handpalmen naar voren',
+   315:'Bovenhands · handpalmen naar voren',
+   317:'Rechterhand roeit · linkerhand en linkerknie op de bank',
+   322:'Onderhands · begin met de handpalmen naar voren',
+   323:'Onderhands · begin met de handpalmen naar voren',
+   324:'Neutraal · handpalmen naar elkaar',
+   325:'Onderhands · begin met de handpalmen naar voren',
+   327:'Neutraal · één touwuiteinde per hand'
+  })[code]||([181,184,321].includes(code)?'Onderhands · handpalmen naar je toe':[1,182,183,185,320].includes(code)?'Bovenhands · handpalmen van je af':'');
   const fps=25;
   return '<div class="movie312"><div class="frame312"><video muted playsinline loop aria-label="Voorbeeld van de beweging"></video><span role="status">Animatie laden…</span></div>'+
    '<div class="controls312"><button id="play312" aria-label="Pauzeren">'+icon('pause')+'</button><input id="time312" type="range" min="0" max="'+(4.8*fps-1)+'" step="1" value="0" aria-label="Positie in de beweging"><button id="rate312" aria-label="Halve snelheid">1×</button><button id="loop312" aria-label="Herhalen">'+icon('loop')+'</button></div>'+

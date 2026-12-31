@@ -138,7 +138,7 @@ const Instructions312={
   "Laat je knieën de richting van je tenen volgen. Houd je hielen op de vloer."
  ],
  "new-squat": [
-  "Laat de stang op je bovenrug rusten, onder je nek. Pak de stang met beide handen vast en zet je voeten stevig neer.",
+  "Laat de stang op je bovenrug rusten, onder je nek. Pak de stang bovenhands vast. Sluit je duimen om de stang en zet je voeten stevig neer.",
   "Buig je knieën en heupen tegelijk. Laat je knieën in de richting van je tenen bewegen.",
   "Duw met beide voeten in de vloer en kom omhoog met borst en heupen tegelijk.",
   "Stel de veiligheidssteunen in het rek vooraf in en houd de hele voet op de grond."
@@ -468,7 +468,7 @@ const Instructions312={
   "Span je romp aan en houd je knieën rustig. Voorkom dat je achterover gaat hangen."
  ],
  "new-dsp": [
-  "Sta stevig met een dumbbell naast elke schouder en je ellebogen iets voor je romp.",
+  "Sta stevig met een dumbbell naast elke schouder. Draai je handpalmen naar voren en houd je ellebogen iets voor je romp.",
   "Duw de gewichten tegelijk omhoog en iets naar binnen tot boven je schouders.",
   "Laat ze rustig terugzakken tot de uitgangspositie.",
   "Houd je romp stabiel. Kies een bewegingsuitslag waarbij beide schouders prettig bewegen."
@@ -541,13 +541,13 @@ const Instructions312={
  ],
  "g6": [
   "Houd twee dumbbells naast je heupen met de handpalmen naar voren.",
-  "Buig je ellebogen en breng de gewichten naar je schouders.",
+  "Buig je ellebogen en breng de gewichten naar je schouders. Houd dezelfde onderhandse greep aan.",
   "Laat beide gewichten rustig zakken tot je armen weer bijna gestrekt zijn.",
   "Houd je bovenarmen naast je romp en vermijd een aanzet met de heupen."
  ],
  "new-ic": [
   "Leun tegen een schuin ingestelde bank. Laat je armen naast je lichaam omlaag hangen met je handpalmen naar voren.",
-  "Buig je ellebogen terwijl je bovenarmen achter de lijn van je romp blijven.",
+  "Buig je ellebogen terwijl je bovenarmen achter de lijn van je romp blijven. Houd dezelfde onderhandse greep aan.",
   "Laat de dumbbells gecontroleerd zakken en houd je rug op de bank.",
   "Laat je schouders niet naar voren komen om het gewicht hoger te krijgen."
  ],
@@ -559,7 +559,7 @@ const Instructions312={
  ],
  "new-bcurl": [
   "Sta met de stang voor je bovenbenen en pak haar onderhands ongeveer op schouderbreedte vast.",
-  "Buig beide ellebogen en breng de stang in een boog naar je borst.",
+  "Buig beide ellebogen en breng de stang in een boog naar je borst. Houd dezelfde onderhandse greep aan.",
   "Laat de stang gecontroleerd langs dezelfde baan zakken.",
   "Houd je bovenarmen rustig en gebruik geen vaart vanuit je rug."
  ],
@@ -588,10 +588,10 @@ const Instructions312={
   "Trek met de ellebogen en vermijd schommelen met je romp."
  ],
  "new-dr": [
-  "Zet één voet voor en steun met de vrije hand op je voorste bovenbeen. Kantel vanuit je heupen. Laat de dumbbell aan de andere kant onder je schouder hangen.",
-  "Trek je elleboog langs je romp naar achteren en beweeg het gewicht richting je heup.",
-  "Laat je arm gecontroleerd lang worden. Wissel na de set van kant.",
-  "Houd je borst naar de vloer gericht en draai je schouder niet omhoog."
+  "Steun met je linkerhand, linkerknie en linkerscheen op een vlakke trainingsbank. Zet je rechtervoet stevig op de vloer. Laat de dumbbell aan je rechterarm onder je schouder hangen.",
+  "Trek je rechterelleboog langs je romp naar achteren. Beweeg de dumbbell richting je heup zonder je romp mee te draaien.",
+  "Laat het gewicht rustig zakken tot je arm weer lang is. Wissel van kant en herhaal.",
+  "Houd je rug in een neutrale positie. Noteer het gewicht van één dumbbell en de herhalingen per zijde."
  ],
  "new-tbar": [
   "Zet je romp vast en pak de grepen met lange armen.",
@@ -1384,5 +1384,11 @@ const Instructions312={
   "Kies een bekende activiteit. Bouw geleidelijk op en houd een regelmatig ritme aan.",
   "Verlaag je tempo, kom rustig tot stilstand en noteer de duur.",
   "Noteer de activiteit zodat je verschillende vormen later uit elkaar kunt houden."
+ ],
+ "new-ote-cable": [
+  "Bevestig een touw aan het kabelstation. Ga met je rug naar de katrol staan, één voet voor de andere. Pak de uiteinden vast en breng je handen achter je hoofd.",
+  "Houd je bovenarmen naast je hoofd en strek je ellebogen. Beweeg de uiteinden van het touw omhoog en iets naar voren.",
+  "Buig je ellebogen rustig tot je handen weer achter je hoofd zijn. Houd spanning op de kabel.",
+  "Houd je romp stabiel. Noteer het gekozen gewicht van de gewichtstapel. De dumbbellvariant heeft een eigen registratie."
  ]
 };
