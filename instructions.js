@@ -1200,13 +1200,13 @@ const Instructions312={
   "Houd je hele voet aan de grond en volg met je knieën de richting van je tenen."
  ],
  "t0": [
-  "Zet je voeten iets breder dan je heupen, tenen licht naar buiten.",
-  "Zak rustig tot de diepste controleerbare positie. Noteer de bereikte diepte.",
-  "Duw via beide voeten weer omhoog.",
-  "Houd je hele voet aan de grond en volg met je knieën de richting van je tenen."
+  "Zet je voeten iets breder dan je heupen en draai je tenen licht naar buiten.",
+  "Zak rustig tot de diepste positie die je onder controle hebt. Let op je hielen en of je steun gebruikt.",
+  "Kies de positie die je zelf haalde. Let daarbij ook op steun en hielcontact.",
+  "De foto toont één mogelijke eindhouding. Forceer de getoonde diepte niet."
  ],
  "m1": [
-  "Ga op een mat zitten en buig beide knieën ongeveer haaks.",
+  "Ga op een mat zitten met je knieën gebogen en je voeten uit elkaar. Zet je handen achter je op de mat voor steun.",
   "Laat beide knieën naar één kant zakken. Draai vanuit je heupen over het midden naar de andere kant.",
   "Wissel rustig terug en vergelijk de twee kanten.",
   "Vermijd duwen op de knieën. Steun zo nodig op je handen."
@@ -1242,22 +1242,22 @@ const Instructions312={
   "Houd je knieën lang zonder ze te overstrekken."
  ],
  "t3": [
-  "Ga rechtop zitten met je benen lang voor je.",
-  "Reik met beide handen naar de tenen en noteer waar je zonder veren komt.",
-  "Kom langzaam terug en ontspan.",
-  "Houd je knieën lang zonder ze te overstrekken."
+  "Ga rechtop zitten met gestrekte benen en je voeten naast elkaar.",
+  "Kantel rustig vanuit je heupen naar voren. Kijk waar je vingertoppen eindigen ten opzichte van je tenen.",
+  "Kies of je de tenen niet bereikt, bereikt of voorbij de tenen komt.",
+  "Houd je knieën lang en veer niet. Gebruik bij een volgende meting dezelfde stand van je voeten."
  ],
  "m4": [
   "Ga rechtop zitten met je benen lang voor je.",
-  "Zet je vingertoppen naast je bovenbenen. Til één hiel op en laat die gecontroleerd zakken. Wissel van kant.",
+  "Zet je handen naast je bovenbenen. Til één hiel op en laat die gecontroleerd zakken. Wissel van kant.",
   "Kom langzaam terug en ontspan.",
   "Leun niet naar achteren om je voet hoger te krijgen."
  ],
  "t4": [
-  "Ga rechtop zitten met je benen lang voor je.",
-  "Houd je handen naast je benen. Til een gestrekt been en registreer wat beheerst lukt.",
-  "Kom langzaam terug en ontspan.",
-  "Gebruik steeds dezelfde handpositie en houd je romp stil."
+  "Zit rechtop met je benen lang voor je en je handen naast je bovenbenen.",
+  "Til één hiel gecontroleerd van de vloer met een gestrekte knie. Houd je romp stil en herhaal aan de andere kant.",
+  "Kies per been of het gestrekt van de vloer kwam of dat je moest buigen of extra steun nodig had.",
+  "Gebruik steeds dezelfde handpositie. De hoogte van je voet hoef je niet te meten."
  ],
  "m6": [
   "Ga met je rug bij een muur staan en buig je ellebogen.",
@@ -1266,10 +1266,10 @@ const Instructions312={
   "Stop voordat je ribben naar voren komen of je onderrug hol trekt."
  ],
  "t6": [
-  "Ga met je rug bij een muur staan en buig je ellebogen.",
-  "Schuif de armen omhoog en noteer de hoogte die je zonder compensatie bereikt.",
-  "Laat de armen langzaam terugglijden.",
-  "Stop voordat je ribben naar voren komen of je onderrug hol trekt."
+  "Sta met je rug bij een muur, je ellebogen gebogen en je armen op schouderhoogte.",
+  "Schuif je armen omhoog. Stop zodra je je rug hol moet trekken of het contact met de muur verliest.",
+  "Kies gedeeltelijk bereik of volledig omhoog met gecontroleerde romp en muurcontact.",
+  "Gebruik bij de volgende meting dezelfde afstand tot de muur."
  ],
  "m7": [
   "Begin op handen en knieën, met de handen onder je schouders.",
@@ -1279,15 +1279,15 @@ const Instructions312={
  ],
  "m8": [
   "Begin op handen en knieën, met de handen onder je schouders.",
-  "Spreid je vingers en beweeg je schouders geleidelijk naar voren en terug met de handpalmen op de vloer.",
+  "Houd je handpalmen vlak en breng je gewicht rustig naar voren. Blijf even in een comfortabele positie en verplaats je gewicht terug.",
   "Keer rustig terug naar het midden.",
   "Beweeg binnen een pijnvrij bereik en blijf ademen."
  ],
  "t8": [
-  "Begin op handen en knieën, met de handen onder je schouders.",
-  "Schuif je schouders langzaam boven je handen. Noteer de positie waarbij beide handpalmen nog volledig steunen.",
-  "Keer rustig terug naar het midden.",
-  "Beweeg binnen een pijnvrij bereik en blijf ademen."
+  "Begin op handen en knieën met je vingers naar voren. Houd je handpalmen op de vloer.",
+  "Breng je schouders rustig richting je handen. Stop als je handpalmen loskomen of het niet prettig voelt.",
+  "Kies of je de schouders pijnvrij boven de handen kreeg met vlakke handpalmen.",
+  "Bij de meting beoordeel je de positie van je schouders. Verder naar voren leunen is niet nodig."
  ],
  "m12": [
   "Begin op handen en knieën, met de handen onder je schouders.",
@@ -1302,10 +1302,10 @@ const Instructions312={
   "Houd je voorste hiel op de grond en beweeg je knie in de richting van je tenen. Kom dichterbij als je hiel omhoogkomt."
  ],
  "t9": [
-  "Zet één voet een klein stukje voor de muur en plaats de andere naar achteren.",
-  "Zoek de grootste afstand waarbij de knie de muur raakt met de hiel op de vloer. Meet van grote teen tot muur in centimeters en noteer beide kanten.",
-  "Beweeg terug en wissel na de reeks van kant.",
-  "Houd de hiel laag en laat je knie de richting van de tenen volgen."
+  "Zet je voet recht voor de muur. Houd de hiel op de grond.",
+  "Schuif je voet stapsgewijs verder van de muur. Zoek de grootste afstand waarbij je knie de muur nog raakt zonder dat je hiel loskomt.",
+  "Meet van de punt van je grote teen tot de muur. Vul voor links en rechts de afstand in centimeters in.",
+  "Houd je knie in de richting van je tenen. Het voorbeeld laat de beweging zien. Meet je eigen afstand."
  ],
  "m11": [
   "Sta rechtop met ontspannen schouders en je armen naast je lichaam.",
@@ -1315,7 +1315,7 @@ const Instructions312={
  ],
  "m362-roller": [
   "Ga op je rug liggen met de roller dwars onder je bovenrug en je voeten op de vloer.",
-  "Laat je bovenrug langzaam over de roller strekken terwijl je bekken rustig blijft.",
+  "Laat je bovenrug rustig over de roller strekken. Houd de positie even vast en laat je bekken op de grond.",
   "Keer terug en verplaats de roller een klein stukje langs de bovenrug.",
   "Steun je hoofd met je handen en houd de roller weg van je nek en onderrug."
  ],
