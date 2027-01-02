@@ -1,6 +1,40 @@
-/* RG Fitness 3.12.4-r2 · read-only view over the live exercise library */
+/* RG Fitness 3.12.5-r4 · read-only view over the live exercise library */
 const Guide312=(()=>{
  const media={__proto__:null,
+  "abd361-side":[500, "Schuine buikspieren", "Centrale buikspieren", "Houding", "Rust"],
+  "abd361-dip":[501, "Schuine buikspieren", "Centrale buikspieren", "Heup laag", "Omhoog"],
+  "abd361-bike":[502, "Schuine buikspieren", "Centrale buikspieren", "Links", "Rechts"],
+  "abd361-heel":[503, "Schuine buikspieren", "Centrale buikspieren", "Links", "Rechts"],
+  "sk37-bird":[504, "Centrale buikspieren", "Schuine buikspieren", "Linkerarm", "Rechterarm"],
+  "sk37-super":[505, "Centrale buikspieren", "Schuine buikspieren", "Linkerarm", "Rechterarm"],
+  "sk37-ab":[506, "Centrale buikspieren", "Schuine buikspieren", "Uitgerold", "Terug"],
+  "eq362-roll":[507, "Centrale buikspieren", "Schuine buikspieren", "Uitgerold", "Terug"],
+  "sk37-knees":[508, "Centrale buikspieren", "Heupflexoren", "Intrekken", "Strekken"],
+  "sk37-twist":[509, "Schuine buikspieren", "", "Links", "Rechts"],
+  "sk37-dec":[510, "Centrale buikspieren", "Heupflexoren", "Rechtop", "Terug"],
+  "sk37-wpl":[511, "Schouders", "Centrale buikspieren", "Houding", "Rust"],
+  "eq362-bandrow":[512, "Rug", "Biceps", "Aantrekken", "Terug"],
+  "eq362-bandpull":[513, "Rug", "Biceps en onderarmen", "Boven", "Zakken"],
+  "eq362-walk":[514, "Heupabductoren", "Billen", "Uitstappen", "Aansluiten"],
+  "eq362-curl":[515, "Hamstrings", "Billen", "Inrollen", "Terug"],
+  "new-tib":[516, "Scheenbeenspieren", "", "Tenen op", "Zakken"],
+  "eq362-stairs":[517, "Quadriceps", "Billen", "Boven", "Afstappen"],
+  "sk37-shrimp":[518, "Quadriceps", "Billen", "Diepste punt", "Opstaan"],
+  "sk37-ashrimp":[519, "Quadriceps", "Billen", "Diepste punt", "Opstaan"],
+  "sk37-sissy":[520, "Quadriceps", "Billen", "Achterover", "Terug"],
+  "sk37-advsi":[521, "Quadriceps", "Billen", "Achterover", "Terug"],
+  "sk37-kick":[522, "Billen", "Hamstrings", "Omhoog", "Terug"],
+  "sk37-hydr":[523, "Billen", "Hamstrings", "Opzij", "Terug"],
+  "sk37-nord":[524, "Hamstrings", "", "Opvangen", "Terug"],
+  "sk37-advn":[525, "Hamstrings", "", "Opvangen", "Terug"],
+  "sk37-jump":[526, "Quadriceps", "Billen", "Sprong", "Landing"],
+  "sk37-box":[527, "Quadriceps", "Billen", "Sprong", "Landing"],
+  "sk37-singlejump":[528, "Quadriceps", "Billen", "Sprong", "Landing"],
+  "sk37-sphinx":[529, "Borst", "Triceps", "Onderarmen", "Opduwen"],
+  "sk37-bench":[530, "Triceps", "Borst", "Zakken", "Opduwen"],
+  "sk37-ring":[531, "Triceps", "Borst", "Zakken", "Opduwen"],
+  "sk37-rd":[532, "Triceps", "Borst", "Zakken", "Opduwen"],
+  "sk37-straight":[533, "Triceps", "Borst", "Zakken", "Opduwen"],
   "m0":[400, "Heupen", "Enkels", "Houding", "Rust"],
   "m1":[401, "Heupen", "", "Andere zijde", "Terug"],
   "m2":[402, "Heupflexoren", "", "Houding", "Rust"],
@@ -124,13 +158,14 @@ const Guide312=(()=>{
   'lv37-h0-0':[6,'Borst','Triceps','Zakken','Wegduwen'],
   'lv37-h0-1':[7,'Borst','Triceps','Zakken','Opdrukken']
  }
- const holds=new Set([400,402,403,405,409,412,140,144,151,152,153,154,160,161,162,163,164,165,166,180,200,201,210,211,212,220,221,222])
+ const holds=new Set([500,511,400,402,403,405,409,412,140,144,151,152,153,154,160,161,162,163,164,165,166,180,200,201,210,211,212,220,221,222])
  const backView=new Set([180,220,221,222])
  const revised=new Set([6, 103, 120, 133, 141, 142, 143, 150, 153, 154, 155, 161, 171, 173, 190, 191, 192, 196, 223, 224, 240, 241, 317, 327, 410, 411])
- const longClips=new Set([103,133,171,173,410])
+ const changedR4=new Set([500, 501, 502, 503, 506, 507, 508, 509, 510, 513, 514, 515, 516, 519, 520, 521, 523, 524, 525, 527, 528, 529, 530, 531, 532, 533])
+ const longClips=new Set([527,528,103,133,171,173,410])
  const framesFor=code=>longClips.has(code)?200:120
- const path=(code,ext)=>'guides/'+code+(Theme372.appearance==='dark'?'11':'01')+'.'+ext+(revised.has(code)?'?v=3.12.4-r2':[401,413].includes(code)?'?v=3.12.4-r1':code>=400?'?v=3.12.4':code===303?'?v=3.12.3-r2':code>=300?'?v=3.12.3-r1':'?v=3.12.2-'+([1,4,171,172,173,182,183,185].includes(code)?'r4':'r3'))
- const special={__proto__:null,'new-ote-cable':'Kabelstation met touw','new-back':'Rugextensiebank','new-tib':'Muur','sk37-se':'Rugextensiebank','sk37-longext':'Rugextensiebank','sk37-flagup':'Stevige bank met vaste handgreep','sk37-dragon':'Stevige bank met vaste handgreep','sk37-inv':'Inversietoestel','sk37-straight':'Vaste horizontale stang','sk37-mu':'Hoge optrekstang','sk37-smu':'Hoge optrekstang','sk37-stat':'Hoge optrekstang','sk37-human':'Verticale stang','sk37-sk':'Ringen of vaste stang','sk37-nord':'Mat en enkelsteun','sk37-advn':'Mat en enkelsteun'}
+ const path=(code,ext)=>'guides/'+code+(Theme372.appearance==='dark'?'11':'01')+'.'+ext+(changedR4.has(code)?'?v=3.12.5-r4':code>=500?'?v=3.12.5':revised.has(code)?'?v=3.12.4-r2':[401,413].includes(code)?'?v=3.12.4-r1':code>=400?'?v=3.12.4':code===303?'?v=3.12.3-r2':code>=300?'?v=3.12.3-r1':'?v=3.12.2-'+([1,4,171,172,173,182,183,185].includes(code)?'r4':'r3'))
+ const special={__proto__:null,'sk37-dec':'Schuine trainingsbank met voetsteun','sk37-box':'Stabiele springbox','sk37-singlejump':'Lage, stabiele springbox','new-ote-cable':'Kabelstation met touw','new-back':'Rugextensiebank','new-tib':'Muur','sk37-se':'Rugextensiebank','sk37-longext':'Rugextensiebank','sk37-flagup':'Stevige bank met vaste handgreep','sk37-dragon':'Stevige bank met vaste handgreep','sk37-inv':'Inversietoestel','sk37-straight':'Vaste horizontale stang','sk37-mu':'Hoge optrekstang','sk37-smu':'Hoge optrekstang','sk37-stat':'Hoge optrekstang','sk37-human':'Verticale stang','sk37-sk':'Ringen of vaste stang','sk37-nord':'Mat en enkelsteun','sk37-advn':'Mat en enkelsteun'}
  const icons={book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',play:'M6 4v16l13-8Z',pause:'M8 5v14M16 5v14',close:'M6 6l12 12M6 18 18 6',back:'M19 12H5m7-7-7 7 7 7',more:'m9 6 6 6-6 6',loop:'M3 11V9a3 3 0 0 1 3-3h14m-4-4 4 4-4 4M21 13v2a3 3 0 0 1-3 3H4m4-4-4 4 4 4',movie:'M3 5h13v14H3zM16 10l5-3v10l-5-3'}
  const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
  const key=e=>typeof e==='string'?e:Skills37.stable(e)
@@ -141,7 +176,7 @@ const Guide312=(()=>{
   const name=typeof e==='string'?'':e.name
   return '<button type="button" class="alt guide312 '+(small?'mini312':'')+'" data-key="'+esc(key(e))+'" title="Uitleg" aria-label="Uitleg'+(name?' bij '+esc(name):'')+'" onclick="event.preventDefault();event.stopPropagation();Guide312.open(this.dataset.key)">'+icon('book')+(small?'':' Uitleg')+'</button>'
  }
- const series=['Push-ups','Squats en lunges','Rug en schouderbladen','Heupbruggen','Pike en handstand','Plank en hollow','Steun en L-sit','Kuiten','Optrekken en roeien','Planche en front lever','Overige','Vrije gewichten','Deadlifts','Squats, heupen en kuiten','Borst en schouders','Rug, grip en optrekken','Armen','Mobiliteit · oefeningen','Heupen, benen en enkels','Rug, schouders en polsen','Mobiliteitsmetingen'];
+ const series=['Push-ups','Squats en lunges','Rug en schouderbladen','Heupbruggen','Pike en handstand','Plank en hollow','Steun en L-sit','Kuiten','Optrekken en roeien','Planche en front lever','Overige','Vrije gewichten','Deadlifts','Squats, heupen en kuiten','Borst en schouders','Rug, grip en optrekken','Armen','Mobiliteit · oefeningen','Heupen, benen en enkels','Rug, schouders en polsen','Mobiliteitsmetingen','Nieuw · v3.12.5','Romp en buikspieren','Banden en bal','Benen en heupen','Sprongen','Duwen en steunen','Herzien · r4'];
  // Use a measurement's own ID for navigation, instructions and results.
  // Only the visual reference points at the exercise.
  const demonstrations={__proto__:null,t9:'m9',t3:'m3',t0:'m0',t6:'m6',t8:'m8',t4:'m4'}
@@ -151,11 +186,13 @@ const Guide312=(()=>{
  const ranks=[...lower,...upper,...Object.keys(demonstrations)]
  const inSeries=(e,id)=>{
    const c=clipFor(key(e))?.[0]
+   if(id===27)return changedR4.has(c)
+   if(id===21)return c>=500&&c<=533
    if(id===11)return c>=300&&c<=326
    if(id===17)return [18,19].includes(group(e))
    return group(e)===id
  }
- const order=(a,b)=>group(a)-group(b)||(group(a)>=18?ranks.indexOf(key(a))-ranks.indexOf(key(b)):
+ const order=(a,b)=>group(a)-group(b)||(group(a)>=18&&group(a)<=20?ranks.indexOf(key(a))-ranks.indexOf(key(b)):
    clipFor(key(a))[0]>=300?clipFor(key(a))[0]-clipFor(key(b))[0]:key(a).localeCompare(key(b),'nl',{numeric:true}))
  const variant=e=>key(e)==='new-lunge'?' · Dumbbells':key(e)==='lv37-h1-2'?' · Lichaamsgewicht':'';
  const aliases=e=>({g0:'barbell bench press',g1:'barbell shoulder press',g6:'dumbbell biceps curl','new-lunge':'dumbbell reverse lunge','new-rdl':'barbell romanian deadlift rdl','new-drdl':'dumbbell rdl','new-dead':'barbell deadlift','new-thrust':'barbell hip thrust','new-ote':'dumbbell overhead triceps extension','new-ote-cable':'overhead cable triceps extension cable overhead triceps extension kabelstation touw rope extension'})[key(e)]||'';
@@ -166,6 +203,7 @@ const Guide312=(()=>{
   if(upper.includes(k))return 19
   if(level)return Number(level[1]);
   const c=clipFor(k)?.[0];
+  if(c>=500)return c<512?22:c<516?23:c<526?24:c<529?25:26;
   if(c>=300)return c<303?12:c<310?13:c<317?14:c<322?15:16;
   if(c===1||c>=180&&c<=192)return 8;
   if(c===200||c===201)return 4;
@@ -173,6 +211,7 @@ const Guide312=(()=>{
   if(c===230||c===231)return 0;
   return 10
  }
+ let loc125='',gear125='',media125=false;
  let box,rows,byId,stack,sequence,allMedia,cleanup,query,filter,source,seriesId=-1
  function launch(k){
   if(box?.open){go(k);return}
@@ -183,10 +222,17 @@ const Guide312=(()=>{
   sequence=allMedia
   byId=new Map(rows.map(e=>[e.id,e]))
   for(const e of rows)byId.set(key(e),e)
-  source=document.activeElement;stack=[];query='';filter='Alle';seriesId=-1
+  loc125=gear125='';media125=false;source=document.activeElement;stack=[];query='';filter='Alle';seriesId=-1
   box=document.createElement('dialog');box.id='g312';box.setAttribute('aria-labelledby','title312')
   document.body.appendChild(box)
   box.addEventListener('click',ev=>{
+   const register=ev.target.closest('button[data-measure]');
+   if(register?.dataset?.measure){
+     if(spaces362.activeWorkout())return alert('Sluit je huidige training eerst af. Je invoer blijft bewaard.');
+     const id=register.dataset.measure,site=get('#testSite125')?.value;
+     if(!libRows().some(e=>e.id===id&&e.active&&e.locations.includes(site)))return alert('Controleer de beschikbaarheid op deze locatie.');
+     box.close();D36.start374([id],site);return
+   }
    const hit=ev.target.closest('button[data-jump]')
    if(hit){go(hit.dataset.jump);return}
    if(ev.target===box)box.close()
@@ -246,15 +292,32 @@ const Guide312=(()=>{
  }
  function catalog(body){
   const types=['Alle','Met animatie','Calisthenics','Kracht','Mobiliteit','Cardio']
-  body.innerHTML='<input id="find312" type="search" aria-label="Zoek in de gids" placeholder="Zoek een oefening of spiergroep" value="'+esc(query)+'"><div class="filters312">'+types.map(t=>'<button>'+t+'</button>').join('')+'</div><div id="series312" hidden></div><small id="count312" aria-live="polite"></small><div id="list312"></div>'
+  const catalogue=new Map(Gear362.catalogue().map(e=>[e.id,e]));
+  const equipment=e=>{
+   const codes=Gear362.parse(e.homeRule362).flat();
+   if(codes.length)return codes.map(k=>Gear362.desc(k));
+   const other=special[key(e)]||e.equipment||(e.machine?'Fitnessapparaat':'');
+   return [other||'Geen extra materiaal']
+  };
+  const names=[...new Set(rows.filter(e=>e.active!==false).flatMap(equipment))].sort((a,b)=>a.localeCompare(b,'nl'));
+  const places={home:'Thuis',gym:'Gym',out:'Buiten'};
+  const select=(id,label,pairs)=>'<select aria-label="'+label+'" id="'+id+'"><option value="">'+label+'</option>'+pairs.map(([value,name])=>'<option value="'+esc(value)+'">'+esc(name)+'</option>').join('')+'</select>';
+  body.innerHTML='<div class="find125"><input id="find312" type="search" aria-label="Zoek in de gids" placeholder="Zoek een oefening of spiergroep" value="'+esc(query)+'"></div><div class="filters312">'+types.map(t=>'<button>'+t+'</button>').join('')+'</div><div class="facets125">'+select('place125','Alle locaties',Object.entries(places))+select('gear125','Alle materialen',names.map(n=>[n,n]))+'</div><div id="series312" hidden></div><div class="filterNote125"><small id="active125"></small><button id="clear125">Wis filters</button></div><small id="count312" aria-live="polite"></small><div id="list312"></div>'
   const filters=body.querySelectorAll('.filters312 button')
   const data=rows.filter(e=>e.active!==false).map(e=>({e,m:!!clipFor(key(e)),s:normalize([e.name,e.area,e.family,variant(e),aliases(e),...Object.keys(e.map||{})].join(' '))})).sort((a,b)=>b.m-a.m||a.e.name.localeCompare(b.e.name,'nl'))
-  const groups=get('#series312');
+  const groups=get('#series312'),place=get('#place125'),gear=get('#gear125');
+  place.value=loc125;gear.value=gear125;
+  place.onchange=()=>{loc125=place.value;update()};
+  gear.onchange=()=>{gear125=gear.value;update()};
+  get('#clear125').onclick=()=>{
+   gear.value=place.value=loc125=gear125=query=get('#find312').value='';filter='Alle';media125=false;seriesId=-1;
+   mountSeries();update();get('#find312').focus({preventScroll:true})
+  };
   function mountSeries(){
    const mob=filter==='Mobiliteit'
-   groups.hidden=!mob&&filter!=='Met animatie'
+   groups.hidden=!mob&&!media125
    groups.innerHTML='<label for="group312">'+(mob?'Mobiliteit':'Animatiereeks')+'</label><select id="group312"><option value="-1">'+(mob?'Alle oefeningen en metingen':'Alle reeksen')+'</option>'+series.map((label,i)=>{
-    if(mob&&i<17)return ''
+    if(mob&&(i<17||i>20))return ''
     const count=data.filter(x=>x.m&&inSeries(x.e,i)).length
     return count?'<option value="'+i+'">'+label+' ('+count+')</option>':''
    }).join('')+'</select>'
@@ -265,15 +328,18 @@ const Guide312=(()=>{
   mountSeries()
   function update(){
    const q=normalize(query)
-   const hits=data.filter(({e,m,s})=>s.includes(q)&&(filter==='Alle'||(filter==='Met animatie'?m:type(e)===filter))&&(seriesId<0||m&&inSeries(e,seriesId)))
-   if(filter==='Met animatie'||filter==='Mobiliteit')hits.sort((x,y)=>x.m&&y.m?order(x.e,y.e):Number(y.m)-Number(x.m)||x.e.name.localeCompare(y.e.name,'nl'))
+   const hits=data.filter(({e,m,s})=>s.includes(q)&&(filter==='Alle'||type(e)===filter)&&(!media125||m)&&(!loc125||(catalogue.get(e.id)||e).locations.includes(loc125))&&(!gear125||equipment(e).includes(gear125))&&(seriesId<0||m&&inSeries(e,seriesId)))
+   if(media125||filter==='Mobiliteit')hits.sort((x,y)=>x.m&&y.m?order(x.e,y.e):Number(y.m)-Number(x.m)||x.e.name.localeCompare(y.e.name,'nl'))
    sequence=hits.filter(x=>x.m).map(x=>key(x.e))
-   filters.forEach(b=>b.setAttribute('aria-pressed',b.textContent===filter))
+   filters.forEach(b=>b.setAttribute('aria-pressed',b.textContent==='Met animatie'?media125:b.textContent===filter))
+   const active=[filter==='Alle'?'':filter,places[loc125],gear125,media125?'Met animatie':'',series[seriesId],query.trim()].filter(Boolean)
+   get('#active125').textContent=active.join(' · ')||'Alle oefeningen en metingen'
+   get('#clear125').disabled=!active.length
    const nTests=hits.filter(x=>demonstrations[key(x.e)]).length,nExercises=hits.length-nTests
    get('#count312').textContent=hits.length?[nExercises&&nExercises+(nExercises===1?' oefening':' oefeningen'),nTests&&nTests+(nTests===1?' meting':' metingen')].filter(Boolean).join(' · '):'Geen resultaten. Kies een ander filter of een kortere zoekterm.'
-   get('#list312').innerHTML=hits.map(({e,m})=>link(e,(demonstrations[key(e)]?'Meting':type(e))+Skills37.label(e)+variant(e)+(m?holds.has(clipFor(key(e))[0])?' · Twee aanzichten':' · Animatie':''))).join('')
+   get('#list312').innerHTML=hits.map(({e,m})=>link(e,(loc125==='home'&&!e.locations.includes('home')?'Thuis ontbreekt materiaal · ':'')+(demonstrations[key(e)]?'Meting':type(e))+Skills37.label(e)+variant(e)+(m?holds.has(clipFor(key(e))[0])?' · Twee aanzichten':' · Animatie':''))).join('')
   }
-  filters.forEach(b=>b.onclick=()=>{filter=b.textContent;seriesId=-1;mountSeries();update()})
+  filters.forEach(b=>b.onclick=()=>{if(b.textContent==='Met animatie')media125=!media125;else filter=b.textContent;seriesId=-1;mountSeries();update()})
   get('#find312').oninput=ev=>{query=ev.target.value;update()};update()
  }
  const primaryArea=e=>Object.keys(e.map||{}).find(m=>e.map[m]>=1)
@@ -310,7 +376,9 @@ const Guide312=(()=>{
   const sides=e.bilateral?' · links en rechts apart':''
   const options=e.q&&Object.hasOwn(mobQuality,e.q)?mobQuality[e.q]:[]
   const choices=options.length?'<details><summary>Keuzes bij het invullen</summary><ul>'+options.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></details>':''
-  return '<div class="cue312"><b>Wat noteer je?</b> '+label+sides+'.</div>'+choices+jump
+  const sites=(e.locations||[]).filter(k=>['home','gym','out'].includes(k));
+  const launch=sites.length?'<div class="measure125"><select id="testSite125" aria-label="Meetlocatie">'+sites.map(k=>'<option value="'+k+'" '+(k===loc125?'selected':'')+'>'+({home:'Thuis',gym:'Gym',out:'Buiten'})[k]+'</option>').join('')+'</select><button data-measure="'+esc(e.id)+'">Meting registreren</button></div>':'';
+  return launch+'<div class="cue312"><b>Wat noteer je?</b> '+label+sides+'.</div>'+choices+jump
  }
  function detail(e,all){
   const k=key(e),ins=Object.hasOwn(Instructions312,k)?Instructions312[k]:null,clip=clipFor(k)
@@ -319,13 +387,18 @@ const Guide312=(()=>{
   const line=(t,a)=>a?'<div class="fact312"><strong>'+t+'</strong><span>'+esc(a)+'</span></div>':''
   const note=e.instruction?'<p class="note312">'+esc(e.instruction)+'</p>':''
   const measurement=!!demonstrations[k]
-  return (clip?movie(clip):'')+
+  return (clip?movie(clip):'')+(measurement?companion(e,all):'')+
    line('Materiaal',gear)+line('Gebied',e.area)+line('Primair',primary.join(', '))+line('Secundair',secondary.join(', '))+
    (ins?'<h3>'+(measurement?'Zo meet je':'Uitvoering')+'</h3><ol>'+ins.slice(0,3).map((text,i)=>'<li><b>'+(measurement?['Start','Meten','Noteren']:['Start','Beweging','Afronding'])[i]+'</b> '+esc(text)+'</li>').join('')+'</ol><div class="cue312"><b>Let op</b> '+esc(ins[3])+'</div>':'')+
    (ins&&note?'<details><summary>Instructie uit oefeningenbeheer</summary>'+note+'</details>':note||(!ins?'<p>Je kunt bij Oefeningenbeheer zelf een uitvoeringsinstructie toevoegen.</p>':''))+
-   companion(e,all)+related(e,all)
+   (measurement?'':companion(e,all))+related(e,all)
  }
  function chapters(code,m,r){
+  if([502,503,504,505,509].includes(code))return [['Start',0],[m,1.2],[r,3.6]]
+  if(code===527||code===528)return [['Inzakken',1.2],[m,1.84],[r,2.48],['Afstap',5.96]]
+  if(code===526)return [['Inzakken',1.2],[m,1.84],[r,2.48]]
+  if(code===514)return [['Start',0],[m,1.2],[r,2.4]]
+  if(code===515)return [['Brug',.8],[m,2.4],['Uitrollen',3.76],['Zakken',4.4]]
   if(code===401)return [['Eén zijde',0],['Midden',1.2],['Andere zijde',2.4]]
   if(code===404)return [['Start',0],['Links',1.2],['Rechts',3.6]]
   if(code===410)return [['Vooruit',1.4],['Wissel',4],['Achteruit',5.4]]
@@ -385,7 +458,7 @@ const Guide312=(()=>{
   const fps=25;
   return '<div class="movie312"><div class="frame312"><video muted playsinline loop aria-label="Voorbeeld van de beweging"></video><span role="status">Animatie laden…</span></div>'+
    '<div class="controls312"><button id="play312" aria-label="Pauzeren">'+icon('pause')+'</button><input id="time312" type="range" min="0" max="'+(framesFor(code)-1)+'" step="1" value="0" aria-label="Positie in de beweging"><button id="rate312" aria-label="Halve snelheid">1×</button><button id="loop312" aria-label="Herhalen">'+icon('loop')+'</button></div>'+
-   '<div class="phase312">'+chapters(code,m,r).map(([t])=>'<button>'+t+'</button>').join('')+'</div>'+
+   '<div class="phase312" data-count="'+chapters(code,m,r).length+'">'+chapters(code,m,r).map(([t])=>'<button>'+t+'</button>').join('')+'</div>'+
    (grip?'<div class="grip312">'+grip+'</div>':'')+
    (code===2?'<div class="tools312"><button id="angle312">Zijaanzicht</button></div>':'')+
    '<div id="legend312"><span>'+a+'</span>'+(b?'<span>'+b+'</span>':'')+'</div></div>'

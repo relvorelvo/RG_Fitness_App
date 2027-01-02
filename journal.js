@@ -3,16 +3,16 @@ const Journal310=(()=>{
 'use strict';
 const A=Adaptive310;
 const places={home:'Thuis',gym:'Gym',out:'Buiten','?':'Onbekend'};
-const effort={easy:'Makkelijk',normal:'Uitdagend',hard:'Zwaar',failed:'Niet gehaald',pain:'Pijn gemeld'};
-const labels={Kracht:'Kracht',Cardio:'Cardio',Mobiliteit:'Mobiliteit',Calisthenics:'Calisthenics'};
+const effort={unrated:'Niet beoordeeld',easy:'Makkelijk',normal:'Uitdagend',hard:'Zwaar',failed:'Niet gehaald',pain:'Pijn gemeld'};
+const labels={Kracht:'Kracht',Cardio:'Cardio',Mobiliteit:'Mobiliteit',Meting:'Meting',Calisthenics:'Calisthenics'};
 const icons={Kracht:'M5 8v8m3-11v14m8-14v14m3-11v8M2 12h3m3 0h8m3 0h3',Mobiliteit:'M4 17L7 9 15 7 19 3M5 8L12 12 16 21M11 12L8 16 3 19M12 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0',Cardio:'M4 10L7 6 13 7 17 11 21 9M12 7l-4 6 6 2 2 6M9 13l-2 5-5 1M16 3a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0',Calisthenics:'M3 4H21M6 5V10L12 13 18 10V5M12 13V18L6 21M12 18L18 21M14 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0',right:'M9 5l7 7-7 7',back:'M19 12H5M12 5l-7 7 7 7',search:'M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',filter:'M3 6H14M18 6H21M3 12H6M10 12H21M3 18H14M18 18H21M14 4H18V8H14ZM6 10H10V14H6ZM14 16H18V20H14Z',calendar:'M3 5H21V21H3ZM7 3V7M17 3V7M3 10H21M7 15H10M14 15H17',up:'M4 17L11 10L15 14L21 6M14 6H21V13'};
-const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[k]||icons.right}"/></svg>`;
+const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[k==='Meting'?'Mobiliteit':k]||icons.right}"/></svg>`;
 const fmt=n=>(+n).toLocaleString('nl-NL',{maximumFractionDigits:2}),delta=n=>(n>0?'+':'')+fmt(n);
 const date=(t,y=false)=>new Date(t).toLocaleDateString('nl-NL',y?{weekday:'long',day:'numeric',month:'long',year:'numeric'}:{day:'numeric',month:'short'}).replace(/\./g,'');
 const iso=t=>{let d=new Date(t);return isFinite(+d)?new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10):''};
 const dur=n=>{if(!Number.isFinite(n))return '';const m=Math.round(n/60000);return m<1&&n>0?'<1 min':(m>=60?Math.floor(m/60)+' u ':'')+m%60+' min'};
 const uniq=a=>[...new Set(a)],join=(a,s=' · ')=>a.filter(Boolean).join(s),sum=a=>a.reduce((s,n)=>s+(+n||0),0);
-const form=e=>e.type==='mobility'?'Mobiliteit':e.type==='cardio'?'Cardio':e.type==='weight'?'Kracht':'Calisthenics';
+const form=e=>Log125.measurement(e)?'Meting':e.type==='mobility'?'Mobiliteit':e.type==='cardio'?'Cardio':e.type==='weight'?'Kracht':'Calisthenics';
 const unit=e=>e.type==='static'?'sec':e.registration==='distance'?'m':'herh.';
 const allSets=e=>(e.setData||e.reps?.map(reps=>({reps,weight:e.weight,effort:e.effort}))||[]).filter(s=>s.done!==false);
 const sets=e=>allSets(e).filter(x=>!x.warm);
@@ -23,10 +23,11 @@ const variant=e=>{const m=meta(e);return JSON.stringify([A.key(e),e.device||'',e
 const safe=e=>!A.pain(e)&&e.effort!=='failed'&&!sets(e).some(s=>s.effort==='failed')&&A.useful(e);
 function brief(e){
  if(e.type==='cardio')return join([e.program,e.resistance!=null?'Niveau '+e.resistance:'',e.minutes+' min',e.distance>0?fmt(e.distance)+' km':'']);
- if(e.mobSets)return e.note||'Meting';
- const a=sets(e),vals=a.map(s=>s.right!=null?s.reps+' | '+s.right:s.reps);
+ if(Log125.measurement(e))return Log125.result(e);
+ if(e.mobSets)return e.note||'Mobiliteit';
+ const a=sets(e),vals=a.map(s=>Log125.side(e,s)??s.reps);
  if(!a.length)return e.note||'Geen werksets';
- if(e.type==='weight'&&uniform(e)==null)return a.length+' sets · wisselend gewicht';
+ if(e.type==='weight'&&uniform(e)==null&&!e.registration?.endsWith('-side')&&!a.some(x=>x.right!=null))return a.length+' sets · wisselend gewicht';
  return join([(uniq(vals).length===1?a.length+' × '+vals[0]:vals.join(' / '))+(unit(e)==='herh.'?'':' '+unit(e)),weight(e,uniform(e))])
 }
 function diff(e,b){
@@ -36,6 +37,7 @@ function diff(e,b){
   if(e.distance===b.distance&&e.minutes===b.minutes&&e.rpe!==b.rpe)return 'Inspanning '+b.rpe+' → '+e.rpe;
   return e.minutes!==b.minutes?delta(e.minutes-b.minutes)+' min':''
  }
+ if(Log125.measurement(e))return Log125.result(e,e.mobSets?.[0],b);
  if(e.mobSets){
   const u={cm:'cm',hold:'sec',reps:'herh.'}[meta(e)?.kind],a=e.mobSets[0]?.values||[],p=b.mobSets[0]?.values||[];
   if(!u||!a.length||a.length!==p.length)return '';
@@ -53,13 +55,15 @@ function diff(e,b){
 function pack(){
  const groups=sessions35().map(records=>{
   const h=records[0],t=Date.parse(h.date),key=A.noteKey(h),day=iso(t),place=h.place||({Thuis:'home',Buiten:'out',Gym:'gym'})[h.type]||'?';
-  const entries=records.flatMap(r=>(r.entries||[]).map(x=>({...classify361(x),rid:r.id,date:r.date,time:t,place,tags310:A.flags(h)})));
+  const entries=records.flatMap(r=>(r.entries||[]).map(x=>({...classify361(Log125.normal(x,r)),rid:r.id,date:r.date,time:t,place,tags310:A.flags(h)})));
   entries.sort((a,b)=>(a.order310??Object.keys(labels).indexOf(form(a)))-(b.order310??Object.keys(labels).indexOf(form(b))));
   const kinds=uniq(entries.map(form)).sort((a,b)=>Object.keys(labels).indexOf(a)-Object.keys(labels).indexOf(b));
-  const title=h.title310||records.find(r=>r.title310)?.title310||(kinds.length>1?kinds.map((k,i)=>i?k.toLowerCase():k).join(' & '):kinds[0]==='Kracht'?'Krachttraining':kinds[0]==='Mobiliteit'&&entries.some(e=>e.mobMode==='test')?'Mobiliteitsmetingen':kinds[0]||h.type);
-  return {h,key,records,t,day,place,title,entries,kinds,time:dur(h.time380?.activeMs??h.smartLearning?.sessionMs),note:A.note(h),tags:A.flags(h),pr:[],wins:records.flatMap(r=>r.wins310||[])}
+  const timing=Log125.time(records),isTest=kinds.length===1&&kinds[0]==='Meting'||(!entries.length&&/meting/i.test(h.type));
+  const tests=Log125.testCount(entries),worked=entries.filter(e=>!Log125.measurement(e)).length;
+  const title=isTest?(entries.length>1?'Mobiliteitsmetingen':'Mobiliteitsmeting'):h.title310||records.find(r=>r.title310)?.title310||(kinds.length>1?kinds.map((k,i)=>i?k.toLowerCase():k).join(' & '):kinds[0]==='Kracht'?'Krachttraining':kinds[0]==='Mobiliteit'&&entries.some(e=>e.mobMode==='test')?'Mobiliteitsmetingen':kinds[0]||h.type);
+  return {h,key,records,t,day,place,title,entries,kinds,timing,isTest,tests,worked,time:timing.only?fmt(timing.minutes)+' min cardio':dur(timing.duration),note:A.note(h),tags:A.flags(h),pr:[],wins:records.flatMap(r=>r.wins310||[])}
  }).sort((a,b)=>a.t-b.t);
- const all=groups.flatMap(g=>g.entries),records=new Set(D36.records(all.filter(safe)).map(r=>r.e));
+ const all=groups.flatMap(g=>g.entries),records=new Set(D36.records(all.filter(e=>safe(e)&&!Log125.measurement(e))).map(r=>r.e));
  const past=new Map();
  for(const g of groups){
   for(const e of g.entries){
@@ -98,7 +102,7 @@ function open(reset=true){
  options('record',{pr:'Persoonlijk record',win:'Nieuwe skill',notes:'Met notities'},'Alle resultaten');
  const bar=`<div class="head310"><label>${icon('search')}<input type="search" value="${esc(filter.text||'')}" placeholder="Zoek een oefening of training" aria-label="Zoek een oefening of training" oninput="Journal310.filter('text',this.value)"></label>`+
  button(icon('filter')+'<span class="sr310">Meer filters</span>',()=>{$('filters310').hidden=!$('filters310').hidden},'alt icon310',true)+'</div>';
- const body=`<div class="head310"><b>Trainingslogboek</b>`+button(icon('calendar')+' Kalender',()=>Schedule39.open(undefined,'month'),'alt',true)+'</div>'+bar+
+ const body=`<div class="head310"><span></span>`+button(icon('calendar')+' Kalender',()=>Schedule39.open(undefined,'month'),'alt',true)+'</div>'+bar+
  '<div class="filters310">'+options('month',Object.fromEntries(months.map(m=>[m,new Date(m+'-01T12:00:00').toLocaleDateString('nl-NL',{month:'short',year:'numeric'})])),'Altijd')+options('place',places,'Alle locaties')+options('kind',labels,'Alle types')+'</div>'+
  '<div id="filters310" class="filters310 extra310" '+(['routine','method','muscle','record'].some(k=>filter[k])?'':'hidden')+'>'+advanced+'</div>'+
  '<div id="hits310"></div>'+templates();
@@ -124,11 +128,12 @@ function results(){
   const found=filter.text&&g.entries.find(e=>norm(e.name).includes(norm(filter.text)));
   const item=found||g.entries.find(e=>e.change)||g.entries[0],change=item?.change;
   const hint=found?found.name+' · '+brief(found):g.wins.length?'Niveau bereikt · '+g.wins[0]:g.tags.includes('light')?'Bewust lichter getraind':item?item.name+' · '+(change||brief(item)):'Geen afgeronde oefeningen';
-  const stat=join([g.time,g.entries.length===1?'1 oefening':g.entries.length+' oefeningen',g.tags.length||g.note.text?'Notitie':'']);
+  const stat=join([g.time,g.worked?g.worked+(g.worked===1?' oefening':' oefeningen'):'',g.tests?g.tests+(g.tests===1?' meting':' metingen'):'',g.tags.length||g.note.text?'Notitie':'']);
   return title+button(`<span class="meta310"><i class="${g.kinds[0]||''}">${icon(g.kinds[0])}</i><span><small>${esc(new Date(g.t).toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+' · '+places[g.place])}</small><strong>${esc(g.title)}</strong></span>${icon('right')}</span><span class="stat310">${esc(stat)}</span><span class="hint310">${change&&change.startsWith('+')&&!found&&item.registration!=='assist'?icon('up'):''}${esc(hint)}</span>`,()=>{scroll=window.scrollY||0;detail(g)},'alt card310',true)
  }).join('');
  const filtered=Object.values(filter).some(Boolean);
- $('hits310').innerHTML=`<div class="head310"><small>${a.length} ${a.length===1?'training':'trainingen'}</small>${filtered?button('Wis filters',()=>open()):''}</div><div class="list310">${cards}</div>`+(max<a.length?button('Meer trainingen tonen',()=>{max+=12;results()},'full alt'):'')+(!a.length?p(filtered?'Geen trainingen gevonden. Probeer minder filters.':'Na je eerste training vind je hier je resultaten.'):'')
+ const n=a.filter(g=>g.worked).length,nt=sum(a.map(g=>g.tests));
+ $('hits310').innerHTML=`<div class="head310"><small>${n} ${n===1?'training':'trainingen'}${nt?' · '+nt+(nt===1?' meting':' metingen'):''}</small>${filtered?button('Wis filters',()=>open()):''}</div><div class="list310">${cards}</div>`+(max<a.length?button('Meer resultaten tonen',()=>{max+=12;results()},'full alt'):'')+(!a.length?p(filtered?'Geen resultaten gevonden. Probeer minder filters.':'Hier komen je trainingen en metingen.'):'')
 }
 
 
@@ -143,16 +148,16 @@ function map(g){
 }
 function manage(g){
  const actions=[];
- if(g.entries.length){
+ if(g.entries.length&&!g.isTest){
   actions.push(button('Exact herhalen',()=>replay(blueprint(g),true)),button('Herhalen met actueel advies',()=>replay(blueprint(g),false)),button('Opnieuw inplannen',()=>schedule(blueprint(g))),button('Als routine opslaan',()=>saveRoutine(g)))
  }
  actions.push(button('Notitie en omstandigheden',()=>editNote(g)));
  for(const h of g.records){
-  const n=g.records.length===1?'Training':h.type;
+  const n=g.isTest?'Meting':g.records.length===1?'Training':h.type;
   if(h.entries?.length)actions.push(button(n+' aanpassen',()=>edit(g,h)));
   if(g.records.length>1)actions.push(button('Onderdeel verwijderen · '+h.type,()=>remove(g,h),'alt red310'))
  }
- return '<h3>Training beheren</h3>'+rail(...actions,button('Volledige training verwijderen',()=>remove(g),'alt red310'))
+ return '<h3>'+(g.isTest?'Meting':'Training')+' beheren</h3>'+rail(...actions,button(g.isTest?'Meting verwijderen':'Volledige training verwijderen',()=>remove(g),'alt red310'))
 }
 function detail(g,finished=false){
  if(!g)return open();
@@ -165,7 +170,7 @@ function detail(g,finished=false){
  const list=g.kinds.map(k=>{
   const a=g.entries.filter(e=>form(e)===k),count=sum(a.map(e=>sets(e).length));
   const content=a.map(e=>button('<span>'+esc(e.name)+'</span><small>'+esc(brief(e))+'</small>'+icon('right'),()=>item(g,e),'alt line310',true)).join('');
-  return `<div class="head310"><h3>${k}</h3><small>${count?count+' werksets':a.length+' onderdeel'+(a.length===1?'':'en')}</small></div><div class="box310">${content}</div>`
+  return `<div class="head310"><h3>${g.kinds.length===1?'Resultaten':k}</h3><small>${count?count+' werksets':a.length+' onderdeel'+(a.length===1?'':'en')}</small></div><div class="box310">${content}</div>`
  }).join('');
  const skipped=g.records.flatMap(h=>h.skipped||[]),warm=g.entries.filter(e=>allSets(e).some(s=>s.warm)),analysis=g.h.analysis36;
  const original=analysis?.accepted||[];
@@ -177,10 +182,12 @@ function detail(g,finished=false){
  const extra=g.records.flatMap(h=>h.rows||[]).map(x=>p(x)).join('');
  const goals=D36.won310(g.records.map(x=>x.id));
  const wins=uniq([...g.wins,...goals,...g.pr.map(n=>'Persoonlijk record · '+n)]);
- const notes=rail(button(g.note.text||g.tags.length?'Notitie wijzigen':'Notitie toevoegen',()=>editNote(g)),button('Herhalen',()=>{ $('menu310').hidden=false;window.scrollTo?.(0,0)}));
+ const notes=rail(button(g.note.text||g.tags.length?'Notitie wijzigen':'Notitie toevoegen',()=>editNote(g)),g.isTest?'':button('Herhalen',()=>{ $('menu310').hidden=false;window.scrollTo?.(0,0)}));
  const note=p(g.note.text,'text310')+p(g.tags.map(k=>A.tags[k]).join(' · '));
- const timing=(g.h.time380?Timing380.history(g.h).replace('</details>',(g.h.smartLearning?.sessionMs!=null?row('Sessietijd',smartDuration35(g.h.smartLearning.sessionMs))+(g.h.time380?.version121?p('Per trainingsvorm zie je alleen de tijd in open oefeningen. De tijd in het overzicht telt mee in het totaal.'):'')+g.records.map(h=>row(h.type,smartDuration35(h.smartLearning?.activeMs||0))).join(''):'')+'</details>'):'')||(g.h.smartLearning?.sessionMs!=null?fold('Tijdverdeling',g.records.map(h=>row(h.type,dur(h.smartLearning?.activeMs))).join('')+p('Deze eerdere registratie bevat geen afzonderlijke rustmeting.')):'');
- paint(intro+(finished?p('Training afgerond','flash39')+notes:'')+observe+list+extra+note+(!finished?notes:'')+
+ const oldTiming=(g.h.time380?Timing380.history(g.h).replace('</details>',(g.h.smartLearning?.sessionMs!=null?row('Sessietijd',smartDuration35(g.h.smartLearning.sessionMs))+(g.h.time380?.version121?p('Per trainingsvorm zie je alleen de tijd in open oefeningen. De tijd in het overzicht telt mee in het totaal.'):'')+g.records.map(h=>row(h.type,smartDuration35(h.smartLearning?.activeMs||0))).join(''):'')+'</details>'):'')||(g.h.smartLearning?.sessionMs!=null?fold('Tijdverdeling',g.records.map(h=>row(h.type,dur(h.smartLearning?.activeMs))).join('')+p('Deze eerdere registratie bevat geen afzonderlijke rustmeting.')):'');
+ const timing=g.isTest?'':(g.timing.minutes?row('Geregistreerde cardio',fmt(g.timing.minutes)+' min')+
+  (Number.isFinite(g.timing.app)?row('App-tijd',Log125.clock(g.timing.app))+p(g.timing.only?'De ingevulde cardioduur telt als training. De app-tijd laat zien hoelang de sessie open was, zonder handmatige pauzes.':'De sessieklok bepaalt de trainingsduur. De cardiominuten zijn een onderdeel en worden niet bij de klok opgeteld.'):''):'')+(g.timing.only?(g.h.time380?.elapsedMs>g.timing.app?row('Gepauzeerd',Log125.clock(g.h.time380.elapsedMs-g.timing.app)):''):oldTiming);
+ paint(intro+(finished?p(g.isTest?'Meting opgeslagen':'Training afgerond','flash39')+notes:'')+observe+list+extra+note+(!finished?notes:'')+
  fold('Prestaties en doelen',wins.map(s=>p(s,'')).join(''))+timing+fold('Getrainde spieren',map(g))+
  fold('Overgeslagen',skipped.map(x=>row(x.name,x.all?'Hele oefening':x.sets+' sets')).join(''))+
  fold('Warming-up',p(g.h.warmup?.minutes?'Warming-up · '+g.h.warmup.minutes+' min · '+(g.h.warmup.status==='done'?'afgerond':'niet afgerond'):'')+warm.map(e=>row(e.name,allSets(e).filter(x=>x.warm).map(s=>setText(e,s)).join(' · '))).join(''))+
@@ -189,7 +196,7 @@ function detail(g,finished=false){
 }
 function setText(e,s){
  if(!s)return '—';
- return (s.weight!=null&&e.type==='weight'?weight(e,s.weight)+' × ':'')+(s.right!=null?'L '+s.reps+' / R '+s.right:fmt(s.reps))+(unit(e)==='herh.'?'':' '+unit(e))
+ return (s.weight!=null&&e.type==='weight'?weight(e,s.weight)+' × ':'')+(Log125.side(e,s)??fmt(s.reps))+(unit(e)==='herh.'?'':' '+unit(e))
 }
 function metric(e){
  if(e.type==='cardio')return e.distance>0?[+e.distance,'km']:[+e.minutes,'min'];
@@ -223,6 +230,7 @@ function table(g,e,b){
  }else if(e.mobSets){
   const val=(x,i)=>{
    const s=x?.mobSets?.[i];if(!s)return null;
+   if(Log125.measurement(x))return Log125.result(x,s);
    if(s.feeling==='pain')return 'Pijn gemeld';
    const m=x.mobInfo374||mobilityCatalog.find(z=>z.id===x.id);
    if(!m)return x.note;
@@ -233,7 +241,7 @@ function table(g,e,b){
  }else{
   const cur=sets(e),prev=b?sets(b):[];
   for(let i=0;i<Math.max(cur.length,prev.length);i++)rows.push(tr(i+1,setText(b,prev[i]),setText(e,cur[i])));
-  const count=x=>join([sum(x.map(s=>s.reps)),x.some(s=>s.right!=null)?sum(x.map(s=>s.right)):null],' / ')+' '+unit(e);
+  const count=x=>!x.length?'—':(e.registration?.endsWith('-side')||x.some(s=>s.right!=null)?['reps','right'].map((k,j)=>(j?'R':'L')+(x.every(s=>Log125.present(s[k]))?sum(x.map(s=>s[k])):'—')).join('/') :sum(x.map(s=>s.reps)))+' '+unit(e);
   rows.push(tr('Totaal',count(prev),count(cur)))
  }
  return head+'<div class="box310"><table><thead>'+tr(e.type==='cardio'?'Waarde':'Set',b?date(b.time):'',date(e.time))+'</thead><tbody>'+rows.join('')+'</tbody></table></div>'+
@@ -243,7 +251,7 @@ function item(g,e,b=e.prev){
  actions=[];
  const n=Skills37.ref(e),s=allSets(e);
  let workNumber=0;
- const rest=s.map(x=>row(x.warm?'Warming-up':'Set '+(++workNumber),join([setText(e,x),effort[x.effort],x.restMs310?Math.round(x.restMs310/1000)+' sec rust':'']))).join('');
+ const rest=s.map(x=>row(x.warm?'Warming-up':'Set '+(++workNumber),join([setText(e,x),x.effortSource==='chosen'?effort[x.effort]+' (zelf gekozen)':effort[x.effort],x.restMs310?Math.round(x.restMs310/1000)+' sec rust':'']))).join('');
  const extra=n&&e.reps?fold('Skillontwikkeling',p(n.name+' · '+(e.proof37?'Proefniveau':e.level!=null?'Niveau '+(e.level+1):'Uitgevoerd'),'')+p(A.skillHint(e))+button('Bekijk op de skillkaart',()=>Skills37.open(false,false,false,null,n.id))):'';
  const planned=e.prediction?row('Voorstel',join([e.prediction.sets+' sets',e.prediction.target!=null?e.prediction.target+' '+unit(e):'',weight(e,e.prediction.weight)])):'';
  paint(back(g.title,()=>detail(g),manage(g))+`<div class="date310">${esc(form(e)+' · '+date(e.time,true))}</div><h2>${esc(e.name)}</h2>`+
@@ -289,7 +297,7 @@ function remove(g,one){
  if(one)return deleteHistory(S.history.findIndex(x=>x.id===one.id));
  const ids=g.records.map(h=>h.id);
  if([S.draft,CD,MD].some(d=>ids.includes(d?.editId)))return alert('Sluit eerst de bewerking af.');
- if(!confirm('De volledige training van '+date(g.t,true)+' verwijderen, inclusief '+g.records.length+' onderdeel/onderdelen en je notitie? Dit wordt ook met Dropbox gesynchroniseerd.'))return;
+ if(!confirm((g.isTest?'De meting van ':'De volledige training van ')+date(g.t,true)+' verwijderen, inclusief '+g.records.length+' onderdeel/onderdelen en je notitie? Dit wordt ook met Dropbox gesynchroniseerd.'))return;
  const prev=S;
  S={...S,history:S.history.filter(h=>!ids.includes(h.id)),deletedHistory:uniq([...(S.deletedHistory||[]),...ids])};
  clearNote(g.h);
@@ -326,7 +334,7 @@ function blueprint(g,name=g.title){
   if(e.mobSets)return {...base,mobMode:e.mobMode,mobInfo374:e.mobInfo374,mobSets:e.mobSets.map(s=>({values:s.values,quality:s.quality}))};
   return {...base,setData:allSets(e).map(s=>({weight:s.weight,reps:s.reps,right:s.right,warm:!!s.warm}))}
  });
- const t=g.h.time380?.activeMs??g.h.smartLearning?.sessionMs;
+ const t=g.timing.duration;
  return {name,place:g.place==='?'?'home':g.place,minutes:t?Math.min(120,Math.max(5,Math.ceil(t/60000))):45,items}
 }
 function saves(){return Object.entries(S.performance36||{}).filter(([k,r])=>k.startsWith('routine310.')&&r?.value?.items?.length)}
@@ -414,7 +422,7 @@ function preview(p){
 }
 function repeatSets(p){
  let count=0;
- const a=p.repeat310.setData.filter(s=>s.warm||++count<=p.sets).map(s=>({...s,done:false,effort:'normal'}));
+ const a=p.repeat310.setData.filter(s=>s.warm||++count<=p.sets).map(s=>({...s,done:false,effort:'normal',effortSource:'default'}));
  const work=a.filter(s=>!s.warm);
  if(!work.length)throw Error('Geen werksets om te herhalen.');
  for(let i=work.length;i<p.sets;i++)a.push({...work.at(-1)});

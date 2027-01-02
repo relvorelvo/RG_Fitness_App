@@ -36,9 +36,11 @@ function mixedJump35(i){if(!mixedRemaining35(mixed35.items[i])&&!mixedCompleted3
 function mixedDecorate35(){if(!mixedAttached35)return;mixedSyncClock35();let x=mixedCurrent35();/* Remove native session-level controls, retain registration fields. */
 for(let b of v.querySelectorAll('button')){let a=b.getAttribute('onclick')||'';if(/^(show\([01]\)|releaseWake|finish\(|move\(|jump\(|chooseExercise\(|alternatives\(|removeExercise\(|reorder\(|mobSelect\(|mobPick\(|mobRemove\(|mobMove\(|mobFinish\(|cPick\(|cRemove\(|cMove\(|cFinish\(|CD.index=|mobSkip\(|cSkip\()/.test(a))b.remove()}
 for(let el of v.querySelectorAll('input[onchange="update(\'skip\',this.checked)"]'))el.closest('label').remove();
-v.insertAdjacentHTML('afterbegin',Flow.nav());
-if(['Cardio','Mobiliteit'].includes(x.plan.form))v.insertAdjacentHTML('beforeend',Flow.context());
-v.insertAdjacentHTML('beforeend',Flow.actions());mixedPaint35();mixedPersist35()}
+if(['Cardio','Mobiliteit'].includes(x.plan.form)){
+
+ v.insertAdjacentHTML('beforeend',Flow.actions())
+}
+mixedPaint35();mixedPersist35()}
 function mixedNext35(){const next=Flow.next();if(next>=0)mixedJump35(next);else mixedOverview35()}
 function mixedTrim35(x){x.omitted=(x.omitted||0)+mixedRemaining35(x);let n=x.native;if(x.plan.form==='Cardio'){if(n.status!=='done')n.status='skip'}else if(x.plan.form==='Mobiliteit'){n.sets=n.sets.filter(s=>s.done)}else n.setData=n.setData.filter(s=>s.done)}
 function mixedSkip35(){
@@ -88,9 +90,12 @@ function mixedEntries35(){
 }
 function mixedFinish35(){
   if(!mixedAttached35&&(S.draft||MD||CD))return alert('Rond eerst de handmatige training af.');
-  mixedDetach35();
+  mixedSyncClock35();
   const groups=mixedEntries35();
-  if(!confirm('Training afronden? Open onderdelen worden als overgeslagen genoteerd.'))return mixedOverview35();
+  const skips=Object.values(groups).flatMap(g=>g.skipped);
+  const review=skips.length?'\nOvergeslagen of nog open\n'+skips.map(s=>s.name+' · '+(s.all?'hele oefening':s.sets+' resterend')).join('\n')+'\nAfgeronde prestaties blijven bewaard.':'';
+  if(!confirm('Training afronden?'+review))return;
+  mixedDetach35();
   const id=mixed35.id;
   if(!S.history.some(h=>h.mixedId===id)){
     const levels=[...S.levels], length=S.history.length,profile37=S.performance36;
@@ -113,7 +118,7 @@ function mixedFinish35(){
   mixedPersist35();
   if(typeof Journal310!=="undefined")Journal310.latest();else{show(3);if(typeof D36!=="undefined")D36.summary()}
 }
-function mixedInstall35(){mixedClockInstall35();const baseShow=show,baseSession=session,baseMob=mobRender,baseCardio=cRender;show=function(i){mixedDetach35();baseShow(i);if(mixed35&&(i===0||i===1))v.insertAdjacentHTML('afterbegin','<button class="full" onclick="mixedOverview35()">Hervat slimme training</button>')};session=function(){baseSession();mixedDecorate35();Timing380.mount(S.draft,"strength")};mobRender=function(){baseMob();mixedDecorate35();Timing380.mount(MD,"mob")};cRender=function(){baseCardio();mixedDecorate35();Timing380.mount(CD,"cardio")};try{mixed35=JSON.parse((typeof disk36==='undefined'?localStorage:disk36).getItem('rg-mixed35')||'null');if(mixed35)mixed35.context??={energy:mixed35.options.energy};if(mixed35&&S.history.some(h=>h.mixedId===mixed35.id)){mixed35=null;mixedPersist35()}
+function mixedInstall35(){mixedClockInstall35();const baseShow=show,baseSession=session,baseMob=mobRender,baseCardio=cRender;show=function(i){mixedDetach35();baseShow(i);if(mixed35&&i===1)v.insertAdjacentHTML('afterbegin','<button class="full" onclick="mixedOverview35()">Hervat slimme training</button>')};session=function(){baseSession();mixedDecorate35();Timing380.mount(S.draft,"strength")};mobRender=function(){baseMob();mixedDecorate35();Timing380.mount(MD,"mob");Daily125.saveLocal()};cRender=function(){baseCardio();mixedDecorate35();Timing380.mount(CD,"cardio");Daily125.saveLocal()};try{mixed35=JSON.parse((typeof disk36==='undefined'?localStorage:disk36).getItem('rg-mixed35')||'null');if(mixed35)mixed35.context??={energy:mixed35.options.energy};if(mixed35&&S.history.some(h=>h.mixedId===mixed35.id)){mixed35=null;mixedPersist35()}
 // A 4B draft may contain work completed before the clock existed.
 for(const x of mixed35?.items||[])if(x.activeMs==null&&mixedCompleted35(x))x.invalidTime=true;
 if(mixed35?.runningIndex!=null){

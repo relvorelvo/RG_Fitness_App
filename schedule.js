@@ -14,7 +14,7 @@ const routines=()=>S.routines||[],lookup=rid=>routines().find(r=>R371.key(r)===r
 const recurring=p=>Array.isArray(p?.days)&&p.days.length>0;
 const matches=(p,d)=>recurring(p)?d>=p.day&&(!p.end||d<=p.end)&&p.days.includes(dow(d)):p.day===d;
 const ident=(p,d)=>recurring(p)?p.id+'@'+d:p.id;
-const linked=()=>new Set(S.history.filter(h=>h.entries?.length).map(h=>h.context?.appointment371).filter(Boolean));
+const linked=()=>new Set(S.history.filter(h=>Log125.work([h]).length).map(h=>h.context?.appointment371).filter(Boolean));
 const draftId=()=>mixed35?.options?.appointment371||S.draft?.context?.appointment371;
 function clean(p){
  let allowed=Array.isArray(p?.allowed)?forms.filter(x=>p.allowed.includes(x)):[...forms];
@@ -64,7 +64,7 @@ function entries(start,count=1){
  return result.sort((a,b)=>a.day.localeCompare(b.day)||a.id.localeCompare(b.id))
 }
 function recorded(){
- return sessions35().filter(g=>g.some(r=>r.entries?.length)).map(g=>({day:stamp(new Date(g[0].date)),group:g}))
+ return sessions35().filter(g=>Log125.work(g).length).map(g=>({day:stamp(new Date(g[0].date)),group:g}))
 }
 function put(k,value){
  const previous=S.performance36;

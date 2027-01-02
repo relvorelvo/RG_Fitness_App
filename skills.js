@@ -293,10 +293,11 @@ function skinSky(){
  }
  return a
 }
+function countR3(){const n=list.filter(n=>n.state==="done").length;return n+(n===1?" skill behaald":" skills behaald")}
 function skinHub(){
  let a=circle(0,0,174,guide,light?'#a1bccd':'#545960',2)+circle(0,0,153,light?'white':'var(--surface)',water,2);
  for(let j=0;j<60;j++)a+=line('M0 -165 v'+(j%5?2:8),j%5?(light?'#8aaabb':'#67696d'):aqua,3.8,'transform="rotate('+j*6+')"');
- return tr(cx,cy,a+body(nodes[selected])+svgTxt(0,130,list.filter(n=>n.state==='done').length+' / '+list.filter(n=>n.state!=='mob').length+' behaald','var(--fg)',18))
+ return tr(cx,cy,a+body(nodes[selected])+svgTxt(0,130,countR3(),'var(--fg)',18))
 }
 
 const names={done:'Behaald',now:'Huidig niveau',try:'Proefniveau',lock:'Vergrendeld',mob:'Mobiliteit'};
@@ -408,7 +409,7 @@ function hub(){
  if(!mint)return skinHub();
  let h=glow('#3fc8bb',172,9)+circle(0,0,172,'#0a1926','#417e83',2)+circle(0,0,151,'url(#hub)','#5ba8a1',3)+circle(0,0,142,'none','#326369',1.8);
  for(let i=0;i<80;i++)h+=line('M0 -165v'+(i%5?4:9),i%5?'#46837f':'#91f7d8',2,'transform="rotate('+i*4.5+')"');
- return tr(cx,cy,h+body(nodes[selected])+svgTxt(0,127,list.filter(n=>n.state==='done').length+' / '+list.filter(n=>n.state!=='mob').length,'#a8ddd6',18))
+ return tr(cx,cy,h+body(nodes[selected])+svgTxt(0,127,countR3(),'#a8ddd6',18))
 }
 function routesFor(id){const n=nodes[id];return n.state==='mob'?[...routeOf(nodes[n.ref]),n]:routeOf(n)}
 const edges=id=>new Set(routesFor(id).map(v=>v.id));
@@ -532,16 +533,28 @@ function select(id,focus=true){
 }
 const linked=(n,text=n.name)=>`<button class="link" data-goto="${n.id}" style="color:${palette[n.state]}">${sym(n.state)} ${text} ↗</button>`;
 function proof(n){let [min,max,unit]=targets(n);return '2 × '+min+' '+(unit==='reps'&&min===1?'herhaling':unit)}
+function conditionsR3(n){
+ const rule=n.group!=null?mobilityReady(n.group,n.level):null;
+ const tests=rule?.needs.map((id,i)=>{
+  const test=mobilityCatalog.find(e=>e.id===id),name=test?.name||id;
+  return safe(name)+' · '+(id==='t9'?'minimaal 5 cm per kant':'minimaal '+safe(String((test?.qualityOptions||mobQuality[test?.q]||[])[id==='t0'?3:1]||('positie '+(id==='t0'?3:1)))))+' · '+({unknown:'nog meten',limited:'nog niet gehaald',ready:'gehaald'})[rule.status[i]]
+ })||[];
+ const custom=S.performance36?.nodes?.value?.['h'+n.group+'-'+n.level];
+ return (n.entry.autoProgress===false?'<p>Automatische progressie staat uit. Je kunt het niveau handmatig instellen.</p>':'')+
+ (tests.length?'<details><summary>Mobiliteit · '+(rule.ok?'gehaald':'nog nodig')+'</summary><p>Laatste 42 dagen, zonder pijn of zware spanning.</p>'+tests.map(t=>'<p>'+t+'</p>').join('')+'</details>':'')+
+ (n.group===4&&n.level>=4?'<small>Bevestig ook je handstandtechniek.</small>':'')+
+ (custom?'<small>Controleer ook je eigen voorwaarden in de skillinstellingen.</small>':'')
+}
 function current(n){
  const [min,max,unit]=targets(n),scores=(scoresFor(n)||[]).slice(0,8),won=n.state==='done';
- let need=n.group!=null?3:Math.max(1,Math.min(8,n.entry.sets||3));
+ const need=3;
  let latest=scores.length?'Laatste training · '+scores.join(' / ')+' '+unit:'Nog geen werksets geregistreerd';
- return (n.id===selected?'':'<div class="step">'+(won?'Al behaald':'Huidig niveau')+'</div><strong>'+n.name+'</strong>')+(won?'':'<div class="muted">'+latest+'</div><div class="bars">'+Array.from({length:need},(_,i)=>'<span class="meter"><b style="width:'+Math.max(0,Math.min(100,100*(scores[i]||0)/max))+'%"></b></span>').join('')+'</div><div class="muted">Doel · '+need+' × '+max+' '+unit+' · makkelijk</div>')
+ return (n.id===selected?'':'<div class="step">'+(won?'Al behaald':'Huidig niveau')+'</div><strong>'+n.name+'</strong>')+(won?'':'<div class="muted">'+latest+'</div><div class="bars">'+Array.from({length:need},(_,i)=>'<span class="meter"><b style="width:'+Math.max(0,Math.min(100,100*(scores[i]||0)/max))+'%"></b></span>').join('')+'</div><div class="muted">Vrijspelen · '+need+' × '+max+' '+unit+' · alle werksets makkelijk in één training</div>'+conditionsR3(n))
 }
 function tryCard(n,details=false){
  const count=Math.min(2,progress.get(n.id)||0);
- return `<div class="step try">${details?'Proeftrainingen':'Volgende proef'}</div>${details?'':'<strong>'+n.name+'</strong>'}<div class="muted">${count} van 2 proeftrainingen gehaald</div><div class="bars"><i style="background:${count?palette.try:''}"></i><i style="background:${count===2?palette.try:''}"></i></div>`+
- (details?`<p>${count===2?'Proeven behaald. Controleer je progressie-instellingen en eventuele mobiliteitsmetingen.':(count?'Nog één geslaagde proef.':'Twee geslaagde proeven voor de volgende stap.')+' Rond beide werksets af op makkelijk of uitdagend. Automatische progressie en eventuele voorwaarden blijven gelden.'}</p><small>Per proeftraining</small><strong>${proof(n)}</strong>`:'')
+ return `<div class="step try">${details?'Proeftrainingen':'Volgende stap'}</div>${details?'':'<strong>'+n.name+'</strong>'}<div class="muted">${count} van 2 proeftrainingen gehaald</div><div class="bars"><i style="background:${count?palette.try:''}"></i><i style="background:${count===2?palette.try:''}"></i></div>`+
+ `<strong>${proof(n)} per proeftraining</strong><small>Beide werksets op Makkelijk of Uitdagend. Twee geslaagde proeftrainingen zijn nodig voor automatische progressie.</small>`+conditionsR3(n)
 }
 function addButton(n,title){
  return `<button class="action" data-plan="${n.id}">${planned.has(n.id)?'Ingepland · '+(planned.get(n.id)==='home'?'Thuis':'Gym')+' ✓':title}</button>`
@@ -563,11 +576,13 @@ function render(){
  summary=current(n)+addButton(n,'Inplannen  +');
  let follow=next.filter(x=>x.state==='try');
  if(follow.length===1)summary+=tryCard(follow[0])+linked(follow[0],'Proef bekijken');
- else if(follow.length)summary+='<small>Beschikbare proeven</small>'+follow.map(x=>linked(x)).join('')
+ else if(follow.length)summary+='<small>Volgende stap · kies een proef</small>'+follow.map(x=>linked(x,x.name+' · '+proof(x))).join('')+'<small>Haal dit in twee trainingen op Makkelijk of Uitdagend.</small>';
+ else if(next.length)summary+='<small>Volgende stap</small>'+next.map(x=>linked(x,x.name+' · '+names[x.state])).join('');
+ else if(!next.length)summary+='<small>Laatste zichtbare stap op deze route.</small>'
  }
  if(n.mob&&showMob)links+='<small>Aanbevolen mobiliteit</small>'+linked(nodes[n.mob]);
  if(p)links+='<small>Vorige stap</small>'+linked(p);
- if(next.length&&(!['now','done'].includes(s)||next.some(x=>x.state!=='try')))links+='<small>Vervolgstappen</small>'+next.map(x=>linked(x)).join('');
+ if(next.length&&(!['now','done'].includes(s)||next.some(x=>x.state==='try')&&next.some(x=>x.state!=='try')))links+='<small>Vervolgstappen</small>'+next.map(x=>linked(x)).join('');
  const route=routes[n.route];
  if(routesFor(n.id).length>1)links='<button class="routeFocus" data-line="'+n.id+'">Toon route op kaart</button>'+links;
  panel.innerHTML=`<div class="row">${groups[n.g]} &nbsp;/&nbsp; ${safe(route.title)}<button class="star" id="fav" aria-label="${fav?'Skilldoel wissen':'Als skilldoel kiezen'}" title="Skilldoel" aria-pressed="${fav}">${fav?'★':'☆'}</button></div><div class="hero"><svg class="main" viewBox="-46 -46 92 92">${orb(n)}</svg><h2>${n.name}</h2><div class="badge" style="color:${c}">${sym(s)} ${names[s]}</div></div>${Guide312.button(n.entry)}<hr>${summary}${fav?'<div class="hint">★ '+priorityText(n)+'</div>':''}${links}<details><summary>Volledige route</summary>${routesFor(n.id).map(x=>linked(x)).join('')}</details><small>${n.area.map(k=>bodyNames[k]).join(' · ')}</small><small>${material(n)} · ${subtitle(n)}</small><div class="manage37">${manager?'<button data-edit37>Bewerken</button><button data-hide37>Van kaart verbergen</button>':''}${n.state!=='mob'&&n.state!=='now'?'<button data-level37>Niveau handmatig instellen</button>':''}</div><small>${source(n)}</small>`;

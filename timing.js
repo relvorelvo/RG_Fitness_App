@@ -158,6 +158,7 @@ const Timing380=(()=>{
  }
  function update(){if(owner){sync();paint()}}
  function checkpoint(){
+   if(owner&&(owner===MD||owner===CD)){Daily125.saveLocal();return}
    if(owner!==S.draft||!owner||isSmart()||owner.editId)return;
    try{(window.coachWrite35||((k,v)=>disk36.setItem(k,v)))('coach-v3',JSON.stringify(S))}
    catch{const msg=$('localnotice35');if(msg){msg.hidden=false;msg.textContent='Tijdmeting kon niet lokaal worden opgeslagen. Controleer je opslagruimte.'}}
@@ -182,7 +183,7 @@ const Timing380=(()=>{
      (k==='strength'||rest?'<div id="presets380" hidden>'+[60,90,120].map(n=>'<button class="alt" onclick="Timing380.start('+n+')">'+n+' s</button>').join('')+'</div>'+
       '<div id="rest380" hidden><div class="bar380"><strong id="clock"></strong><button class="alt" onclick="Timing380.adjust(-15)">−15 s</button><button class="alt" onclick="Timing380.adjust(15)">+15 s</button><button class="alt" onclick="Timing380.adjust(0)">Stop</button></div><progress id="progress380"></progress><small id="why380"></small></div><span class="notice380" id="notice380" role="status"></span>':'');
    }
-   panel.hidden=false;paint();persist()
+   panel.hidden=false;paint();persist();measureBar()
  }
  function presets(){const el=$('presets380');el.hidden=!el.hidden;paint()}
  function pause(){
@@ -202,14 +203,14 @@ const Timing380=(()=>{
    const line=(k,v)=>'<div><span>'+k+'</span><b>'+fmt(v)+'</b></div>';
    const active=num(t.activeMs),warm=num(t.warmMs),rest=num(t.restMs);
    return '<div class="split380">'+(Number.isFinite(t.elapsedMs)?line('Van start tot '+(live?'nu':'einde'),t.elapsedMs):'')+
-     line('Gemeten trainingstijd',active)+line(t.version121?'Overige trainingstijd':'Oefenen en invoeren',active-warm-rest)+line('Rust met timer',rest)+
+     line('App-tijd',active)+line(t.version121?'Overige trainingstijd':'Oefenen en invoeren',active-warm-rest)+line('Rust met timer',rest)+
      (warm?line('Losse warming-up',warm):'')+(Number.isFinite(t.elapsedMs)?line('Buiten de meting',t.elapsedMs-active):'')+
      '</div><p class="muted">'+(t.version121?'De tijd loopt van start tot afronden, inclusief rust, andere schermen en schermvergrendeling. Alleen een handmatige pauze telt niet mee. Bij cardio telt de ingevulde duur voor je prestatie.':'De gemeten tijd omvat de open oefening, inclusief invoer en rust, en een gestarte warming-up. Rust zonder timer valt onder oefenen en invoeren. Pauzes, schermvergrendeling en tijd buiten de oefening tellen niet mee. Bij cardio blijft de ingevulde duur leidend voor de prestatie.')+'</p>'+
      (t.partial?'<p class="warn">De tijdmeting is onderbroken. Alleen gemeten tijd is opgenomen.</p>':'')
  }
  function history(h){
    if(!h.time380)return '';
-   return '<details class="report380"><summary>Gemeten tijd · '+fmt(h.time380.activeMs)+'</summary>'+breakdown(h.time380)+'</details>'
+   return '<details class="report380"><summary>Tijd in de app · '+fmt(h.time380.activeMs)+'</summary>'+breakdown(h.time380)+'</details>'
  }
  function capture(d){
    if(d===owner)sync();
@@ -237,10 +238,15 @@ const Timing380=(()=>{
    text('why380',(run?'Rust':'Gepauzeerd')+' · '+rest.why+' · '+Math.round(rest.total/1000)+' s');
    const p=$('progress380');if(p){p.max=rest.total;p.value=rest.left}
  }
+ function measureBar(){
+   const bar=$('timer');if(!bar?.getBoundingClientRect)return;
+   document.documentElement.style.setProperty('--timer125',bar.hidden?'0px':bar.getBoundingClientRect().height+'px')
+ }
  function init(){
+   if(typeof ResizeObserver!=='undefined')new ResizeObserver(measureBar).observe($('timer'));
    try{const data=JSON.parse(disk36.getItem(key));for(const k in defaults)if(typeof data?.[k]==='boolean')settings[k]=data[k]}catch{}
    document.addEventListener('pointerdown',()=>{if(owner)prime()},{passive:true});
-   const old=S.draft||mixed35;
+   const old=[S.draft,mixed35,MD,CD].filter(d=>d?.time380?.live).sort((a,b)=>Number(a.time380.live.paused)-Number(b.time380.live.paused)||b.time380.live.stamp-a.time380.live.stamp)[0];
    if(old?.time380?.live){
      const x=old===mixed35?old.items[old.index]?.native:old.items[old.index];
      if(x){

@@ -19,7 +19,7 @@ const steady=e=>workSets(e).every(s=>['easy','normal'].includes(s.effort||e.effo
 const total=e=>workSets(e).reduce((a,s)=>a+ +s.reps,0);
 const weights=e=>workSets(e).map(s=>+s.weight||0);
 const kg=e=>Math.min(...weights(e));
-const rating=e=>mean(workSets(e).map(s=>({easy:1,normal:2,hard:3,failed:4})[s.effort||e.effort]||2));
+const rating=e=>{const a=workSets(e).map(s=>({easy:1,normal:2,hard:3,failed:4})[s.effort||e.effort]).filter(Number.isFinite);return a.length?mean(a):NaN};
 const rowsFor=()=>history361().flatMap(h=>(h.entries||[]).map(e=>({...e,date:h.date,sid310:h.mixedId||h.id,tags310:flags(h)}))).sort((a,b)=>a.date.localeCompare(b.date));
 let cache;
 function batch(fn){
@@ -159,7 +159,7 @@ function strength(e){
  }else if(persistent){
   down();msg.push('Twee dalingen op rij. Eén stap terug en minder volume.')
  }else if(trial&&attempt<=3&&!easyTop){
-  const improved=score(a)>trial.score*1.025||rating(a)<trial.effort-.4&&score(a)>=trial.score*.99;
+  const improved=score(a)>trial.score*1.025||Number.isFinite(trial.effort)&&rating(a)<trial.effort-.4&&score(a)>=trial.score*.99;
   if(improved)msg.push('Evaluatie · meer prestatie of minder inspanning sinds de aanpassing.');
   else if(attempt<3){
    keep();out.sets=trial.sets;out.rest310=pref('rest')?trial.rest:0;msg.push('Aanpassing evalueren na '+(3-attempt)+' extra training(en).')
@@ -177,7 +177,7 @@ function strength(e){
   else if(rating(a)>=2.5&&weight){down();out.target=Math.min(e.max,e.min+2);msg.push('Probeer een lichtere stap met meer herhalingen en één set minder.')}
   else if(rating(a)<=2&&e.sets<4){out.sets=e.sets+1;msg.push('Probeer één extra werkset.')}
   else {out.swap310=true;out.sets=Math.max(1,e.sets-1);msg.push('Minder volume. Probeer een verwante variant.')}
-  out.intervention310={start:true,score:score(a),effort:rating(a),rest:out.rest310||0,sets:out.sets};
+  out.intervention310={start:true,score:score(a),effort:Number.isFinite(rating(a))?rating(a):null,rest:out.rest310||0,sets:out.sets};
   msg.unshift('Vier vergelijkbare trainingen zonder duidelijke groei.')
  }else{
   if(carry||assist){
@@ -251,7 +251,7 @@ function cardio(e){
 }
 function mobility(e){
  const raw=last(e.id),blocked=pain(raw);
- let note='Volg de ingestelde oefening.',target=e.target;
+ let note='',target=e.target;
  if(blocked)return {blocked:true,note:'Pijn gemeld. Beoordeel dit eerst.'};
  if(!pref('mob')||e.autoProgress===false)return {note:'Basisinstelling zonder aanpassingen.',target};
  const xs=rows310().filter(x=>x.id===e.id&&x.mobSets?.length&&useful(x)&&!pain(x)&&(!x.mobInfo374||JSON.stringify(x.mobInfo374)===JSON.stringify(snapshot374(e)))).slice(-4);
@@ -301,10 +301,19 @@ function control(k){
  if(save()===false)S.performance36=before;
  panel()
 }
+const effectsR3={
+ strength:'Uit geeft basisadvies zonder extra aanpassingen bij stagnatie of terugval.',
+ rest:'Uit houdt de ingestelde rust aan, ook als je in latere sets minder herhalingen haalt.',
+ peers:'Uit laat prestaties bij verwante oefeningen buiten het persoonlijke krachtadvies.',
+ recovery:'Uit gebruikt een vaste schatting van 48 uur. De geregistreerde inspanning verandert de weging van een set dan niet.',
+ cardio:'Uit gebruikt het standaardadvies voor de activiteit zonder de extra persoonlijke bijsturing.',
+ mob:'Uit houdt de ingestelde duur of herhalingen aan bij volgende mobiliteitsoefeningen.',
+ skill:'Uit stopt extra aanwijzingen bij proeftrainingen en de extra voorkeur voor ondersteunende oefeningen. Je skillkaart blijft behouden.'
+};
 function panel(){
  $('title').textContent='Trainingsadvies';
- v.innerHTML='<section><h2>Persoonlijke modellen</h2><p>Schakel een aanvulling uit om het basisadvies van de vorige versie te gebruiken. Per oefening kun je automatische progressie ook geheel uitschakelen via Oefeningenbeheer. Een pijnmelding blijft altijd zichtbaar.</p>'+
- Object.entries(switches).map(([k,label])=>'<label class="row310"><span>'+label+'</span><input type="checkbox" '+(pref(k)?'checked':'')+' onchange="Adaptive310.control(\''+k+'\')"></label>').join('')+
+ v.innerHTML='<section><h2>Persoonlijke modellen</h2><p>Aanpassingen gelden voor nieuwe adviezen. Je eerdere prestaties blijven bewaard. Per oefening kun je automatische progressie ook geheel uitschakelen via Oefeningenbeheer. Een pijnmelding blijft altijd zichtbaar.</p>'+
+ Object.entries(switches).map(([k,label])=>'<label class="row310"><span>'+label+'<small class="modelR3">'+effectsR3[k]+'</small></span><input type="checkbox" '+(pref(k)?'checked':'')+' onchange="Adaptive310.control(\''+k+'\')"></label>').join('')+
  '<p class="muted">Afwijkende sessies blijven meetellen voor de feitelijke belasting. Bewust lichter, weinig tijd, ander apparaat en terug na pauze blijven buiten de prestatievergelijking. Slechte slaap, weinig energie en spierpijn tellen mee voor herstel. Vrije tekst wordt niet geanalyseerd.</p><button class="full alt" onclick="show(4)">Terug naar Meer</button></section>'
 }
 return {library,pref,tags,noteKey,note,flags,key,useful,pain,batch,rows:rows310,score:score310,filtered,model,recovery:recovery310,transfer,strength,cardio,mobility,skillHint,support,panel,control}
